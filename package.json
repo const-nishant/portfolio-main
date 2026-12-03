@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "validate": "node tools/validate-content.mjs",
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "prebuild": "npm run validate"
   },
   "devDependencies": {
