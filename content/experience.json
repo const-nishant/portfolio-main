@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2022-10",
+    "what": "Education · start",
+    "where": "Diploma, Computer Engineering · VIVA College"
+  },
+  {
+    "date": "2025",
+    "what": "Hackathon",
+    "where": "TechBlitz 2025 · local event discovery platform"
+  },
+  {
+    "date": "2025-03",
+    "what": "Hackathon",
+    "where": "MegaHacks 5.0 · Syncora"
+  },
+  {
+    "date": "2025-06",
+    "what": "Education · done",
+    "where": "Diploma, Computer Engineering · VIVA College"
+  },
+  {
+    "date": "2025-06",
+    "what": "Internship · start",
+    "where": "Full-stack developer · Surfboard Ventures"
+  },
+  {
+    "date": "2025-08",
+    "what": "Education · start",
+    "where": "BE, AI & ML · Universal College of Engineering"
+  },
+  {
+    "date": "2025-09",
+    "what": "Internship · done",
+    "where": "Full-stack developer · Surfboard Ventures"
+  },
+  {
+    "date": "2026-01",
+    "what": "Hackathon",
+    "where": "CodeVerse 3.0 · Formata"
+  },
+  {
+    "date": "2026-03",
+    "what": "Hackathon",
+    "where": "MegaHacks 6.0 · PersonalAPI"
+  }
+]

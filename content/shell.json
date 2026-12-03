@@ -1,0 +1,52 @@
+{
+  "prompt": "guest@const-nishant.in:~$",
+  "commands": {
+    "sudo hire nishant": {
+      "lines": [
+        {
+          "text": "[sudo] password for guest: ********",
+          "color": "outD"
+        },
+        {
+          "text": "✓ request accepted. next step: mail nishantspatil04@gmail.com or github.com/const-nishant",
+          "color": "accOut"
+        }
+      ]
+    },
+    "whoami": {
+      "lines": [
+        {
+          "text": "guest — but you are talking to Nishant Patil (const-nishant)",
+          "color": "outT"
+        }
+      ]
+    },
+    "ls ~/projects": {
+      "lines": [
+        {
+          "text": "offbeat-pravasi  formata  personalapi  surfboard  studylyon  sonorus  cipherline",
+          "color": "outT"
+        }
+      ]
+    },
+    "rm -rf /": {
+      "lines": [
+        {
+          "text": "rm: refusing. this portfolio is stateless — it would just render again.",
+          "color": "outD"
+        }
+      ]
+    },
+    "exit": {
+      "lines": [
+        {
+          "text": "logout. the man page stays open.",
+          "color": "outD"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "ls ~/projects": "project slugs joined by two spaces; current output is stored above for reference"
+  }
+}

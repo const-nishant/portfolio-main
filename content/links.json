@@ -1,0 +1,58 @@
+{
+  "seeAlso": [
+    {
+      "label": "github(1)",
+      "command": "open https://github.com/const-nishant",
+      "note": "Code, FOSS contributions and passion projects — as const-nishant.",
+      "href": "https://github.com/const-nishant",
+      "copy": "github.com/const-nishant"
+    },
+    {
+      "label": "linkedin(1)",
+      "command": "open https://linkedin.com/in/const-nishant",
+      "note": "Work history and education.",
+      "href": "https://linkedin.com/in/const-nishant",
+      "copy": "linkedin.com/in/const-nishant"
+    },
+    {
+      "label": "mail(1)",
+      "command": "mail nishantspatil04@gmail.com",
+      "note": "The fastest way to reach Nishant Patil.",
+      "href": "mailto:nishantspatil04@gmail.com",
+      "copy": "nishantspatil04@gmail.com"
+    },
+    {
+      "label": "ssh(1)",
+      "command": "ssh const-nishant.in",
+      "note": "[planned] This whole portfolio, in your terminal.",
+      "href": "",
+      "copy": "ssh const-nishant.in"
+    }
+  ],
+  "moreOnGithub": [
+    {
+      "name": "Expense Tracker",
+      "note": "React · Firebase",
+      "href": "https://github.com/const-nishant/expense-tracker"
+    },
+    {
+      "name": "StintEngine",
+      "note": "vibe project · built with AI",
+      "href": "https://github.com/const-nishant/StintEngine"
+    }
+  ],
+  "elsewhere": [
+    {
+      "label": "github/const-nishant",
+      "href": "https://github.com/const-nishant"
+    },
+    {
+      "label": "linkedin/const-nishant",
+      "href": "https://linkedin.com/in/const-nishant"
+    },
+    {
+      "label": "nishantspatil04@gmail.com",
+      "href": "mailto:nishantspatil04@gmail.com"
+    }
+  ]
+}

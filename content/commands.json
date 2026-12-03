@@ -1,0 +1,344 @@
+{
+  "filterLabels": {
+    "projects": {
+      "redis": "grep redis",
+      "rust": "grep rust",
+      "typescript": "grep typescript",
+      "bullmq": "grep bullmq",
+      "fastapi": "grep fastapi",
+      "nestjs": "grep nestjs",
+      "next.js": "grep next.js",
+      "postgresql": "grep postgresql",
+      "python": "grep python",
+      "tauri": "grep tauri",
+      "android": "grep android",
+      "celery": "grep celery",
+      "docker": "grep docker",
+      "flutter": "grep flutter",
+      "kotlin": "grep kotlin",
+      "kubernetes": "grep kubernetes",
+      "mongodb": "grep mongodb",
+      "pandas": "grep pandas",
+      "pgvector": "grep pgvector",
+      "react": "grep react",
+      "s3": "grep s3",
+      "sqlcipher": "grep sqlcipher",
+      "sqlite": "grep sqlite",
+      "whisper": "grep whisper",
+      "active": "grep status=active",
+      "name": "sort --by name",
+      "head": "head -n 2",
+      "wc": "wc -l"
+    },
+    "experience": {
+      "edu": "grep Education",
+      "hack": "grep Hackathon",
+      "intern": "grep Internship",
+      "rev": "sort -r --by date",
+      "head": "head -n 2",
+      "wc": "wc -l"
+    },
+    "stack": {
+      "layer": "sort --by layer",
+      "fw": "grep framework",
+      "infra": "grep infra",
+      "head": "head -n 3",
+      "wc": "wc -l"
+    },
+    "contact": {
+      "web": "grep http",
+      "ssh": "grep ssh",
+      "head": "head -n 1",
+      "wc": "wc -l"
+    }
+  },
+  "shownFilters": {
+    "projects": [
+      "nestjs",
+      "fastapi",
+      "redis",
+      "active",
+      "name",
+      "head",
+      "wc"
+    ],
+    "experience": [
+      "edu",
+      "intern",
+      "hack",
+      "rev",
+      "head",
+      "wc"
+    ],
+    "stack": [
+      "layer",
+      "fw",
+      "infra",
+      "head",
+      "wc"
+    ],
+    "contact": [
+      "web",
+      "ssh",
+      "head",
+      "wc"
+    ]
+  },
+  "commands": [
+    {
+      "name": "projects",
+      "short": "every project",
+      "description": "List every project. Flags: --status, --stack.",
+      "variants": [
+        {
+          "label": "nishant projects",
+          "source": "projects",
+          "chain": []
+        },
+        {
+          "label": "--stack nestjs",
+          "source": "projects",
+          "chain": [
+            "nestjs"
+          ]
+        },
+        {
+          "label": "--status active",
+          "source": "projects",
+          "chain": [
+            "active"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "description": "what is in active development",
+          "source": "projects",
+          "chain": [
+            "active"
+          ]
+        },
+        {
+          "description": "everything built with FastAPI",
+          "source": "projects",
+          "chain": [
+            "fastapi"
+          ]
+        },
+        {
+          "description": "how many projects use Redis",
+          "source": "projects",
+          "chain": [
+            "redis",
+            "wc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "experience",
+      "short": "education & work",
+      "description": "Education and work, one line per change.",
+      "variants": [
+        {
+          "label": "nishant experience",
+          "source": "experience",
+          "chain": []
+        },
+        {
+          "label": "--only education",
+          "source": "experience",
+          "chain": [
+            "edu"
+          ]
+        },
+        {
+          "label": "--only internship",
+          "source": "experience",
+          "chain": [
+            "intern"
+          ]
+        },
+        {
+          "label": "--only hackathons",
+          "source": "experience",
+          "chain": [
+            "hack"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "description": "career, newest first",
+          "source": "experience",
+          "chain": [
+            "rev"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "short": "derived from projects",
+      "description": "Technologies, derived from the projects that use them — never typed in by hand.",
+      "variants": [
+        {
+          "label": "all",
+          "source": "stack",
+          "chain": []
+        },
+        {
+          "label": "--layer framework",
+          "source": "stack",
+          "chain": [
+            "fw"
+          ]
+        },
+        {
+          "label": "--layer infra",
+          "source": "stack",
+          "chain": [
+            "infra"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "description": "which tech I use most",
+          "source": "stack",
+          "chain": [
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decisions",
+      "short": "design notes",
+      "description": "Design notes per project: context, decision, consequences.",
+      "derived": "one variant per project slug; lines come from projects[].decisions"
+    },
+    {
+      "name": "contact",
+      "short": "ways to reach me",
+      "description": "Every way to reach me, as transports.",
+      "variants": [
+        {
+          "label": "nishant contact",
+          "source": "contact",
+          "chain": []
+        },
+        {
+          "label": "--transport web",
+          "source": "contact",
+          "chain": [
+            "web"
+          ]
+        },
+        {
+          "label": "--transport ssh",
+          "source": "contact",
+          "chain": [
+            "ssh"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    {
+      "name": "filters",
+      "short": "grep · sort · head · wc",
+      "description": "Filters work on any source. Chain as many as you like.",
+      "variants": [
+        {
+          "label": "grep redis",
+          "source": "projects",
+          "chain": [
+            "redis"
+          ]
+        },
+        {
+          "label": "sort --by name",
+          "source": "projects",
+          "chain": [
+            "name"
+          ]
+        },
+        {
+          "label": "head -n 2",
+          "source": "projects",
+          "chain": [
+            "head"
+          ]
+        },
+        {
+          "label": "wc -l",
+          "source": "projects",
+          "chain": [
+            "wc"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "description": "projects with FastAPI, then Redis",
+          "source": "projects",
+          "chain": [
+            "fastapi",
+            "redis"
+          ]
+        }
+      ]
+    }
+  ],
+  "modes": {
+    "web": {
+      "command": "",
+      "note": ""
+    },
+    "terminal": {
+      "command": "curl const-nishant.in",
+      "note": "[planned] Same data, plain-text renderer."
+    },
+    "ssh": {
+      "command": "ssh const-nishant.in",
+      "note": "[planned] Same data, TUI renderer."
+    }
+  },
+  "terminalCommands": [
+    {
+      "key": "man",
+      "path": "const-nishant.in",
+      "description": "the whole manual"
+    },
+    {
+      "key": "projects",
+      "path": "const-nishant.in/projects",
+      "description": "every project, one line each"
+    },
+    {
+      "key": "project",
+      "path": "const-nishant.in/projects/<slug>",
+      "description": "one project, as a man(7) page"
+    },
+    {
+      "key": "stack",
+      "path": "const-nishant.in/stack",
+      "description": "technologies, counted from projects"
+    },
+    {
+      "key": "contact",
+      "path": "const-nishant.in/contact",
+      "description": "every way to reach me"
+    },
+    {
+      "key": "json",
+      "path": "const-nishant.in/projects/<slug>",
+      "description": "same file, as JSON"
+    }
+  ],
+  "manSynopsis": [
+    "nishant [projects | experience | stack | contact]",
+    "        [| grep PATTERN] [| sort] [| head -n N] [| wc -l]"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "name": "Nishant Patil",
+  "handle": "const-nishant",
+  "title": "Backend & Systems Developer",
+  "subtitle": "full-stack · cross-platform",
+  "location": "Mumbai, India",
+  "timezone": "Asia/Kolkata (UTC+05:30)",
+  "domain": "const-nishant.in",
+  "tagline": "I build backends, queues and workers — and ship the apps on top.",
+  "footerBlurb": "Nishant Patil — backend & systems developer in Mumbai. Backends, queues and workers — and the apps on top.",
+  "footerColophon": "Set in JetBrains Mono & IBM Plex Serif · December 2026",
+  "manName": "nishant - backend & systems developer; builds APIs, workers and the apps on top",
+  "whatis": "nishant (1) — backend & systems developer; builds APIs, workers and the apps on top.",
+  "nameFlags": {
+    "whatis": {
+      "command": "whatis nishant",
+      "output": "nishant (1) — backend & systems developer; builds APIs, workers and the apps on top."
+    },
+    "whoami": {
+      "command": "whoami",
+      "output": "Nishant Patil — goes by const-nishant on GitHub, LinkedIn and everywhere else."
+    },
+    "where": {
+      "command": "nishant --where",
+      "output": "Mumbai, India · Asia/Kolkata (UTC+05:30)"
+    },
+    "studying": {
+      "command": "nishant --studying"
+    },
+    "now": {
+      "command": "nishant --now",
+      "output": "Building Sonorus (Rust audio player) and the v3 backend for Offbeat Pravasi."
+    }
+  },
+  "about": {
+    "-q": {
+      "command": "nishant --about -q",
+      "paragraphs": [
+        {
+          "text": "Backend & systems developer in Mumbai. NestJS, FastAPI, Rust; GCP and AWS.",
+          "color": "fg"
+        }
+      ]
+    },
+    "default": {
+      "command": "nishant --about",
+      "paragraphs": [
+        {
+          "text": "Backend & systems developer in Mumbai — APIs, queues and workers, and the apps on top. Studying BE in AI & ML at Universal College of Engineering; previously a full-stack intern at Surfboard Ventures. Works with NestJS, FastAPI, Rust, PostgreSQL and Redis, on GCP and AWS.",
+          "color": "fg"
+        },
+        {
+          "text": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. Terminal and SSH versions that run the same commands are planned.",
+          "color": "mut"
+        }
+      ]
+    },
+    "-v": {
+      "command": "nishant --about -v",
+      "paragraphs": [
+        {
+          "text": "Nishant Patil, known online as const-nishant. Backend & systems developer in Mumbai — full-stack and cross-platform when the product needs it. Works on GCP and AWS.",
+          "color": "fg"
+        },
+        {
+          "text": "2022–2025 · Diploma in Computer Engineering, VIVA College.",
+          "color": "fg"
+        },
+        {
+          "text": "2025-06 → 2025-09 · Full-stack developer intern, Surfboard Ventures.",
+          "color": "fg"
+        },
+        {
+          "text": "2025-08 → now · BE in AI & ML, Universal College of Engineering.",
+          "color": "fg"
+        },
+        {
+          "text": "Hackathons · MegaHacks 5.0 and 6.0, CodeVerse 3.0, TechBlitz 2025.",
+          "color": "fg"
+        },
+        {
+          "text": "Takes freelance work, builds passion projects and contributes to other open-source projects.",
+          "color": "fg"
+        },
+        {
+          "text": "This page follows the Unix philosophy: small commands, piped together. Terminal and SSH versions are planned.",
+          "color": "mut"
+        }
+      ]
+    }
+  },
+  "terminalDescription": "Nishant Patil, known online as const-nishant. Backend & Systems Developer in Mumbai — full-stack and cross-platform when the product needs it. Studying BE in AI & ML at Universal College of Engineering; previously a full-stack intern at Surfboard Ventures. Works with NestJS, FastAPI, Rust, PostgreSQL and Redis, on GCP and AWS.",
+  "sshAbout": [
+    {
+      "flag": "whoami",
+      "title": "Nishant Patil",
+      "detail": "Goes by const-nishant on GitHub, LinkedIn and everywhere else."
+    },
+    {
+      "flag": "title",
+      "title": "Backend & Systems Developer",
+      "detail": "Full-stack and cross-platform when the product needs it."
+    },
+    {
+      "flag": "where",
+      "title": "Mumbai, India",
+      "detail": "Asia/Kolkata (UTC+05:30)."
+    },
+    {
+      "flag": "studying",
+      "title": "BE in AI & ML"
+    },
+    {
+      "flag": "now",
+      "title": "Sonorus + Offbeat Pravasi v3",
+      "detail": "Building Sonorus (Rust audio player) and the v3 backend for Offbeat Pravasi."
+    }
+  ],
+  "studying": {
+    "short": "BE in AI & ML at Universal College of Engineering, since 2025-08.",
+    "long": "Universal College of Engineering, since 2025-08. Diploma in Computer Engineering, VIVA College, 2022–2025."
+  }
+}

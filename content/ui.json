@@ -1,0 +1,212 @@
+{
+  "toc": [
+    {
+      "id": "name",
+      "title": "NAME"
+    },
+    {
+      "id": "synopsis",
+      "title": "SYNOPSIS"
+    },
+    {
+      "id": "description",
+      "title": "DESCRIPTION"
+    },
+    {
+      "id": "projects",
+      "title": "PROJECTS"
+    },
+    {
+      "id": "commands",
+      "title": "COMMANDS"
+    },
+    {
+      "id": "files",
+      "title": "FILES"
+    },
+    {
+      "id": "see-also",
+      "title": "SEE ALSO"
+    },
+    {
+      "id": "bugs",
+      "title": "BUGS"
+    }
+  ],
+  "ctas": [
+    {
+      "label": "▶ run a pipe",
+      "target": "synopsis"
+    },
+    {
+      "label": "browse the files",
+      "target": "files"
+    },
+    {
+      "label": "see the projects",
+      "target": "projects"
+    },
+    {
+      "label": "sudo hire nishant",
+      "target": "shell:sudo hire nishant"
+    }
+  ],
+  "stats": [
+    {
+      "source": "projects",
+      "label": "projects, one JSON file each",
+      "pipe": "nishant projects | wc -l"
+    },
+    {
+      "source": "stack",
+      "label": "technologies, counted from projects",
+      "pipe": "nishant stack | wc -l"
+    },
+    {
+      "source": "experience",
+      "label": "career milestones since 2022",
+      "pipe": "nishant experience | wc -l"
+    },
+    {
+      "source": "contact",
+      "label": "ways to reach me (ssh is planned)",
+      "pipe": "nishant contact | wc -l"
+    }
+  ],
+  "sections": {
+    "synopsis": "nishant source [ | filter ... ] — click filters to chain them, click a chip to remove it.",
+    "projects": "One entry per project — what it is, what I did, and why it's built the way it is.",
+    "commands": "Every command, its flags, and ready-made recipes. Pick one, run it here, or load it into the pipe builder.",
+    "files": "Every project is one JSON file. Open one, move the cursor to a field, and see it on the right. Try dd to delete a line — the core rejects the file before any interface shows it.",
+    "bugs": "Cannot stop refactoring. Responds to sudo hire nishant — try it below."
+  },
+  "filesEditor": {
+    "tree": [
+      {
+        "label": "core/  go validator",
+        "message": "core/ — reads each JSON file once, validates it, then hands the same struct to every renderer."
+      },
+      {
+        "label": "data/projects/",
+        "message": "{n} files · one per project"
+      }
+    ],
+    "renderers": [
+      "cli",
+      "ssh",
+      "api"
+    ],
+    "keys": [
+      {
+        "key": "j",
+        "description": "down"
+      },
+      {
+        "key": "k",
+        "description": "up"
+      },
+      {
+        "key": "dd",
+        "description": "delete line"
+      },
+      {
+        "key": "o",
+        "description": "add field"
+      },
+      {
+        "key": "u",
+        "description": "undo"
+      },
+      {
+        "key": "gt",
+        "description": "next tab"
+      },
+      {
+        "key": "]b",
+        "description": "next file"
+      }
+    ],
+    "fields": [
+      "id",
+      "name",
+      "summary",
+      "stack",
+      "status"
+    ],
+    "paneTitles": {
+      "web": "WEB · how the site shows it",
+      "cli": "CLI · same file in a terminal",
+      "ssh": "SSH · same file in the TUI",
+      "api": "API · same file over HTTP"
+    },
+    "messages": {
+      "opened": "\"data/projects/{slug}.json\" opened · rendered to cli, ssh, api",
+      "rendered": "\"data/projects/{slug}.json\" rendered to cli, ssh, api",
+      "deleteRequired": "E: data/projects/{slug}.json: \"{field}\" is required — nothing rendered",
+      "cleared": "1 line less · warning cleared",
+      "unknownField": "W: unknown field \"draft\" — ignored, everything still renders",
+      "draftExists": "\"draft\" already added",
+      "undo": "1 change; before #{n}",
+      "undoNone": "Already at oldest change",
+      "buildFailed": "✗ build failed — still serving the last good build",
+      "required": "\"{field}\" is required",
+      "draftDiag": "unknown field — ignored"
+    }
+  },
+  "ssh": {
+    "tabs": [
+      "about",
+      "projects",
+      "experience",
+      "stack",
+      "contact"
+    ],
+    "listHeads": {
+      "about": "FLAG",
+      "projects": "PROJECT                   STATUS",
+      "experience": "DATE    WHAT",
+      "stack": "TECH                 USES",
+      "contact": "TRANSPORT"
+    },
+    "keys": [
+      {
+        "key": "j",
+        "description": "down"
+      },
+      {
+        "key": "k",
+        "description": "up"
+      },
+      {
+        "key": "tab",
+        "description": "next section"
+      },
+      {
+        "key": "1–5",
+        "description": "jump"
+      },
+      {
+        "key": "q",
+        "description": "quit"
+      }
+    ],
+    "quit": "Connection to const-nishant.in closed.",
+    "reconnect": "↵ ssh const-nishant.in",
+    "hints": {
+      "experience": "All {n} entries, oldest first. Press tab for stack.",
+      "stack": "Counted from the projects — never typed by hand.",
+      "contactSsh": "You are here.",
+      "contact": "Copy it from your terminal — this session is read-only."
+    }
+  },
+  "designSystem": {
+    "title": "black | white | one signal",
+    "blurb": "Neutral greys in two themes, one accent you can swap. Output is always black, in both themes — that is where the system talks.",
+    "rules": [
+      "1. Greys carry the page; the accent marks |, the cursor, links and exit codes.",
+      "2. Serif is for reading, mono for anything you could type.",
+      "3. Output is black in both themes.",
+      "4. The mark colour is a grep match, never decoration."
+    ]
+  }
+}

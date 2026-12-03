@@ -1,0 +1,48 @@
+{
+  "layerOrder": [
+    "language",
+    "framework",
+    "datastore",
+    "queue",
+    "infra",
+    "ml"
+  ],
+  "layers": {
+    "language": [
+      "TypeScript",
+      "Python",
+      "Rust",
+      "Kotlin"
+    ],
+    "framework": [
+      "NestJS",
+      "FastAPI",
+      "Next.js",
+      "React",
+      "Flutter",
+      "Tauri",
+      "Pandas"
+    ],
+    "datastore": [
+      "PostgreSQL",
+      "pgvector",
+      "MongoDB",
+      "SQLite",
+      "SQLCipher",
+      "S3"
+    ],
+    "queue": [
+      "Redis",
+      "BullMQ",
+      "Celery"
+    ],
+    "infra": [
+      "Docker",
+      "Kubernetes",
+      "Android"
+    ],
+    "ml": [
+      "Whisper"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "content/links.json",
+  "type": "object",
+  "properties": {
+    "seeAlso": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string"
+          },
+          "copy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "command",
+          "note",
+          "href",
+          "copy"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "moreOnGithub": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "name",
+          "note",
+          "href"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "elsewhere": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "pattern": "^(https://|mailto:)"
+          }
+        },
+        "required": [
+          "label",
+          "href"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "seeAlso",
+    "moreOnGithub",
+    "elsewhere"
+  ],
+  "additionalProperties": false
+}

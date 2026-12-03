@@ -1,0 +1,25 @@
+[
+  {
+    "k": "web",
+    "v": "https://const-nishant.in",
+    "web": 1
+  },
+  {
+    "k": "github",
+    "v": "github.com/const-nishant",
+    "web": 1
+  },
+  {
+    "k": "linkedin",
+    "v": "linkedin.com/in/const-nishant",
+    "web": 1
+  },
+  {
+    "k": "mail",
+    "v": "nishantspatil04@gmail.com"
+  },
+  {
+    "k": "ssh",
+    "v": "ssh const-nishant.in  [planned]"
+  }
+]

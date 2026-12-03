@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "content/profile.json",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "footerBlurb": {
+      "type": "string",
+      "minLength": 1
+    },
+    "footerColophon": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "whatis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "studying": {
+      "type": "object",
+      "properties": {
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "long": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "short",
+        "long"
+      ],
+      "additionalProperties": false
+    },
+    "nameFlags": {
+      "type": "object",
+      "properties": {
+        "whatis": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "whoami": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "where": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "now": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "studying": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "whatis",
+        "whoami",
+        "where",
+        "studying",
+        "now"
+      ],
+      "additionalProperties": false
+    },
+    "about": {
+      "type": "object",
+      "properties": {
+        "-q": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "paragraphs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "color": {
+                    "enum": [
+                      "fg",
+                      "mut"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "command",
+            "paragraphs"
+          ],
+          "additionalProperties": false
+        },
+        "default": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "paragraphs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "color": {
+                    "enum": [
+                      "fg",
+                      "mut"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "command",
+            "paragraphs"
+          ],
+          "additionalProperties": false
+        },
+        "-v": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "paragraphs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "color": {
+                    "enum": [
+                      "fg",
+                      "mut"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "color"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "command",
+            "paragraphs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "-q",
+        "default",
+        "-v"
+      ],
+      "additionalProperties": false
+    },
+    "terminalDescription": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sshAbout": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "flag",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "name",
+    "handle",
+    "title",
+    "subtitle",
+    "location",
+    "timezone",
+    "domain",
+    "tagline",
+    "footerBlurb",
+    "footerColophon",
+    "manName",
+    "whatis",
+    "studying",
+    "nameFlags",
+    "about",
+    "terminalDescription",
+    "sshAbout"
+  ],
+  "additionalProperties": false
+}
