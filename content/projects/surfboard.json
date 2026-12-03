@@ -1,0 +1,43 @@
+{
+  "id": "agg/04",
+  "slug": "surfboard",
+  "name": "Surfboard",
+  "summary": "Desktop app that records, transcribes and summarises meetings",
+  "tags": [
+    "Rust",
+    "Tauri",
+    "TypeScript",
+    "Python",
+    "Whisper"
+  ],
+  "status": "internship",
+  "label": "internship · private",
+  "period": "2025-06 → 2025-09",
+  "role": "Full-Stack Developer Intern, Surfboard Ventures",
+  "built": [
+    "Rust audio crate: one API to capture mic, system and per-app audio",
+    "WASAPI on Windows, ScreenCaptureKit on macOS (adapted from ruhear), PipeWire on Linux",
+    "PyO3 bridge running Whisper and ONNX embeddings from Rust",
+    "Diarization with pyannote, ChromaDB semantic search, Gemini summaries"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "each OS exposes audio capture through a different native API"
+    },
+    {
+      "key": "decision",
+      "value": "one capture trait, one backend per OS, picked by a registry"
+    },
+    {
+      "key": "why",
+      "value": "the app code never changes when a platform does"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "private · audio crate available on request"
+    }
+  ]
+}

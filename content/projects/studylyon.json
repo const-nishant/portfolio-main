@@ -1,0 +1,43 @@
+{
+  "id": "agg/05",
+  "slug": "studylyon",
+  "name": "StudyLyon",
+  "summary": "Multi-tenant school & coaching ERP API",
+  "tags": [
+    "NestJS",
+    "MongoDB",
+    "Redis",
+    "BullMQ",
+    "Kubernetes"
+  ],
+  "status": "active",
+  "label": "active · private",
+  "period": "2026 → now",
+  "role": "Backend developer",
+  "built": [
+    "Multi-tenant school & coaching ERP API on NestJS",
+    "Data and jobs on MongoDB, Redis and BullMQ",
+    "api, worker and migrate roles run from one Docker image",
+    "Kubernetes + MongoDB Atlas deployment design"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "one NestJS codebase, three jobs"
+    },
+    {
+      "key": "decision",
+      "value": "one Docker image runs the api, worker and migrate roles"
+    },
+    {
+      "key": "why",
+      "value": "one build to test and ship; the three roles can never run different versions"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "private"
+    }
+  ]
+}

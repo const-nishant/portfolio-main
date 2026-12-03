@@ -1,0 +1,43 @@
+{
+  "id": "agg/06",
+  "slug": "sonorus",
+  "name": "Sonorus",
+  "summary": "Hi-res Android player: your lossless library from S3, bit-perfect to a USB DAC",
+  "tags": [
+    "Rust",
+    "Kotlin",
+    "Android",
+    "SQLite",
+    "S3"
+  ],
+  "status": "active",
+  "label": "active",
+  "period": "2026-11 → now",
+  "role": "Sole developer",
+  "built": [
+    "Rust core (storage, engine, library crates) bound to Android with uniffi",
+    "Bit-perfect AAudio output, gapless playback, ReplayGain only off the bit-perfect path",
+    "Streams with range requests from B2, R2, S3 or MinIO; offline cache",
+    "No server, no account, no telemetry; playlists sync through the bucket"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "the audio thread must never wait on the network or the database"
+    },
+    {
+      "key": "decision",
+      "value": "decode in Rust and feed the output through a lock-free ring buffer (rtrb)"
+    },
+    {
+      "key": "why",
+      "value": "a network stall or slow query never causes a dropout"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "github.com/const-nishant/sonorus"
+    }
+  ]
+}

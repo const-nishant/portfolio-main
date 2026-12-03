@@ -1,125 +1,121 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "content/projects.json",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "properties": {
-      "id": {
-        "type": "string",
-        "pattern": "^agg/\\d{2}$"
-      },
-      "slug": {
-        "type": "string",
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
-      },
-      "name": {
-        "type": "string",
-        "minLength": 1
-      },
-      "summary": {
-        "type": "string",
-        "minLength": 1
-      },
-      "tags": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "minLength": 1
-        },
-        "minItems": 1,
-        "uniqueItems": true
-      },
-      "status": {
-        "enum": [
-          "active",
-          "shipped",
-          "internship"
-        ]
-      },
-      "label": {
-        "type": "string",
-        "minLength": 1
-      },
-      "period": {
-        "type": "string",
-        "minLength": 1
-      },
-      "role": {
-        "type": "string",
-        "minLength": 1
-      },
-      "built": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "minLength": 1
-        },
-        "minItems": 1
-      },
-      "decisions": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "key": {
-              "enum": [
-                "context",
-                "decision",
-                "why"
-              ]
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "key",
-            "value"
-          ],
-          "additionalProperties": false
-        },
-        "minItems": 1
-      },
-      "links": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "label": {
-              "type": "string",
-              "minLength": 1
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "required": [
-            "label",
-            "value"
-          ],
-          "additionalProperties": false
-        },
-        "minItems": 1
-      }
+  "title": "content/projects/<slug>.json",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^agg/\\d{2}$"
     },
-    "required": [
-      "id",
-      "slug",
-      "name",
-      "summary",
-      "tags",
-      "status",
-      "label",
-      "period",
-      "role",
-      "built",
-      "decisions",
-      "links"
-    ],
-    "additionalProperties": false
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "active",
+        "shipped",
+        "internship"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "built": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "enum": [
+              "context",
+              "decision",
+              "why"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
   },
-  "minItems": 1
+  "required": [
+    "id",
+    "slug",
+    "name",
+    "summary",
+    "tags",
+    "status",
+    "label",
+    "period",
+    "role",
+    "built",
+    "decisions",
+    "links"
+  ],
+  "additionalProperties": false
 }

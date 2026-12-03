@@ -1,0 +1,44 @@
+{
+  "id": "agg/03",
+  "slug": "personalapi",
+  "name": "PersonalAPI",
+  "summary": "One searchable API over Gmail, Drive, Calendar, GitHub, Notion, Spotify and Slack",
+  "tags": [
+    "FastAPI",
+    "PostgreSQL",
+    "pgvector",
+    "Redis",
+    "Celery",
+    "Next.js"
+  ],
+  "status": "shipped",
+  "label": "shipped · MegaHacks 6.0",
+  "period": "2026-03",
+  "role": "Backend lead, team of 4 — top committer (70 of ~120 commits)",
+  "built": [
+    "Core API, routers and connector sync workers for 7 services",
+    "RAG retrieval: rank fusion, MMR diversity, neighbour-chunk expansion, token budgets",
+    "MCP server over JSON-RPC + SSE; API keys with scopes, plan tiers and quotas",
+    "Rate limits, connection pooling, HNSW indexes, row-level security per tenant"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "each service syncs at its own pace and fails in its own way"
+    },
+    {
+      "key": "decision",
+      "value": "one Celery queue and worker per service, plus a Redis dead-letter queue"
+    },
+    {
+      "key": "why",
+      "value": "one slow or broken connector never blocks the others"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "github.com/Arch-777/personalapi"
+    }
+  ]
+}

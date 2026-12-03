@@ -1,0 +1,43 @@
+{
+  "id": "agg/02",
+  "slug": "formata",
+  "name": "Formata",
+  "summary": "Turns messy data files into clean, validated datasets",
+  "tags": [
+    "FastAPI",
+    "Python",
+    "Pandas",
+    "Next.js",
+    "Docker"
+  ],
+  "status": "shipped",
+  "label": "shipped · CodeVerse 3.0",
+  "period": "2026-01",
+  "role": "Backend lead, team Const_Coders — top committer (24 commits)",
+  "built": [
+    "Built the FastAPI backend: API, job manager, processing pipeline, API-key guard",
+    "Type enforcement, missing-data handling, IQR outlier removal, duplicate removal",
+    "Data quality scoring, CSV ↔ JSON conversion, embedding generation endpoints",
+    "Unit tests for parser, normalisation, validation and scoring; Docker + Azure deploy"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "large files make a request-per-file API time out"
+    },
+    {
+      "key": "decision",
+      "value": "every upload becomes a job; clients poll its status"
+    },
+    {
+      "key": "why",
+      "value": "the API stays responsive while big files process in the background"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "github.com/JadhavAnsh/Formata"
+    }
+  ]
+}

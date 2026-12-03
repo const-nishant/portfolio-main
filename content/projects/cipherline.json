@@ -1,0 +1,43 @@
+{
+  "id": "agg/07",
+  "slug": "cipherline",
+  "name": "CipherLine",
+  "summary": "End-to-end encrypted messenger for desktop and Android",
+  "tags": [
+    "Rust",
+    "Tauri",
+    "React",
+    "TypeScript",
+    "SQLCipher"
+  ],
+  "status": "shipped",
+  "label": "shipped",
+  "period": "2026-03",
+  "role": "Sole developer",
+  "built": [
+    "Signal-style crypto: X3DH key agreement and the Double Ratchet",
+    "X25519 / Ed25519, ChaCha20-Poly1305, BLAKE2b",
+    "Axum + Tokio WebSocket relay that never sees plaintext",
+    "SQLCipher storage; Tauri v2 + React 19 clients"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "the server must be able to relay messages it cannot read"
+    },
+    {
+      "key": "decision",
+      "value": "a stateless relay; keys and history live only on devices"
+    },
+    {
+      "key": "why",
+      "value": "a breached server leaks no messages"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "github.com/const-nishant/cipherline"
+    }
+  ]
+}

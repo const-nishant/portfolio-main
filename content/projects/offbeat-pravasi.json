@@ -1,0 +1,48 @@
+{
+  "id": "agg/01",
+  "slug": "offbeat-pravasi",
+  "name": "Offbeat Pravasi",
+  "summary": "Trekking and travel community app — now on its own backend",
+  "tags": [
+    "NestJS",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
+    "BullMQ",
+    "Flutter"
+  ],
+  "status": "active",
+  "label": "v3 in development",
+  "period": "2024 → now",
+  "role": "Sole developer — app and backend",
+  "built": [
+    "NestJS 11 API: treks, bookings, posts, stories, leaderboards, organizers",
+    "Email OTP sign-up; JWT access + refresh, refresh hash kept in Redis; argon2 passwords",
+    "BullMQ workers for story expiry, bookings and notifications",
+    "Media on Cloudflare R2; Swagger docs; Docker"
+  ],
+  "decisions": [
+    {
+      "key": "context",
+      "value": "v1 on Firebase → v2 on Appwrite → v3 on my own backend"
+    },
+    {
+      "key": "decision",
+      "value": "move off backend-as-a-service to a NestJS + PostgreSQL API"
+    },
+    {
+      "key": "why",
+      "value": "bookings and leaderboards need relational data, background jobs and auth I control"
+    }
+  ],
+  "links": [
+    {
+      "label": "repo",
+      "value": "github.com/const-nishant/backend-offbeat-pravasi"
+    },
+    {
+      "label": "app",
+      "value": "github.com/const-nishant/offbeat_pravasi_v2"
+    }
+  ]
+}
