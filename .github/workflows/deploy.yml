@@ -1,13 +1,11 @@
 name: Deploy
 
-# Runs after CI has passed on a push to master. Uploads the build to the VM over SSH with a key that can only
-# rsync into one directory and ask for a release to be activated (see docs/deploy.md and deploy/vm/).
-# Everything about the VM comes from secrets of the "production" environment; nothing is written in this file.
-#   DEPLOY_HOST          the VM's name or address
-#   DEPLOY_USER          the deploy user on the VM
-#   DEPLOY_SSH_KEY       the private half of the restricted key
-#   DEPLOY_KNOWN_HOSTS   the VM's host key line(s), copied once from ssh-keyscan on a trusted network
-# Optional repository variable SITE_URL (for example https://const-nishant.in) turns on the smoke test at the end.
+# Runs after CI has passed on a push to master: builds once and deploys the Worker and its static assets to
+# Cloudflare (wrangler.jsonc). The only credentials are the two secrets of the "production" environment:
+#   CLOUDFLARE_API_TOKEN    an API token limited to this account (minimum permissions: docs/deploy.md)
+#   CLOUDFLARE_ACCOUNT_ID   the account id
+# Optional repository variable SITE_URL (https://const-nishant.in) turns on the smoke test at the end.
+# Rollback: `npx wrangler rollback` (docs/deploy.md).
 
 on:
   workflow_run:
@@ -37,47 +35,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run validate
+      # validates the content, subsets the fonts, builds the site, then writes dist/_headers and build-meta/
       - run: npm run build
-
-      - name: Stage the release
-        env:
-          SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          release="${SHA:0:12}"
-          test -f dist/index.html
-          test -f build-meta/headers.caddy
-          mkdir -p "stage/$release"
-          cp -R dist "stage/$release/site"
-          cp -R server lib content "stage/$release/"
-          cp -R build-meta "stage/$release/meta"
-          echo "RELEASE=$release" >> "$GITHUB_ENV"
-
-      - name: Prepare SSH
-        env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-        run: |
-          install -d -m 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-
-      - name: Upload
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-        run: |
-          ssh_cmd="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
-          rsync -rz --delete --chmod=D0755,F0644 -e "$ssh_cmd" stage/ "$DEPLOY_USER@$DEPLOY_HOST:"
-
-      - name: Activate
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-        run: |
-          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            "$DEPLOY_USER@$DEPLOY_HOST" "activate $RELEASE"
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
 
       - name: Smoke test
         if: vars.SITE_URL != ''

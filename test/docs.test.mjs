@@ -3,33 +3,45 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { WORKER_PATHS } from '../lib/respond.mjs';
 import { raw, root } from './helpers.mjs';
 
 const doc = fs.readFileSync(path.join(root, 'docs', 'deploy.md'), 'utf8');
 const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'deploy.yml'), 'utf8');
 
-test('the runbook covers VM setup, DNS, cutover, rollback, disabling Pages and the go-live checklist', () => {
+test('the runbook covers the hand steps, token, cutover, CAA, Pages, rollback and the go-live checklist', () => {
   const headings = doc.split('\n').filter((l) => /^## /.test(l)).join('\n').toLowerCase();
-  for (const topic of ['build the vm', 'dns', 'cutover', 'disabling github pages', 'after go-live checklist', 'rollback', 'what this needs from you']) assert.ok(headings.includes(topic), topic);
+  for (const topic of ['by hand', 'api token', 'cutover', 'disabling github pages', 'rollback', 'go-live checklist']) assert.ok(headings.includes(topic), topic);
+  for (const caa of ['letsencrypt.org', 'pki.goog', 'ssl.com', 'sectigo.com']) assert.ok(doc.includes(caa), caa);
 });
 
-test('every deploy/ file it names exists, and every file in deploy/ is named in it', () => {
-  const named = new Set([...doc.matchAll(/(?<![\w/.])deploy\/[\w./-]+/g)].map((m) => m[0].replace(/[.,;:)]+$/, '')));
-  for (const f of named) assert.ok(fs.existsSync(path.join(root, f)), `${f} is named in the runbook but does not exist`);
-  const files = [];
-  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : files.push(`${d}/${e.name}`)));
-  walk('deploy');
-  for (const f of files) assert.ok([...named].some((n) => n === f || f.startsWith(n)) || doc.includes(path.basename(f)), `${f} is not mentioned in docs/deploy.md`);
+test('it says plainly that plain-HTTP delivery to the Worker is unconfirmed, and checks it first', () => {
+  assert.match(doc, /unconfirmed/i);
+  assert.ok(doc.indexOf('curl -i http://const-nishant.in/') > 0);
+  assert.match(doc, /Always Use HTTPS: OFF/);
+  assert.match(doc, /empty body/);
 });
 
-test('every secret the workflow uses is explained in the runbook, and the other way round', () => {
+test('every repository file it names exists', () => {
+  const named = new Set([...doc.matchAll(/`((?:worker|lib|tools|\.github)\/[\w./-]+|wrangler\.jsonc|dist\/_headers)`/g)].map((m) => m[1]));
+  assert.ok(named.size >= 6);
+  for (const f of named) if (!f.startsWith('dist/')) assert.ok(fs.existsSync(path.join(root, f)), `${f} is named in the runbook but does not exist`);
+});
+
+test('the secrets table is exactly the secrets the workflow uses', () => {
   const used = new Set([...workflow.matchAll(/secrets\.(\w+)/g)].map((m) => m[1]));
-  const documented = new Set([...doc.matchAll(/\| `(DEPLOY_\w+)` \|/g)].map((m) => m[1]));
+  const documented = new Set([...doc.matchAll(/\| `(CLOUDFLARE_\w+)` \|/g)].map((m) => m[1]));
   assert.deepEqual([...used].sort(), [...documented].sort());
 });
 
-test('the checklist exercises the things the server promises', () => {
-  for (const s of ['/coffee', "Accept: application/json", 'x-hire-me', 'content-security-policy', 'strict-transport-security', 'immutable', '375', 'reduced motion', 'nishant --version']) assert.ok(doc.toLowerCase().includes(s.toLowerCase()), s);
+test('the run_worker_first paths in the runbook are the ones in lib/respond.mjs', () => {
+  const block = /```\n(\/ [^\n]*)\n```/.exec(doc)?.[1];
+  assert.ok(block, 'path block');
+  assert.deepEqual(block.trim().split(/\s+/), WORKER_PATHS);
+});
+
+test('the checklist exercises the things the Worker promises', () => {
+  for (const s of ['/coffee', 'Accept: application/json', 'x-hire-me', 'content-security-policy', 'strict-transport-security', 'immutable', '375', 'reduced motion', 'nishant --version', 'www.const-nishant.in', 'wrangler rollback']) assert.ok(doc.toLowerCase().includes(s.toLowerCase()), s);
 });
 
 test('the runbook does not contain the address, a phone number or a date of birth', () => {
@@ -38,7 +50,12 @@ test('the runbook does not contain the address, a phone number or a date of birt
   assert.ok(!/\b\d{10}\b|\+\d{2}[\s-]?\d{5}/.test(doc));
 });
 
-test('IP addresses in the runbook are only the GitHub Pages ones it tells you to remove', () => {
-  const ips = [...doc.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)].map((m) => m[0]).filter((ip) => ip !== '127.0.0.1');
-  for (const ip of ips) assert.match(ip, /^185\.199\.(108|109|110|111)\.153$/, ip);
+test('IP addresses in the runbook are only the GitHub Pages ones to remove and the documentation placeholder', () => {
+  const ips = [...doc.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)].map((m) => m[0]);
+  for (const ip of ips) assert.match(ip, /^(185\.199\.(108|109|110|111)\.153|192\.0\.2\.0)$/, ip);
+});
+
+test('the old VM design is gone from master (it lives on archive/vm-deploy)', () => {
+  for (const f of ['deploy', 'server']) assert.ok(!fs.existsSync(path.join(root, f)), f);
+  assert.ok(doc.includes('archive/vm-deploy'));
 });

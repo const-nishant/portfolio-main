@@ -1,5 +1,5 @@
-// The GitHub Actions files, checked as text: what triggers a deploy, that nothing about the VM is written in
-// the repository, and that untrusted values never reach a shell through ${{ }}.
+// The GitHub Actions files, checked as text: what triggers a deploy, that nothing about the account is
+// written in the repository, and that untrusted values never reach a shell through ${{ }}.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,38 +18,30 @@ test('deploy runs only after CI succeeded on a push to master, one at a time, in
   assert.match(deploy, /concurrency:\n  group: deploy-production\n  cancel-in-progress: false/);
   assert.match(deploy, /ref: \$\{\{ github\.event\.workflow_run\.head_sha \}\}/, 'builds the commit CI tested');
   assert.match(deploy, /^permissions:\n  contents: read$/m);
-  assert.match(ci, /^name: CI$/m);
+  assert.match(ci, /^name: CI\n/, 'the trigger above matches this name');
 });
 
-test('the workflow that triggers it is named CI, so the trigger cannot silently stop matching', () => {
-  assert.match(ci, /^name: CI\n/);
+test('the only secrets are CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID', () => {
+  const used = [...new Set([...code(deploy).matchAll(/secrets\.(\w+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(used, ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN']);
+  assert.ok(!/secrets\./.test(code(ci)), 'CI needs no secrets');
 });
 
-test('the VM is described by secrets only: no host, address, user, key or e-mail in the file', () => {
+test('nothing about the account or the site is written in a workflow', () => {
+  for (const t of [code(deploy), code(ci)]) {
+    assert.ok(!/\b[0-9a-f]{32}\b/i.test(t), 'a 32-character id');
+    assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(t), 'an IP address');
+    assert.ok(!/const-nishant\.in/.test(t), 'the domain (use the SITE_URL variable)');
+    assert.ok(!/@[\w-]+\.[a-z]{2,}/i.test(t), 'an e-mail address');
+  }
+});
+
+test('one build, then wrangler-action deploys; no SSH, rsync or server left over', () => {
   const c = code(deploy);
-  for (const s of ['DEPLOY_HOST', 'DEPLOY_USER', 'DEPLOY_SSH_KEY', 'DEPLOY_KNOWN_HOSTS']) assert.ok(c.includes(`secrets.${s}`), s);
-  assert.ok(!/\b\d{1,3}(\.\d{1,3}){3}\b/.test(c), 'an IP address is written in the workflow');
-  assert.ok(!/BEGIN [A-Z ]*PRIVATE KEY|ssh-(ed25519|rsa) AAAA/.test(c), 'a key is written in the workflow');
-  assert.ok(!/@[\w-]+\.[a-z]{2,}/i.test(c.replace(/\$DEPLOY_USER@\$DEPLOY_HOST/g, '')), 'an address is written in the workflow');
-  assert.ok(!/const-nishant\.in/.test(c), 'the domain is written in the workflow (use the SITE_URL variable)');
-});
-
-test('SSH is strict: pinned host key, no scanning on the fly, no password, identity only from the secret', () => {
-  const c = code(deploy);
-  assert.ok(!/ssh-keyscan/.test(c));
-  assert.ok(!/StrictHostKeyChecking=(no|accept-new)/.test(c));
-  assert.equal((c.match(/StrictHostKeyChecking=yes/g) || []).length, 2); // rsync's ssh and the activation call
-  assert.ok(c.includes('BatchMode=yes') && c.includes('IdentitiesOnly=yes'));
-  assert.ok(c.includes('chmod 600 ~/.ssh/deploy_key'));
-});
-
-test('upload is one rsync of the staged release, and activation is the only command sent', () => {
-  const c = code(deploy);
-  assert.equal((c.match(/\brsync\b/g) || []).length, 1);
-  assert.match(c, /cp -R server lib content "stage\/\$release\/"/);
-  assert.match(c, /cp -R build-meta "stage\/\$release\/meta"/);
-  assert.match(c, /"activate \$RELEASE"/);
-  assert.match(c, /release="\$\{SHA:0:12\}"/);
+  assert.equal((c.match(/npm run build/g) || []).length, 1);
+  assert.ok(c.indexOf('npm run build') < c.indexOf('cloudflare/wrangler-action'));
+  assert.match(c, /uses: cloudflare\/wrangler-action@v\d+\n\s+with:\n\s+apiToken: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}\n\s+accountId: \$\{\{ secrets\.CLOUDFLARE_ACCOUNT_ID \}\}\n\s+command: deploy/);
+  for (const word of ['rsync', 'ssh', 'known_hosts', 'caddy', 'systemctl']) assert.ok(!c.toLowerCase().includes(word), word);
 });
 
 test('no ${{ }} expression inside a run: script (values go through env: and are used as shell variables)', () => {
@@ -66,19 +58,22 @@ test('no ${{ }} expression inside a run: script (values go through env: and are 
   }
 });
 
-test('actions are the official ones at a major version; Node comes from .nvmrc', () => {
+test('actions are pinned to a major version; Node comes from .nvmrc', () => {
   for (const t of [deploy, ci]) {
-    for (const m of t.matchAll(/uses: ([\w./-]+)@(\S+)/g)) { assert.match(m[1], /^actions\//, m[0]); assert.match(m[2], /^v\d+$/, m[0]); }
+    for (const m of t.matchAll(/uses: ([\w./-]+)@(\S+)/g)) {
+      assert.match(m[1], /^(actions\/|cloudflare\/wrangler-action$)/, m[0]);
+      assert.match(m[2], /^v\d+$/, m[0]);
+    }
     assert.ok(t.includes('node-version-file: .nvmrc'));
   }
 });
 
-test('CI installs Caddy from the official repository so the Caddyfile is validated there', () => {
-  assert.match(ci, /dl\.cloudsmith\.io\/public\/caddy\/stable/);
-  assert.ok(ci.indexOf('Install Caddy') < ci.indexOf('npm test'));
+test('CI runs validate, the unit tests and both end-to-end suites', () => {
+  for (const step of ['npm run validate', 'npm test', 'npm run test:e2e\n', 'npm run test:e2e:worker']) assert.ok(ci.includes(step), step);
+  assert.ok(!/caddy/i.test(ci));
 });
 
 test('the optional smoke test checks text, JSON, X-Hire-Me, the teapot and the CSP', () => {
   assert.match(deploy, /if: vars\.SITE_URL != ''/);
-  for (const s of ["Accept: application/json", "x-hire-me", "= 418", "content-security-policy"]) assert.ok(deploy.toLowerCase().includes(s.toLowerCase()), s);
+  for (const s of ['Accept: application/json', 'x-hire-me', '= 418', 'content-security-policy']) assert.ok(deploy.toLowerCase().includes(s.toLowerCase()), s);
 });
