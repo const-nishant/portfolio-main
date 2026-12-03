@@ -12,8 +12,9 @@
     "build": "astro build",
     "postbuild": "node tools/deploy-meta.mjs",
     "preview": "astro preview",
-    "serve": "node server/index.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:worker": "playwright test -c playwright.worker.config.mjs",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -21,7 +22,8 @@
     "ajv": "^8.17.1",
     "astro": "^7.4.14",
     "fontverter": "^2.1.0",
-    "subset-font": "^2.10.0"
+    "subset-font": "^2.10.0",
+    "wrangler": "^4.170.0"
   },
   "engines": {
     "node": ">=26"

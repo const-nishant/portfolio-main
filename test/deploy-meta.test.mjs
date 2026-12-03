@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildCsp, buildMeta, headersCaddy, inlineScripts, sha256 } from '../tools/deploy-meta.mjs';
+import { buildCsp, buildMeta, inlineScripts, sha256 } from '../tools/deploy-meta.mjs';
 import { raw, root, tempRoot } from './helpers.mjs';
 
 const MAIL = raw.contact.find((c) => c.k === 'mail').v;
@@ -35,15 +35,6 @@ test('the CSP lists each inline script once and allows nothing the page does not
   assert.ok(!/https?:/.test(csp), 'no third-party origin');
 });
 
-test('headers.caddy: the two snippets, with the address from content and the CSP, quoted', () => {
-  const text = headersCaddy({ hire: MAIL, csp: "default-src 'none'" });
-  assert.match(text, /^\(hire_header\) \{\n\theader X-Hire-Me "[^"]+"\n\}$/m);
-  assert.ok(text.includes(`header X-Hire-Me "${MAIL}"`));
-  assert.ok(text.includes(`header Content-Security-Policy "default-src 'none'"`));
-  assert.throws(() => headersCaddy({ hire: 'a"b', csp: 'x' }), /cannot go in a Caddyfile string/);
-  assert.throws(() => headersCaddy({ hire: 'a\nb', csp: 'x' }), /cannot go in a Caddyfile string/);
-});
-
 test('buildMeta reads the address from content/contact.json (a different address gives a different file) and the hashes from dist/', () => {
   const dir = tempRoot();
   fs.mkdirSync(path.join(dir, 'dist'));
@@ -54,9 +45,10 @@ test('buildMeta reads the address from content/contact.json (a different address
   fs.writeFileSync(contactFile, JSON.stringify(contact));
   const meta = buildMeta(dir);
   assert.equal(meta.hire, 'someone-else@example.test');
-  assert.ok(meta.caddy.includes('X-Hire-Me "someone-else@example.test"'));
+  assert.ok(meta.headers.includes('X-Hire-Me: someone-else@example.test'));
+  assert.equal(meta.content.contact.find((c) => c.k === 'mail').v, 'someone-else@example.test');
   assert.ok(meta.csp.includes(sha256('x()')));
-  assert.ok(!meta.caddy.includes(MAIL));
+  assert.ok(!meta.headers.includes(MAIL));
 });
 
 test('buildMeta refuses to run without a build', () => {

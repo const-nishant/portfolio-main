@@ -1,38 +1,29 @@
-import { test, before, after } from 'node:test';
+// The routing table as the Worker answers it: curl text, JSON, the teapot, redirects and the 404/405 copy.
+// Driven through worker/handler.mjs with standard Request/Response and a fake ASSETS binding (the same code
+// path as production, minus Cloudflare). Header coverage for every route type is in test/worker.test.mjs.
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildModel, contactJson, contactPage, indexJson, manPage, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText } from '../lib/index.mjs';
-import { createHandler, createServer, hireAddress, negotiate } from '../server/app.mjs';
+import { hireAddress, negotiate } from '../lib/respond.mjs';
 import { loadContent } from '../lib/content.mjs';
-import { TEAPOT } from '../server/easter.mjs';
+import { TEAPOT } from '../lib/easter.mjs';
+import { createWorker } from '../worker/handler.mjs';
 import { model, raw, root } from './helpers.mjs';
-
-let server;
-let port;
-before(async () => {
-  server = createServer(model);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  port = server.address().port;
-});
-after(() => new Promise((resolve) => { server.close(resolve); server.closeAllConnections(); }));
 
 const CURL = { 'user-agent': 'curl/8.9.1', accept: '*/*' };
 const BROWSER = { 'user-agent': 'Mozilla/5.0', accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' };
 const JSON_ACCEPT = { 'user-agent': 'curl/8.9.1', accept: 'application/json' };
 const MAIL = raw.contact.find((c) => c.k === 'mail').v;
+const META = { hire: MAIL, csp: "default-src 'none'" };
+const ASSETS = { fetch: async () => new Response('<!doctype html><title>page</title>', { headers: { 'content-type': 'text/html; charset=utf-8' } }) };
+const worker = createWorker({ model, meta: META });
 
-function request(p, { method = 'GET', headers = CURL, target = server } = {}) {
-  return new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port: target.address().port, path: p, method, headers, agent: false }, (res) => {
-      const chunks = [];
-      res.on('data', (c) => chunks.push(c));
-      res.on('end', () => resolve({ status: res.statusCode, message: res.statusMessage, headers: res.headers, rawHeaders: res.rawHeaders, body: Buffer.concat(chunks).toString('utf8') }));
-    });
-    req.on('error', reject);
-    req.end();
-  });
+async function request(p, { method = 'GET', headers = CURL, scheme = 'https', target = worker } = {}) {
+  const res = await target.fetch(new Request(`${scheme}://const-nishant.in${p}`, { method, headers }), { ASSETS });
+  const body = await res.text();
+  return { status: res.status, message: res.statusText, headers: Object.fromEntries(res.headers), body };
 }
 
 const slug = raw.projects[0].slug;
@@ -47,7 +38,6 @@ test('text routes answer 200 text/plain with the 78-column page', async () => {
     assert.equal(r.headers['content-type'], 'text/plain; charset=utf-8', p);
     assert.equal(r.body, `${toText(page)}\n`, p);
     for (const line of r.body.split('\n')) assert.ok(line.length <= 78, `${p}: ${line}`);
-    assert.equal(Number(r.headers['content-length']), Buffer.byteLength(r.body), p);
   }
 });
 
@@ -64,7 +54,7 @@ test('trailing slashes and query strings do not matter; wget and bare clients ge
   assert.equal((await request('/stack?x=1')).body, (await request('/stack')).body);
   const wget = await request('/contact', { headers: { 'user-agent': 'Wget/1.21', accept: '*/*' } });
   assert.equal(wget.body, `${toText(contactPage(model))}\n`);
-  assert.equal((await request('/contact', { headers: {} })).status, 200);
+  assert.equal((await request('/contact', { headers: {} })).status, 302); // no User-Agent: not curl, so a browser
 });
 
 // ---------- JSON ----------
@@ -132,7 +122,6 @@ test('HEAD returns the headers of GET and no body', async () => {
   const head = await request('/projects', { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(head.body, '');
-  assert.equal(head.headers['content-length'], get.headers['content-length']);
   assert.equal(head.headers['x-hire-me'], MAIL);
 });
 
@@ -206,32 +195,23 @@ test('X-Hire-Me is on every response and carries the address from content/contac
   const post = await request('/', { method: 'POST' });
   assert.equal(post.headers['x-hire-me'], MAIL);
   for (const status of [200, 302, 404, 418, 400]) assert.ok(seen.has(status), `no ${status} in the sample`);
-  const r = await request('/');
-  assert.ok(r.rawHeaders.includes('X-Hire-Me'), 'header name spelled X-Hire-Me');
 });
 
-test('the address is read, not typed: changing the content changes the header, and no mail means no server', async () => {
+test('the address is read, not typed: changing the content changes the header, and no mail means no address', async () => {
   const content = loadContent(root);
   const other = structuredClone(content);
   other.contact.find((c) => c.k === 'mail').v = 'someone-else@example.test';
-  const s = http.createServer(createHandler(buildModel(other)));
-  await new Promise((resolve) => s.listen(0, '127.0.0.1', resolve));
-  try {
-    const r = await request('/', { target: s });
-    assert.equal(r.headers['x-hire-me'], 'someone-else@example.test');
-  } finally {
-    await new Promise((resolve) => { s.close(resolve); s.closeAllConnections(); });
-  }
+  const r = await request('/', { target: createWorker({ model: buildModel(other), meta: { ...META, hire: hireAddress(buildModel(other)) } }) });
+  assert.equal(r.headers['x-hire-me'], 'someone-else@example.test');
 
   const none = structuredClone(content);
   none.contact = none.contact.filter((c) => c.k !== 'mail');
   assert.throws(() => hireAddress(buildModel(none)), /no "mail" entry/);
-  assert.throws(() => createHandler(buildModel(none)), /X-Hire-Me/);
 });
 
-test('the address is not written in any source file of lib/, server/ or src/', () => {
+test('the address is not written in any source file of lib/, worker/ or src/', () => {
   const files = [];
-  for (const dir of ['lib', 'server', 'src']) for (const f of fs.readdirSync(path.join(root, dir), { recursive: true })) if (/\.(mjs|astro|js)$/.test(f)) files.push(path.join(root, dir, f));
+  for (const dir of ['lib', 'worker', 'src']) for (const f of fs.readdirSync(path.join(root, dir), { recursive: true })) if (/\.(mjs|astro|js)$/.test(f)) files.push(path.join(root, dir, f));
   for (const f of files) assert.ok(!fs.readFileSync(f, 'utf8').includes(MAIL), `${f} contains the address`);
 });
 

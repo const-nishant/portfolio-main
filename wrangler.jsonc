@@ -1,0 +1,22 @@
+{
+  // Static site (Astro build) + one Worker for the routes whose answer depends on User-Agent / Accept.
+  // Account and API token come from the environment (CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN), never from here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "const-nishant",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only these paths invoke the Worker (free plan: 100,000 Worker requests a day). Hashed assets, fonts and
+    // images never do. Kept equal to WORKER_PATHS in lib/respond.mjs by test/wrangler.test.mjs.
+    "run_worker_first": ["/", "/projects", "/projects/*", "/stack", "/contact", "/coffee"]
+  },
+  // The apex is a Custom Domain. www is not: a Custom Domain Worker only sees its exact hostname, and
+  // run_worker_first matches paths only, so www is redirected by a Cloudflare Redirect Rule (docs/deploy.md).
+  "routes": [{ "pattern": "const-nishant.in", "custom_domain": true }],
+  // Turned off after go-live; until then the workers.dev address is how the Worker is tried before DNS moves.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}
