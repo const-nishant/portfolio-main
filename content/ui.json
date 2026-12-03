@@ -84,10 +84,10 @@
     "tree": [
       {
         "label": "core/  validator",
-        "message": "core/ — reads each JSON file once, validates it, then hands the same struct to every renderer."
+        "message": "core/ — reads each JSON file once, validates it, then hands the same object to every renderer."
       },
       {
-        "label": "data/projects/",
+        "label": "content/projects/",
         "message": "{n} files · one per project"
       }
     ],
@@ -140,9 +140,9 @@
       "api": "API · same file over HTTP"
     },
     "messages": {
-      "opened": "\"data/projects/{slug}.json\" opened · rendered to cli, ssh, api",
-      "rendered": "\"data/projects/{slug}.json\" rendered to cli, ssh, api",
-      "deleteRequired": "E: data/projects/{slug}.json: \"{field}\" is required — nothing rendered",
+      "opened": "\"content/projects/{slug}.json\" opened · rendered to cli, ssh, api",
+      "rendered": "\"content/projects/{slug}.json\" rendered to cli, ssh, api",
+      "deleteRequired": "E: content/projects/{slug}.json: \"{field}\" is required — nothing rendered",
       "cleared": "1 line less · warning cleared",
       "unknownField": "W: unknown field \"draft\" — ignored, everything still renders",
       "draftExists": "\"draft\" already added",

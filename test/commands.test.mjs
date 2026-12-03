@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apiRequest, commandViews, evaluate, pipeText } from '../lib/index.mjs';
+import { apiRequest, commandViews, evaluate, pipeText, projectFilePath } from '../lib/index.mjs';
 import { model, raw } from './helpers.mjs';
 
 const views = commandViews(model);
@@ -49,6 +49,16 @@ test('decisions: one variant per project, in project order, lines from the proje
     assert.equal(v.foot, 'exit 0');
     assert.deepEqual(v.lines, p.decisions.map((x) => `${x.key.padEnd(10)} ${x.value}`));
   });
+});
+
+test('FILES copy points at the real files: content/projects/<slug>.json, never data/projects', () => {
+  const text = JSON.stringify(raw.ui.filesEditor);
+  assert.equal(text.includes('data/projects'), false);
+  assert.ok(raw.ui.filesEditor.tree.some((n) => n.label === 'content/projects/'));
+  assert.ok(raw.ui.filesEditor.messages.opened.includes('content/projects/{slug}.json'));
+  assert.equal(projectFilePath('sonorus'), 'content/projects/sonorus.json');
+  assert.equal(text.includes('struct'), false);
+  assert.ok(text.includes('hands the same object to every renderer'));
 });
 
 test('the FILES api pane shows the real request', () => {
