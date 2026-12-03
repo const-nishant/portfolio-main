@@ -2,7 +2,7 @@
 // `Accept: application/json` requests here; everything else is served as static files.
 // Routes: /  /projects  /projects/<slug>  /stack  /contact   (GET and HEAD only)
 import http from 'node:http';
-import { contactJson, contactPage, indexJson, manPage, methodNotAllowedText, notFoundText, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText, unknownProjectText } from '../lib/index.mjs';
+import { contactJson, contactPage, indexJson, manPage, methodNotAllowedText, notFoundText, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText } from '../lib/index.mjs';
 import { teapotJson, teapotText, TEAPOT_REASON, TEAPOT_STATUS } from './easter.mjs';
 
 // Browsers that land on a text route are sent to the matching part of the page.
@@ -59,7 +59,7 @@ export function createHandler(model) {
     const fail = (status, message, extra) => (want.json ? json(status, { status, error: http.STATUS_CODES[status] }, extra) : text(status, message, extra));
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      return fail(405, methodNotAllowedText(model, req.method), { allow: 'GET, HEAD' });
+      return fail(405, methodNotAllowedText(model), { allow: 'GET, HEAD' });
     }
     let pathname;
     try {
@@ -76,7 +76,7 @@ export function createHandler(model) {
     }
     if (!r) return fail(404, notFoundText(model, pathname));
 
-    if (r.name === 'project' && !model.projectBySlug[r.slug]) return fail(404, unknownProjectText(model, r.slug));
+    if (r.name === 'project' && !model.projectBySlug[r.slug]) return fail(404, notFoundText(model, pathname));
 
     const anchor = PAGE_ANCHOR[pathname] ?? (r.name === 'project' ? '/#projects' : null);
     if (want.html && anchor) return text(302, `see ${anchor}`, { location: anchor });

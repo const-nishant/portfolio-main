@@ -102,14 +102,14 @@ test('negotiate: JSON only when asked for and HTML is not also asked for; q=0 me
 
 // ---------- errors ----------
 
-test('unknown path and unknown slug: 404 text that points at /projects', async () => {
+test('unknown path and unknown slug: the "no manual entry" 404 text', async () => {
   const a = await request('/nowhere');
   assert.equal(a.status, 404);
   assert.equal(a.headers['content-type'], 'text/plain; charset=utf-8');
-  assert.equal(a.body, '404 Not Found: /nowhere — try /projects instead\n');
+  assert.equal(a.body, 'nishant: no manual entry for /nowhere\n\nTry: curl const-nishant.in/projects\n');
   const b = await request('/projects/nope');
   assert.equal(b.status, 404);
-  assert.equal(b.body, '404 Not Found: no project "nope" — try /projects instead\n');
+  assert.equal(b.body, 'nishant: no manual entry for /projects/nope\n\nTry: curl const-nishant.in/projects\n');
   assert.equal((await request('/projects/a/b')).status, 404);
 });
 
@@ -118,7 +118,7 @@ test('only GET and HEAD: other methods get 405 with an Allow header', async () =
     const r = await request('/projects', { method });
     assert.equal(r.status, 405, method);
     assert.equal(r.headers.allow, 'GET, HEAD');
-    assert.equal(r.body, `405 Method Not Allowed: ${method} — this site is read-only, use GET\n`);
+    assert.equal(r.body, '405 method not allowed. This manual is read-only: GET and HEAD only.\n');
   }
 });
 

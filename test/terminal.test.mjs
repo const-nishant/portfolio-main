@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { WIDTH, condensedExperience, contactJson, contactPage, indexJson, manPage, notFoundText, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText, unknownProjectText, methodNotAllowedText } from '../lib/index.mjs';
+import { WIDTH, condensedExperience, contactJson, contactPage, indexJson, manPage, notFoundText, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText, methodNotAllowedText } from '../lib/index.mjs';
 import { expectedStack, model, raw } from './helpers.mjs';
 
 const pages = () => ({
@@ -68,10 +68,15 @@ test('contact list: every transport with its value, then the derived count', () 
   assert.equal(lines.at(-1), `${raw.contact.length} transports · exit 0`);
 });
 
-test('error texts are filled from content', () => {
-  assert.equal(notFoundText(model, '/x'), '404 Not Found: /x — try /projects instead');
-  assert.equal(unknownProjectText(model, 'nope'), '404 Not Found: no project "nope" — try /projects instead');
-  assert.equal(methodNotAllowedText(model, 'POST'), '405 Method Not Allowed: POST — this site is read-only, use GET');
+test('error texts: the 404 manual-entry text and the 405 line, 78 columns', () => {
+  assert.equal(notFoundText(model, '/x'), 'nishant: no manual entry for /x\n\nTry: curl const-nishant.in/projects');
+  assert.equal(notFoundText(model, '/projects/nope'), 'nishant: no manual entry for /projects/nope\n\nTry: curl const-nishant.in/projects');
+  assert.equal(methodNotAllowedText(model), '405 method not allowed. This manual is read-only: GET and HEAD only.');
+  const long = notFoundText(model, `/${'a'.repeat(200)}`);
+  for (const l of long.split('\n')) assert.ok(l.length <= WIDTH, l);
+  assert.ok(long.split('\n')[0].endsWith('...'));
+  assert.equal(notFoundText(model, `/${'a'.repeat(48)}`).split('\n')[0].length, WIDTH); // exactly fits: not cut
+  for (const l of methodNotAllowedText(model).split('\n')) assert.ok(l.length <= WIDTH);
 });
 
 test('JSON: projects carry the same fields as the FILES editor (tags are "stack"); lists are derived', () => {

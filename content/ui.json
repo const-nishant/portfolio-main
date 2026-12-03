@@ -89,9 +89,8 @@
     "projectsFoot": "{n} projects · exit 0",
     "stackFoot": "{n} technologies · derived, never typed by hand · exit 0",
     "contactFoot": "{n} transports · exit 0",
-    "notFound": "404 Not Found: {path} — try /projects instead",
-    "unknownProject": "404 Not Found: no project \"{slug}\" — try /projects instead",
-    "methodNotAllowed": "405 Method Not Allowed: {method} — this site is read-only, use GET"
+    "notFound": "nishant: no manual entry for {path}\n\nTry: curl {domain}/projects",
+    "methodNotAllowed": "405 method not allowed. This manual is read-only: GET and HEAD only."
   },
   "filesEditor": {
     "tree": [

@@ -152,10 +152,6 @@
           "type": "string",
           "minLength": 1
         },
-        "unknownProject": {
-          "type": "string",
-          "minLength": 1
-        },
         "methodNotAllowed": {
           "type": "string",
           "minLength": 1
@@ -167,7 +163,6 @@
         "stackFoot",
         "contactFoot",
         "notFound",
-        "unknownProject",
         "methodNotAllowed"
       ],
       "additionalProperties": false
