@@ -6,7 +6,9 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4321', ...devices['Desktop Chrome'] },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  // Hinting off gives fractional glyph advances like the design's capture (and macOS/Windows
+  // browsers); with Linux headless defaults every advance is rounded to whole pixels and `ch` units shift.
+  projects: [{ name: 'chromium', use: { browserName: 'chromium', launchOptions: { args: ['--font-render-hinting=none'] } } }],
   webServer: {
     command: 'npm run build && node e2e/serve.mjs 4321',
     url: 'http://127.0.0.1:4321',
