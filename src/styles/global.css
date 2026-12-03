@@ -223,6 +223,10 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .m-link { display: inline-block; text-decoration: none; min-height: 36px; padding: 6px 12px; border: 1px solid var(--mut); background: transparent; color: var(--fg); font: 13px var(--mono); }
 .m-link .k { color: var(--mut); }
 .m-link .s { color: var(--acc); }
+a.m-link:hover { text-decoration: none; }
+a.m-link .u { text-underline-offset: 3px; }
+a.m-link:hover .u, a.m-link:focus-visible .u { text-decoration: underline; }
+.m-link--plain { border-style: dashed; }
 .m-efoot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 12px 24px; border-top: 1px solid var(--rule); font: 13px var(--mono); }
 .m-efoot .g { display: flex; gap: 8px; flex-wrap: wrap; }
 .m-efoot button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--mut); background: transparent; color: var(--fg); }

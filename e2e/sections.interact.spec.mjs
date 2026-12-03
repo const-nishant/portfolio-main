@@ -149,25 +149,29 @@ test('PROJECTS stack tags load a grep for that tag in SYNOPSIS', async ({ page }
   await inView(page, 'synopsis');
 });
 
-test('PROJECTS links: URLs open in a new tab; non-URL values (private) copy and say copied; "$ man 7" copies', async ({ page }) => {
+test('PROJECTS links: URLs open in a new tab with only the URL underlined on hover; non-URL values (private) are plain text; "$ man 7" copies', async ({ page }) => {
   const url = projects.find((q) => /^github\.com\//.test(q.links[0].value));
   await page.locator(`#ptab-${url.slug}`).click();
   const open = page.locator(`#project-${url.slug} a.m-link`).first();
   await expect(open).toHaveAttribute('href', `https://${url.links[0].value}`);
   await expect(open).toHaveAttribute('target', '_blank');
   await expect(open).toHaveAttribute('rel', /noopener/);
+  await expect(open.locator('.u')).toHaveCSS('text-decoration-line', 'none');
+  await open.hover();
+  await expect(open.locator('.u')).toHaveCSS('text-decoration-line', 'underline'); // only the URL text
+  await expect(open).toHaveCSS('text-decoration-line', 'none');
+  await expect(open.locator('.k')).toHaveCSS('text-decoration-line', 'none');
+  await expect(open.locator('.s')).toHaveCSS('text-decoration-line', 'none');
   const p = projects.find((q) => !/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(q.links[0].value));
   await page.locator(`#ptab-${p.slug}`).click();
-  const link = page.locator(`#project-${p.slug} button.m-link`).first();
-  await link.click();
-  expect(await clip(page)).toBe(p.links[0].value);
-  await expect(link.locator('.s')).toHaveText('copied ✓');
+  const plain = page.locator(`#project-${p.slug} .m-link--plain`).first();
+  await expect(plain).toHaveText(`${p.links[0].label} ${p.links[0].value}`); // no copy label, nothing to click
+  await expect(page.locator(`#project-${p.slug} button.m-link`)).toHaveCount(0);
   const man = page.locator(`#project-${p.slug} [data-copy-key="pman-${p.slug}"]`);
   await expect(man).toHaveText(`$ man 7 ${p.slug}`);
   await man.click();
   expect(await clip(page)).toBe(`man 7 ${p.slug}`);
   await expect(man).toHaveText('copied ✓');
-  await expect(link.locator('.s')).toHaveText('copy'); // one "copied" at a time
 });
 
 // ---------- COMMANDS ----------
