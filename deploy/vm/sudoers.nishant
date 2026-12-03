@@ -1,2 +1,0 @@
-# /etc/sudoers.d/nishant-deploy (mode 0440). The deploy user may run the activation script and nothing else.
-deploy ALL=(root) NOPASSWD: /usr/local/sbin/nishant-activate [0-9a-f]*

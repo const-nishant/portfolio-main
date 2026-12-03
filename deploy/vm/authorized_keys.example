@@ -1,3 +1,0 @@
-# /home/deploy/.ssh/authorized_keys   (the public half of the key stored in the GitHub secret DEPLOY_SSH_KEY)
-# "restrict" turns off port forwarding, agent forwarding, X11 and the pty; command= runs the wrapper for every login.
-restrict,command="/usr/local/bin/nishant-deploy" ssh-ed25519 AAAA...replace-with-the-public-key... github-actions-deploy
