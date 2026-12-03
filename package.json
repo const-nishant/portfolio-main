@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "validate": "node tools/validate-content.mjs",
+    "fonts": "node tools/fonts.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "prebuild": "npm run validate",
+    "prebuild": "npm run validate && npm run fonts",
+    "predev": "npm run fonts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -15,7 +17,9 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "ajv": "^8.17.1",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "fontverter": "^2.1.0",
+    "subset-font": "^2.10.0"
   },
   "engines": {
     "node": ">=26"
