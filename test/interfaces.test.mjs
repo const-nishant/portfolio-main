@@ -15,9 +15,9 @@ const withFlags = (terminal, ssh) => {
 const row = (m, k) => m.contact.find((c) => c.k === k);
 const seeAlso = (m, label) => m.links.seeAlso.find((l) => l.label === label);
 
-test('both flags are false in the committed content (go-live flips terminal in Phase 5, ssh in Phase 6)', () => {
+test('committed content: terminal is live (flipped at go-live, 2026-12-03); ssh stays planned (Phase 6 is blocked until there is a VM)', () => {
   const { interfaces } = loadContent(root);
-  assert.deepEqual(liveFlags(interfaces), { terminal: false, ssh: false });
+  assert.deepEqual(liveFlags(interfaces), { terminal: true, ssh: false });
 });
 
 test('nothing live: the planned wording everywhere', () => {
