@@ -1,0 +1,74 @@
+/* Design tokens, from design/Main.dc.html (the `c` palette in renderVals) and
+   design/DesignSystem.dc.html. One accent (green); the design's blue / violet /
+   amber options are an editor control and are not shipped.
+
+   Theme: <html data-theme="dark|light"> is set before first paint by the inline
+   script in Base.astro. Without JavaScript the media query below follows
+   prefers-color-scheme, falling back to dark. */
+
+:root {
+  --mono: 'JetBrains Mono', monospace;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+
+  /* dark */
+  --bg: #0b0b0c;
+  --fg: #ededef;
+  --mut: #a1a1a8;
+  --rule: #26262b;
+  --raised: #131315;
+  --grid: rgba(255, 255, 255, 0.035);
+  --acc: #3ddc84;
+  --tint: #0f2a1b;
+  --mark: #3ddc84;
+  --on-acc: #0b0b0c; /* text on an accent-coloured button */
+
+  /* stdout panels are black in both themes */
+  --out: #000000;
+  --out-t: #ededef;
+  --out-b: #c4c4ca;
+  --out-d: #8c8c94;
+  --out-r: #232327;
+  --acc-out: #3ddc84;
+  --tint-out: #0f2a1b;
+  --red: #ff6b6b;
+  --amber: #ffb224;
+
+  /* colour of the focus ring; panels that set their own surface override it */
+  --ring: var(--fg);
+
+  /* Sticky header height at desktop widths; section min-height subtracts it.
+     Measured with the shipped fonts (e2e/layout.spec.mjs fails if it drifts).
+     The design file's comment says 61px, which its own fonts did not reproduce. */
+  --header-h: 68px;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --fg: #0b0b0c;
+  --mut: #5e5e66;
+  --rule: #e4e4e8;
+  --raised: #f6f6f7;
+  --grid: rgba(11, 11, 12, 0.04);
+  --acc: #0a7a3a;
+  --tint: #e6f6ec;
+  --on-acc: #ffffff;
+  --out: #0b0b0c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #ffffff;
+    --fg: #0b0b0c;
+    --mut: #5e5e66;
+    --rule: #e4e4e8;
+    --raised: #f6f6f7;
+    --grid: rgba(11, 11, 12, 0.04);
+    --acc: #0a7a3a;
+    --tint: #e6f6ec;
+    --on-acc: #ffffff;
+    --out: #0b0b0c;
+  }
+}
+
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
