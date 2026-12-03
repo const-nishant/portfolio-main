@@ -1,0 +1,36 @@
+---
+import { model } from '../data.mjs';
+import { around } from '../text.mjs';
+
+const { shell, ui, projects } = model;
+const intro = around(ui.sections.bugs, 'sudo hire nishant');
+const colorClass = { outD: 'c-d', accOut: 'c-acc', outT: 'c-t' };
+// "ls ~/projects" is derived from the project slugs, not read from content.
+const lines = (cmd, entry) => (cmd === 'ls ~/projects' ? [{ text: projects.map((p) => p.slug).join('  '), color: entry.lines[0].color }] : entry.lines);
+const [user, tail] = [shell.prompt.slice(0, shell.prompt.indexOf(':')), shell.prompt.slice(shell.prompt.indexOf(':'))];
+---
+<section class="m-sec" id="bugs">
+  <h2 class="sec-h" tabindex="-1">BUGS</h2>
+  <div class="sec-body">
+    {intro ? (
+      <p class="lede">{intro[0]}<code>{intro[1]}</code>{intro[2]}</p>
+    ) : <p class="lede">{ui.sections.bugs}</p>}
+    <div class="out tty1">
+      <div class="tty1-top"><span>tty1 · guest session</span><button type="button" data-needs-js>clear</button></div>
+      <div class="tty1-hist" aria-live="polite">
+        <div data-reveal hidden>
+          {Object.entries(shell.commands).map(([cmd, entry]) => (
+            <>
+              <div class="c-d">{shell.prompt} {cmd}</div>
+              {lines(cmd, entry).map((l) => <div class={colorClass[l.color]}>{l.text}</div>)}
+            </>
+          ))}
+        </div>
+        <div class="prompt"><span class="u">{user}</span><span class="t">{tail}</span> <span class="cur"></span></div>
+      </div>
+      <div class="tty1-btns" data-needs-js>
+        {Object.keys(shell.commands).map((cmd) => <button type="button">{cmd}</button>)}
+      </div>
+    </div>
+  </div>
+</section>

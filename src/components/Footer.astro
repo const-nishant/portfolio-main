@@ -1,0 +1,47 @@
+---
+import { model } from '../data.mjs';
+
+const { profile, ui, links, commands } = model;
+const city = profile.location.split(',')[0];
+const modes = Object.keys(commands.modes); // web, terminal, ssh
+---
+<footer class="ftr">
+  <div class="ftr-cols">
+    <div class="c1">
+      <span class="brand">{profile.handle}<span>_</span></span>
+      <p class="blurb">{profile.footerBlurb}</p>
+      <span class="tz">{city} · {profile.timezone}</span>
+    </div>
+    <div class="c2">
+      <span class="cap">SECTIONS</span>
+      {ui.toc.map((t, i) => <a href={`#${t.id}`}><span>{String(i + 1).padStart(2, '0')}</span> {t.title.toLowerCase()}</a>)}
+    </div>
+    <div class="c3">
+      <span class="cap">ELSEWHERE</span>
+      {links.elsewhere.map((l) => {
+        const external = l.href.startsWith('http');
+        return <a href={l.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{l.label}{external ? ' ↗' : ''}</a>;
+      })}
+    </div>
+  </div>
+
+  <div class="ftr-mode" data-needs-js>
+    <div class="row">
+      <span>read this page in</span>
+      <div class="radios" role="radiogroup" aria-label="Interface">
+        {modes.map((m) => <button type="button" role="radio" aria-checked={String(m === 'web')}>{m}{m !== 'web' && <span> · planned</span>}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr-big">
+    <span class="word" aria-hidden="true">{profile.handle}</span>
+    <a class="exit btn" href="#top"><span class="d">$</span> exit <span class="m">· back to top ↑</span></a>
+  </div>
+
+  <div class="ftr-end">
+    <span>{profile.domain}</span>
+    <span class="col">{profile.footerColophon}</span>
+    <b>{profile.man.title}</b>
+  </div>
+</footer>

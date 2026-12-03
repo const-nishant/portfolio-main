@@ -1,0 +1,44 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { model } from '../data.mjs';
+
+const { profile } = model;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.man.title.toLowerCase()} — home</title>
+    <meta name="description" content={profile.footerBlurb} />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Sets the theme before first paint: saved choice, else prefers-color-scheme, else dark. -->
+    <script is:inline>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <noscript>
+      <style>
+        [data-needs-js] { display: none !important; }
+        [data-reveal][hidden] { display: block !important; }
+        .cmdpanel[hidden] { display: flex !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page" id="top">
+      <div class="m-wrap">
+        <slot />
+      </div>
+    </div>
+  </body>
+</html>

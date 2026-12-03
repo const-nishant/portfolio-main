@@ -1,0 +1,23 @@
+---
+import { model } from '../data.mjs';
+
+const about = model.profile.about; // keys: -q, default, -v
+const keys = Object.keys(about);
+const start = 'default';
+---
+<section class="m-sec" id="description">
+  <h2 class="sec-h" tabindex="-1">DESCRIPTION</h2>
+  <div class="sec-body">
+    <div class="pills" data-needs-js>
+      {keys.map((k) => <button type="button" class="pill pill--lg" aria-pressed={String(k === start)}>{about[k].command}</button>)}
+    </div>
+    {keys.map((k) => (
+      <div data-reveal hidden={k !== start}>
+        <div class="cmdline"><span class="acc">$</span> {about[k].command}</div>
+        <div class="desc" style="margin-top:16px">
+          {about[k].paragraphs.map((p) => <p class={p.color === 'mut' ? 'mut' : ''}>{p.text}</p>)}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

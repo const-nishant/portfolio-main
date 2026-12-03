@@ -1,0 +1,65 @@
+---
+import { model } from '../data.mjs';
+import { stats } from '../../lib/index.mjs';
+
+const { profile, ui } = model;
+const [word, section] = profile.man.title.toLowerCase().split('('); // "nishant", "1)"
+const flags = Object.entries(profile.nameFlags).map(([key, f]) => ({
+  key,
+  label: key === 'whatis' || key === 'whoami' ? key : `--${key}`,
+  command: f.command,
+  output: f.output ?? (key === 'studying' ? profile.studying.short : ''),
+}));
+const ctaClass = ['cta--primary', '', 'cta--quiet', 'cta--accent'];
+// "shell:<command>" targets run in the BUGS shell; without JavaScript they just go there.
+const href = (target) => '#' + (target.startsWith('shell:') ? 'bugs' : target);
+---
+<section class="m-sec" id="name">
+  <div class="sec-label" aria-hidden="true">NAME</div>
+  <div class="sec-body">
+    <div>
+      <div class="prompt-line"><span>$</span> <span class="type">man {word}</span></div>
+      <h1>{word}<span class="p">({section}</span><span class="cur"></span></h1>
+      <div class="meta">
+        <span class="who">{profile.name}</span>
+        <span class="role">{profile.title}</span>
+        <span>{profile.subtitle}</span>
+        <span>a.k.a. <b>{profile.handle}</b></span>
+        <span>{profile.location}</span>
+      </div>
+      <p class="tagline">{profile.tagline}</p>
+    </div>
+
+    <div class="ctas">
+      {ui.ctas.map((c, i) => <a class={`cta btn ${ctaClass[i] ?? ''}`} href={href(c.target)} data-target={c.target}>{c.label}</a>)}
+    </div>
+
+    <div class="m-stats">
+      {stats(model).map((s) => (
+        <a class="stat btn" href="#synopsis" title="load this pipe" data-source={s.source}>
+          <span class="n">{s.n}</span>
+          <span class="l">{s.label}</span>
+          <span class="p"><span>$</span> {s.pipe}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="ask">
+      <div class="pills" data-needs-js>
+        <span class="k">ASK THE BINARY</span>
+        {flags.map((f) => <button type="button" class="pill" aria-pressed={String(f.key === 'whoami')} data-flag={f.key}>{f.label}</button>)}
+      </div>
+      {flags.map((f) => (
+        <div data-reveal hidden={f.key !== 'whoami'} data-flag-out={f.key}>
+          <div class="cmdline"><span class="d">$</span> {f.command}</div>
+          <p class="a" aria-live="polite">{f.output}</p>
+        </div>
+      ))}
+    </div>
+
+    <nav class="toc" aria-label="Sections">
+      <span>CONTENTS</span>
+      {ui.toc.map((t, i) => <a href={`#${t.id}`}><b>{String(i + 1).padStart(2, '0')}</b> {t.title}</a>)}
+    </nav>
+  </div>
+</section>

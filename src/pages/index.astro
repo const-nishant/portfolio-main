@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Name from '../components/Name.astro';
+import Synopsis from '../components/Synopsis.astro';
+import Description from '../components/Description.astro';
+import Projects from '../components/Projects.astro';
+import Commands from '../components/Commands.astro';
+import Files from '../components/Files.astro';
+import SeeAlso from '../components/SeeAlso.astro';
+import Bugs from '../components/Bugs.astro';
+import Footer from '../components/Footer.astro';
+import { model } from '../data.mjs';
+
+// The sections below are written in this order; content/ui.json (toc) must agree.
+const order = ['name', 'synopsis', 'description', 'projects', 'commands', 'files', 'see-also', 'bugs'];
+if (JSON.stringify(model.ui.toc.map((t) => t.id)) !== JSON.stringify(order)) {
+  throw new Error(`content/ui.json toc ids [${model.ui.toc.map((t) => t.id)}] do not match the page sections [${order}]`);
+}
+---
+<Base>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Name />
+    <Synopsis />
+    <Description />
+    <Projects />
+    <Commands />
+    <Files />
+    <SeeAlso />
+    <Bugs />
+  </main>
+  <Footer />
+</Base>

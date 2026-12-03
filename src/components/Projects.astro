@@ -1,0 +1,56 @@
+---
+import { model } from '../data.mjs';
+
+const { projects, ui, links } = model;
+---
+<section class="m-sec" id="projects">
+  <h2 class="sec-h" tabindex="-1">PROJECTS</h2>
+  <div class="sec-body">
+    <p class="lede" style="max-width:34em">{ui.sections.projects}</p>
+
+    <div class="ptabs" role="tablist" aria-label="Projects" data-needs-js>
+      {projects.map((p, i) => (
+        <button class="m-ptab" type="button" role="tab" aria-selected={String(i === 0)} aria-controls={`project-${p.slug}`} id={`ptab-${p.slug}`}>
+          <span class="i">{p.id}</span><span class="n">{p.name}</span>
+        </button>
+      ))}
+    </div>
+
+    {projects.map((p, i) => (
+      <article class="proj" id={`project-${p.slug}`} role="tabpanel" aria-labelledby={`ptab-${p.slug}`} data-reveal hidden={i !== 0}>
+        <header class="m-ehead">
+          <div class="l">
+            <span class="ref">{p.id} · {p.slug}(7)</span>
+            <h3>{p.name}</h3>
+            <span class="sum">{p.summary}</span>
+          </div>
+          <div class="m-emeta">
+            <span class={p.status === 'active' ? 'acc' : 'mut'}>● {p.label}</span>
+            <span class="per">{p.period}</span>
+          </div>
+        </header>
+        <dl class="m-dl">
+          <dt>ROLE</dt>
+          <dd>{p.role}</dd>
+          <dt>WHAT I BUILT</dt>
+          <dd><ul>{p.built.map((b) => <li>{b}</li>)}</ul></dd>
+          <dt>DECISIONS</dt>
+          <dd class="dec">{p.decisions.map((d) => <div><span>{d.key}</span> <span>{d.value}</span></div>)}</dd>
+          <dt>STACK</dt>
+          <dd class="stk">{p.tags.map((t) => <a class="tagbtn btn" href="#synopsis" title="find other projects with this">{t} ↑</a>)}</dd>
+          <dt>LINKS</dt>
+          <dd class="lnk">{p.links.map((l) => <button class="m-link" type="button"><span class="k">{l.label}</span> {l.value} <span class="s">copy</span></button>)}</dd>
+        </dl>
+        <footer class="m-efoot" data-needs-js>
+          <span class="g"><button type="button">← prev</button><button type="button">next →</button></span>
+          <span class="g"><button type="button">open its JSON in FILES ↓</button><button type="button">$ man 7 {p.slug}</button></span>
+        </footer>
+      </article>
+    ))}
+
+    <div class="more">
+      <span>also on github —</span>
+      {links.moreOnGithub.map((o) => <a href={o.href} target="_blank" rel="noopener"><b>{o.name}</b> <span>({o.note})</span></a>)}
+    </div>
+  </div>
+</section>

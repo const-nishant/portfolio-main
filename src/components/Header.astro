@@ -1,0 +1,35 @@
+---
+import { model } from '../data.mjs';
+const { man } = model.profile;
+---
+<header class="hdr">
+  <a class="hdr-home" href="#top">{man.title}</a>
+  <span class="hdr-sub">{man.subtitle}</span>
+  <div data-needs-js>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-pressed="false">light</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">dark</button>
+    </div>
+  </div>
+</header>
+<script is:inline>
+  // Theme switch. The pre-paint script in <head> chose the starting theme;
+  // this marks the matching button and saves a click.
+  (function () {
+    var root = document.documentElement;
+    var btns = document.querySelectorAll('[data-theme-btn]');
+    function mark() {
+      var t = root.getAttribute('data-theme');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === t)); });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-theme-btn');
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        mark();
+      });
+    });
+    mark();
+  })();
+</script>
