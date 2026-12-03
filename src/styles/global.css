@@ -344,8 +344,26 @@ a.m-link:hover .u, a.m-link:focus-visible .u { text-decoration: underline; }
 .tty1 { font: 14px/1.7 var(--mono); }
 .tty1-top { display: flex; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid var(--out-r); color: var(--out-d); font-size: 12px; }
 .tty1-top button { border: 0; background: transparent; color: var(--out-d); font: 12px var(--mono); padding: 0; }
-.tty1-hist { padding: 12px 16px; min-height: 150px; box-sizing: content-box; } /* the design has no global border-box */
-.tty1-hist > div { white-space: pre-wrap; }
+.tty1-hist { padding: 12px 16px; min-height: 150px; box-sizing: content-box; position: relative; overflow: hidden; } /* the design has no global border-box */
+.tty1-hist > div, .tty1-hist > form { white-space: pre-wrap; }
+.tty1-hist > form { margin: 0; }
+.shell-in { font: inherit; color: var(--out-t); background: transparent; border: 0; padding: 0; margin: 0; min-width: 1ch; field-sizing: content; caret-color: var(--out-t); caret-shape: block; }
+.shell-in:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+html[data-js] .tty1 .prompt:focus-within .cur { display: none; } /* the field's own caret blinks while it has focus */
+.train { position: absolute; left: 0; bottom: 8px; margin: 0; font: inherit; line-height: 1.25; white-space: pre; color: var(--acc-out); pointer-events: none; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  body.crumble { overflow-x: clip; }
+  body.crumble .m-sec, body.crumble .ftr { animation: crumble 1s ease-in forwards; transform-origin: 50% 0; --cx: -12px; --cr: -1deg; }
+  body.crumble .m-sec:nth-child(3n+2) { --cx: 16px; --cr: 1.4deg; }
+  body.crumble .m-sec:nth-child(3n) { --cx: -6px; --cr: .8deg; }
+  body.crumble .ftr { --cx: 10px; --cr: -1.6deg; }
+}
+@keyframes crumble {
+  0% { transform: none; }
+  12% { transform: translate(var(--cx), 2px) rotate(var(--cr)); }
+  24% { transform: translate(calc(var(--cx) * -.6), -2px) rotate(calc(var(--cr) * -.6)); }
+  100% { transform: translate(calc(var(--cx) * 2), 90px) rotate(calc(var(--cr) * 3)) scale(.92); }
+}
 .tty1 .prompt .u { color: var(--acc-out); }
 .tty1 .prompt .t { color: var(--out-d); }
 .tty1 .prompt .cur { background: var(--out-t); }

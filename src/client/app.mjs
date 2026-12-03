@@ -1,12 +1,12 @@
 // Interactions for the whole page. The HTML is complete without this file (every variant is in
 // it); this adds the clicks, keys and state. One click listener, one keydown listener, and a
 // handful of state variables: the pipe, the selected project, each command's variant, the editor.
-import { editor, evaluate, removeAt, toggleFilter, undo as undoChain } from '../../lib/index.mjs';
+import { TRAIN, editor, evaluate, recall, remember, removeAt, runCommand, toggleFilter, undo as undoChain } from '../../lib/index.mjs';
 import { builderControls, builderTop, stdoutPanel } from '../render/synopsis.mjs';
 import { editor as editorHtml } from '../render/editor.mjs';
 import { commandRun } from '../render/commands.mjs';
 import { esc } from '../render/html.mjs';
-import { $, $$, announce, arrowKeys, choose, copyFrom, forgetCopied, go, paintCopied, setHTML, toTop } from './dom.mjs';
+import { $, $$, announce, arrowKeys, choose, copyFrom, forgetCopied, go, paintCopied, reducedMotion, setHTML, toTop } from './dom.mjs';
 
 const data = JSON.parse(document.getElementById('app-data').textContent);
 const model = data.model;
@@ -131,21 +131,91 @@ function onEditorKeydown(e) {
   }
 }
 
-// ---------- BUGS (the fake shell) ----------
+// ---------- BUGS (the shell) ----------
+// Commands come from lib/shell.mjs (visible ones from content/shell.json, hidden ones in code).
+// Typed commands and the buttons go through the same runShell().
 
-const shellClass = { outD: 'c-d', accOut: 'c-acc', outT: 'c-t' };
-let history = [];
+const shellClass = { outD: 'c-d', accOut: 'c-acc', outT: 'c-t', mut: 'c-d', fg: '' };
+const SHELL_LINES = 9;
+let history = []; // what is drawn: [{ text, cls, decor }], the last 9 lines
+let typed = []; // what was run: for the up / down arrows
+let recallAt = 0;
+let draft = '';
+const shellInput = $('#shell-input');
 
-function runShell(cmd) {
-  const entry = model.shell.commands[cmd];
-  const lines = cmd === 'ls ~/projects' ? [{ text: model.projects.map((p) => p.slug).join('  '), color: entry.lines[0].color }] : entry.lines;
-  history = history.concat([[`${model.shell.prompt} ${cmd}`, 'c-d']], lines.map((l) => [l.text, shellClass[l.color]])).slice(-9);
+const print = (lines) => {
+  history = history.concat(lines.map((l) => ({ text: l.text, cls: shellClass[l.color] ?? '', decor: Boolean(l.decor) }))).slice(-SHELL_LINES);
   drawShell();
-}
+};
 
 function drawShell() {
-  $('[data-hist]').innerHTML = history.map(([text, cls]) => `<div class="${cls}">${esc(text)}</div>`).join('');
+  $('[data-hist]').innerHTML = history.map((h) => `<div class="${h.cls}"${h.decor ? ' aria-hidden="true"' : ''}>${esc(h.text)}</div>`).join('');
 }
+
+// The announcement is the new output only, in the one polite live region (not the whole history again).
+const say = (lines) => { const t = lines.filter((l) => !l.decor).map((l) => l.text).join('. '); if (t) announce(t); };
+
+function runShell(raw) {
+  const r = runCommand(model, raw, data.build);
+  typed = remember(typed, r.command);
+  recallAt = typed.length;
+  draft = '';
+  print([{ text: `${model.shell.prompt} ${r.command}`, color: 'outD' }]);
+  $('.tty1').dataset.exit = String(r.exit);
+  if (r.effect === 'train' && !reducedMotion()) { startTrain(); return; } // the picture is the output
+  if (r.effect === 'crumble' && !reducedMotion() && !crumbling) { crumble(() => { print(r.lines); say(r.lines); }); return; }
+  print(r.lines);
+  say(r.lines);
+}
+
+// sl: a train crosses the shell output in 3 seconds. It is aria-hidden, ignores the pointer, never takes
+// focus, and Esc stops it. (With reduced motion runShell prints the picture instead.)
+let train = null;
+function startTrain() {
+  if (train) return;
+  const host = $('.tty1-hist');
+  const el = document.createElement('pre');
+  el.className = 'train';
+  el.setAttribute('aria-hidden', 'true');
+  el.textContent = TRAIN.join('\n');
+  host.append(el);
+  const animation = el.animate([{ transform: `translateX(${host.clientWidth}px)` }, { transform: `translateX(${-el.offsetWidth}px)` }], { duration: 3000, easing: 'linear' });
+  const stop = () => { animation.cancel(); el.remove(); document.removeEventListener('keydown', onEsc); train = null; };
+  const onEsc = (e) => { if (e.key === 'Escape') stop(); };
+  document.addEventListener('keydown', onEsc);
+  animation.onfinish = stop;
+  train = { stop };
+}
+
+// rm -rf /: every section tilts and drops for a second (CSS transforms on body.crumble; nothing leaves the
+// DOM or the accessibility tree), snaps back, then the answer is printed.
+let crumbling = false;
+function crumble(done) {
+  crumbling = true;
+  document.body.classList.add('crumble');
+  setTimeout(() => { document.body.classList.remove('crumble'); crumbling = false; done(); }, 1000);
+}
+
+function recallStep(direction) {
+  if (recallAt === typed.length) draft = shellInput.value;
+  recallAt = recall(typed, recallAt, direction);
+  shellInput.value = recallAt === typed.length ? draft : typed[recallAt];
+  shellInput.setSelectionRange(shellInput.value.length, shellInput.value.length);
+}
+
+$('[data-shell-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const raw = shellInput.value;
+  shellInput.value = '';
+  runShell(raw);
+});
+shellInput.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); recallStep(e.key === 'ArrowUp' ? -1 : 1); }
+});
+$('.tty1').addEventListener('click', (e) => { // a click on the output puts the caret in the prompt
+  if (!e.target.closest('button, a, input, label') && !String(getSelection())) shellInput.focus({ preventScroll: true });
+});
 
 // ---------- clicks ----------
 

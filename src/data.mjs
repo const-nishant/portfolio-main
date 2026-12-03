@@ -3,4 +3,9 @@
 import { loadContent } from '../lib/content.mjs';
 import { buildModel } from '../lib/index.mjs';
 
+import { buildInfo } from '../tools/build-info.mjs';
+
+// The commit being built (hash and date from git; the build fails if git can't say).
+export const build = buildInfo();
+
 export const model = buildModel(loadContent(process.cwd()));
