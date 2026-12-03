@@ -3,7 +3,7 @@
 // reads their cmap tables back.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { FACES, RESERVED, UNCOVERED, buildFonts, coveredCodePoints, usedCharacters } from '../tools/fonts.mjs';
+import { FACES, RESERVED, UNCOVERED, buildFonts, coveredCodePoints, fontCss, hashedName, usedCharacters } from '../tools/fonts.mjs';
 import { root } from './helpers.mjs';
 
 const cp = (ch) => ch.codePointAt(0);
@@ -38,6 +38,11 @@ test('spaces are in both families (otherwise spaces are drawn in a fallback font
   }
 });
 
+test('nothing is allowed to fall back to a system font: the UNCOVERED list is empty', () => {
+  assert.deepEqual(UNCOVERED, []);
+  assert.equal(used.has('\u21B5'), false, 'U+21B5 has no glyph in either font; use U+23CE');
+});
+
 test('the UNCOVERED list is exact: each entry is really used and really missing from every font', () => {
   for (const ch of UNCOVERED) {
     assert.ok(used.has(ch), `${label(ch)} is listed as uncovered but no file uses it any more`);
@@ -46,7 +51,7 @@ test('the UNCOVERED list is exact: each entry is really used and really missing 
 });
 
 test('the arrows, marks and shapes the design uses are in the JetBrains Mono subset', () => {
-  for (const ch of '→←↑↓↗✓●▶⌫│█✗·—') assert.ok(covered['JetBrains Mono'].has(cp(ch)), label(ch));
+  for (const ch of '→←↑↓↗✓●▶⌫│█✗·—⏎') assert.ok(covered['JetBrains Mono'].has(cp(ch)), label(ch));
 });
 
 test('arrows and the dash set used in running text are in the IBM Plex Serif subset', () => {
@@ -63,13 +68,22 @@ test('subsets are small: only used characters are kept (well under the full font
   assert.ok(kept.size < used.size + 20, `Plex subset has ${kept.size} code points for ${used.size} used characters`);
 });
 
-test('the stylesheet declares exactly the faces that are built', async () => {
-  const { readFileSync } = await import('node:fs');
-  const css = readFileSync(`${root}/src/styles/fonts.css`, 'utf8');
-  for (const face of FACES) {
-    assert.ok(css.includes(`/fonts/${face.out}`), `${face.out} is not referenced by fonts.css`);
+test('the generated stylesheet declares exactly the faces that are built, under their content-hashed file names', async () => {
+  const built = await buildFonts(root);
+  const css = fontCss(built);
+  for (const { face, data } of built) {
+    const name = hashedName(face, data);
+    assert.match(name, /^[a-z0-9-]+\.[0-9a-f]{10}\.woff2$/);
+    assert.ok(css.includes(`url('/fonts/${name}')`), `${name} is not referenced`);
     assert.ok(css.includes(`font-weight: ${face.weight};`), `${face.out}: weight ${face.weight}`);
   }
   assert.equal((css.match(/@font-face/g) ?? []).length, FACES.length);
   assert.equal(/unicode-range/.test(css), false);
+});
+
+test('file names are a function of the bytes: same subset, same name; a different subset, a different name', async () => {
+  const [a, b] = [await buildFonts(root), await buildFonts(root)];
+  assert.deepEqual(a.map((x) => hashedName(x.face, x.data)), b.map((x) => hashedName(x.face, x.data)));
+  const face = FACES[0];
+  assert.notEqual(hashedName(face, Buffer.from('a')), hashedName(face, Buffer.from('b')));
 });

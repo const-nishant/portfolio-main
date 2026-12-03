@@ -195,7 +195,7 @@
       }
     ],
     "quit": "Connection to const-nishant.in closed.",
-    "reconnect": "↵ ssh const-nishant.in",
+    "reconnect": "⏎ ssh const-nishant.in",
     "hints": {
       "experience": "All {n} entries, oldest first. Press tab for stack.",
       "stack": "Counted from the projects — never typed by hand.",

@@ -22,11 +22,11 @@ test('mono glyphs come from JetBrains Mono: each advances exactly 0.6em; the kno
     ctx.font = "100px 'JetBrains Mono'";
     const w = (ch) => Math.round(ctx.measureText(ch).width * 100) / 100;
     const out = { a: w('a') };
-    for (const ch of '→←↑↓↗✓●▶⌫│█✗·—↵') out[ch] = w(ch);
+    for (const ch of '→←↑↓↗✓●▶⌫│█✗·—⏎↵') out[ch] = w(ch);
     return out;
   });
   expect(widths.a).toBe(60);
-  for (const ch of '→←↑↓↗✓●▶⌫│█✗·—') expect(widths[ch], ch).toBe(60);
-  // U+21B5 is in neither font (see UNCOVERED in tools/fonts.mjs): it falls back, so its advance differs.
+  for (const ch of '→←↑↓↗✓●▶⌫│█✗·—⏎') expect(widths[ch], ch).toBe(60);
+  // Negative control: U+21B5 is in neither font, so it falls back and its advance differs (the site no longer uses it).
   expect(widths['↵']).not.toBe(60);
 });
