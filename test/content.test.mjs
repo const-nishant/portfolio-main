@@ -61,6 +61,11 @@ test('stack: every tag has a layer, there is no default layer', () => {
   assert.throws(() => deriveStack([{ name: 'X', tags: ['Nope'] }], raw.stack), /no layer/);
 });
 
+test('the stored "ls ~/projects" output still equals the derived one (the page derives it)', () => {
+  const stored = model.shell.commands['ls ~/projects'].lines[0].text;
+  assert.equal(stored, raw.projects.map((p) => p.slug).join('  '));
+});
+
 test('condensed experience is derived, not stored', () => {
   assert.equal(model.condensedExperience.length, raw.experience.filter((e) => !e.what.endsWith(' · done')).length);
   assert.ok(model.condensedExperience.every((e) => !/ · (start|done)$/.test(e.what)));
