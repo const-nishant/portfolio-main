@@ -1,0 +1,29 @@
+#!/bin/sh
+# Forced command for the CI deploy key (see authorized_keys.example). The key can do exactly two things:
+#   rsync into /srv/nishant/incoming   (through rrsync, which refuses any path outside it)
+#   activate <release>                 (runs nishant-activate as root through sudo)
+# Anything else is refused. Runs as the unprivileged "deploy" user.
+set -eu
+
+RRSYNC="${RRSYNC:-/usr/bin/rrsync}"
+SUDO="${SUDO:-/usr/bin/sudo}"
+ACTIVATE="${ACTIVATE:-/usr/local/sbin/nishant-activate}"
+INCOMING="${NISHANT_INCOMING:-/srv/nishant/incoming}"
+
+cmd="${SSH_ORIGINAL_COMMAND:-}"
+case "$cmd" in
+  "rsync --server "*)
+    exec "$RRSYNC" "$INCOMING"
+    ;;
+  "activate "*)
+    release="${cmd#activate }"
+    case "$release" in
+      *[!0-9a-f]*|"") echo "nishant-deploy: bad release name" >&2; exit 1 ;;
+    esac
+    exec "$SUDO" -n "$ACTIVATE" "$release"
+    ;;
+  *)
+    echo "nishant-deploy: command not allowed" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Makes an uploaded release live. Runs as root (sudo, from nishant-deploy). usage: nishant-activate <release>
+#
+#   /srv/nishant/incoming/<release>/   what CI uploaded: site/ server/ lib/ content/ meta/
+#   /srv/nishant/releases/<release>/   a root-owned copy, checked
+#   /srv/nishant/current               symlink to the live release (swapped atomically)
+#
+# Order: copy and check -> swap the symlink -> caddy validate + reload -> restart the Node server -> health check.
+# If any step after the swap fails, the previous release is put back and the services are reloaded again.
+set -euo pipefail
+
+ROOT="${NISHANT_ROOT:-/srv/nishant}"
+KEEP="${NISHANT_KEEP:-5}"
+SYSTEMCTL="${SYSTEMCTL:-systemctl}"
+CADDY="${CADDY:-caddy}"
+CURL="${CURL:-curl}"
+CADDYFILE="${CADDYFILE:-/etc/caddy/Caddyfile}"
+HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:8080/projects}"
+HEALTH_TRIES="${HEALTH_TRIES:-15}"
+HEALTH_DELAY="${HEALTH_DELAY:-1}"
+
+die() { echo "nishant-activate: $*" >&2; exit 1; }
+
+release_name="${1:-}"
+[[ "$release_name" =~ ^[0-9a-f]{7,40}$ ]] || die "bad release name (a commit hash is expected)"
+
+incoming="$ROOT/incoming/$release_name"
+release="$ROOT/releases/$release_name"
+[[ -d "$incoming" ]] || die "nothing was uploaded for $release_name"
+
+for f in site/index.html server/index.mjs server/app.mjs lib/index.mjs content/profile.json meta/headers.caddy; do
+  [[ -f "$incoming/$f" ]] || die "the upload is incomplete: $f is missing"
+done
+[[ -z "$(find "$incoming" -type l -print -quit)" ]] || die "symlinks are not allowed in a release"
+grep -q 'X-Hire-Me' "$incoming/meta/headers.caddy" || die "meta/headers.caddy has no X-Hire-Me header"
+grep -q 'Content-Security-Policy' "$incoming/meta/headers.caddy" || die "meta/headers.caddy has no Content-Security-Policy"
+
+point_current_at() {
+  ln -sfn "$1" "$ROOT/current.new"
+  mv -Tf "$ROOT/current.new" "$ROOT/current"
+}
+
+previous=""
+[[ -L "$ROOT/current" ]] && previous="$(readlink -f "$ROOT/current")"
+
+if [[ -n "$previous" && "$previous" == "$(readlink -f "$release" 2>/dev/null || true)" ]]; then
+  echo "release $release_name is already live; reloading services only"
+else
+  mkdir -p "$ROOT/releases"
+  rm -rf "$release.tmp"
+  cp -R --no-preserve=mode,ownership "$incoming" "$release.tmp"
+  [[ "$(id -u)" -ne 0 ]] || chown -R root:root "$release.tmp"
+  chmod -R u=rwX,go=rX "$release.tmp"
+  rm -rf "$release"
+  mv "$release.tmp" "$release"
+  point_current_at "$release"
+fi
+
+# Called from an `if`, where `set -e` does not apply: every step says explicitly that its failure fails the release.
+go_live() {
+  "$CADDY" validate --config "$CADDYFILE" --adapter caddyfile >/dev/null || return 1
+  "$SYSTEMCTL" reload caddy || return 1
+  "$SYSTEMCTL" restart nishant.service || return 1
+  local i
+  for ((i = 1; i <= HEALTH_TRIES; i++)); do
+    if "$CURL" -fsS --max-time 3 -A 'curl/healthcheck' -o /dev/null "$HEALTH_URL"; then return 0; fi
+    sleep "$HEALTH_DELAY"
+  done
+  echo "the Node server did not answer $HEALTH_URL after $HEALTH_TRIES tries" >&2
+  return 1
+}
+
+if ! go_live; then
+  echo "nishant-activate: release $release_name failed; putting back ${previous:-nothing}" >&2
+  if [[ -n "$previous" && -d "$previous" ]]; then
+    point_current_at "$previous"
+    "$SYSTEMCTL" reload caddy || true
+    "$SYSTEMCTL" restart nishant.service || true
+  fi
+  exit 1
+fi
+
+# Keep the newest $KEEP releases (and always the live one and the one before it); drop the upload.
+live="$(readlink -f "$ROOT/current")"
+n=0
+while IFS= read -r name; do
+  n=$((n + 1))
+  path="$ROOT/releases/$name"
+  [[ "$n" -le "$KEEP" ]] && continue
+  [[ "$(readlink -f "$path")" == "$live" || "$(readlink -f "$path")" == "$previous" ]] && continue
+  rm -rf "$path"
+done < <(ls -1t "$ROOT/releases")
+rm -rf "$incoming"
+echo "release $release_name is live"
