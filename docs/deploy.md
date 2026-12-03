@@ -81,7 +81,7 @@ Still to do by hand:
 
 - [ ] **Scoped API token** ([section 2](#2-the-api-token)); revoke the temporary one.
 - [ ] **GitHub**: Settings → Environments → New environment `production`; restrict it to the `master` branch; optionally add yourself as a required reviewer. Add the two environment secrets below. Optionally a repository variable `SITE_URL` = `https://const-nishant.in` for the smoke test at the end of each deploy. Protect `master` (require CI, no force pushes): whoever can merge there can publish to the site. The first CI deploy replaces the version that was deployed by hand.
-- [ ] **GitHub Pages**: disable it ([section 5](#5-disabling-github-pages)), after a day.
+- [x] **GitHub Pages**: custom domain cleared on 2026-12-03 ([section 5](#5-disabling-github-pages)). GitHub does not allow a user-site repository (`<user>.github.io`) to be unpublished, so Pages itself stays enabled.
 - [x] `workers_dev` set to `false` and redeployed: the `*.workers.dev` address no longer serves the site.
 - [x] Bot Fight Mode off, JavaScript detections off, Web Analytics automatic injection off (done by the maintainer in the dashboard; they **must stay off**, see [section 7](#7-after-go-live-checklist)).
 
@@ -163,13 +163,15 @@ Steps 4 and 5 can be done before step 2 without any visible change, which is the
 
 ## 5. Disabling GitHub Pages
 
-After the checklist passes, and keep it enabled for a day as the way back.
+**What is possible.** This repository is the user site (`const-nishant.github.io`). GitHub refuses to deactivate Pages for
+such a repository (`DELETE /repos/<owner>/<repo>/pages` → `422 Deactivating GitHub pages for this repository is not
+allowed`), and Settings → Pages offers no unpublish for it. So "disabling" means releasing the domain:
 
-1. Repository **Settings → Pages**: set *Source* to **None** (or *Unpublish site*) and clear the *Custom domain* field.
+1. **Done 2026-12-03:** the custom domain is cleared (`PUT /repos/<owner>/<repo>/pages` with `{"cname": null}`, or Settings → Pages → Custom domain → Remove). GitHub no longer associates `const-nishant.in` with this repository, so the domain cannot be served from Pages. There is no `CNAME` file and no Pages workflow in the repository (both removed in Phase 0), so nothing deploys to it any more.
 2. **The `_github-pages-challenge-…` TXT record does not exist in this zone** (checked 2026-12-03), so there is nothing to remove. (If the account has the domain under Settings → Pages → Verified domains anyway, remove it there.)
-   - **Other Pages sites on this zone are unaffected:** `bemyvalentine` and `stint-engine` are `CNAME`s to `const-nishant.github.io` for other repositories. Do not touch those records, and check those sites still load after disabling Pages here.
-3. Confirm the repository has no `CNAME` file and no Pages workflow (both were removed in Phase 0).
-4. Disabling Pages ends the DNS rollback path of section 6(b).
+   - **Other Pages sites on this zone are unaffected:** `bemyvalentine` and `stint-engine` are `CNAME`s to `const-nishant.github.io` for other repositories. Do not touch those records. Checked after step 1: both still answer 200.
+3. **What remains:** the last published copy of the old site may still answer at `https://const-nishant.github.io/` (it redirected to the custom domain while that was set). To remove that copy for good, either make the repository private (Pages for private repositories needs a paid plan, so Pages stops), or deploy a one-line placeholder with a Pages workflow, or rename the repository (which gives up the user-site address). None of these is needed for the site to work.
+4. This ends the DNS rollback path of section 6(b) as a *working* fallback: the old Pages deployment may be gone or stale.
 
 ## 6. Rollback
 

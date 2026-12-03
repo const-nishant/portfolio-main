@@ -81,3 +81,8 @@ test('the runbook says which Cloudflare settings must stay off, and why curl nee
 test('removed hostnames are not in the runbook', () => {
   for (const h of ['studylyon', 'offbeat-dev-api']) assert.ok(!doc.includes(h), h);
 });
+
+test('the runbook says what GitHub allows for the user-site repository: the custom domain is cleared, Pages itself cannot be unpublished', () => {
+  assert.match(doc, /Deactivating GitHub pages for this repository is not\s+allowed/);
+  assert.ok(doc.includes('{"cname": null}'));
+});
