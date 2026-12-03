@@ -83,7 +83,7 @@
   "filesEditor": {
     "tree": [
       {
-        "label": "core/  go validator",
+        "label": "core/  validator",
         "message": "core/ — reads each JSON file once, validates it, then hands the same struct to every renderer."
       },
       {

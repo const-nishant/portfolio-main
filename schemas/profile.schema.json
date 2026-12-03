@@ -321,6 +321,34 @@
         "additionalProperties": false
       },
       "minItems": 1
+    },
+    "man": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectSubtitle": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "date",
+        "projectSubtitle"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -340,7 +368,8 @@
     "nameFlags",
     "about",
     "terminalDescription",
-    "sshAbout"
+    "sshAbout",
+    "man"
   ],
   "additionalProperties": false
 }
