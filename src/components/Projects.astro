@@ -10,7 +10,7 @@ const { projects, ui, links } = model;
 
     <div class="ptabs" role="tablist" aria-label="Projects" data-needs-js>
       {projects.map((p, i) => (
-        <button class="m-ptab" type="button" role="tab" aria-selected={String(i === 0)} aria-controls={`project-${p.slug}`} id={`ptab-${p.slug}`}>
+        <button class="m-ptab" type="button" role="tab" aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1} aria-controls={`project-${p.slug}`} id={`ptab-${p.slug}`} data-act="ptab" data-slug={p.slug}>
           <span class="i">{p.id}</span><span class="n">{p.name}</span>
         </button>
       ))}
@@ -37,13 +37,13 @@ const { projects, ui, links } = model;
           <dt>DECISIONS</dt>
           <dd class="dec">{p.decisions.map((d) => <div><span>{d.key}</span> <span>{d.value}</span></div>)}</dd>
           <dt>STACK</dt>
-          <dd class="stk">{p.tags.map((t) => <a class="tagbtn btn" href="#synopsis" title="find other projects with this">{t} ↑</a>)}</dd>
+          <dd class="stk">{p.tags.map((t) => <a class="tagbtn btn" href="#synopsis" title="find other projects with this" data-act="grep-tag" data-k={t.toLowerCase()}>{t} ↑</a>)}</dd>
           <dt>LINKS</dt>
-          <dd class="lnk">{p.links.map((l) => <button class="m-link" type="button"><span class="k">{l.label}</span> {l.value} <span class="s">copy</span></button>)}</dd>
+          <dd class="lnk">{p.links.map((l) => <button class="m-link" type="button" data-copy={l.value} data-copy-key={`pl-${p.slug}-${l.label}`}><span class="k">{l.label}</span> {l.value} <span class="s" data-copy-label>copy</span></button>)}</dd>
         </dl>
         <footer class="m-efoot" data-needs-js>
-          <span class="g"><button type="button">← prev</button><button type="button">next →</button></span>
-          <span class="g"><button type="button">open its JSON in FILES ↓</button><button type="button">$ man 7 {p.slug}</button></span>
+          <span class="g"><button type="button" data-act="prev">← prev</button><button type="button" data-act="next">next →</button></span>
+          <span class="g"><button type="button" data-act="trace" data-slug={p.slug}>open its JSON in FILES ↓</button><button type="button" data-copy={`man 7 ${p.slug}`} data-copy-key={`pman-${p.slug}`} data-copy-label>$ man 7 {p.slug}</button></span>
         </footer>
       </article>
     ))}

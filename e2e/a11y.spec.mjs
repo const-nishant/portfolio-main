@@ -15,7 +15,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
 
 test('keyboard focus is visible on a selected pill (outline differs from the page background)', async ({ page }) => {
   await open(page, { theme: 'dark' });
-  const pill = page.locator('.pill[aria-pressed="true"]').first();
+  const pill = page.locator('.pill[aria-checked="true"]').first();
   await pill.focus();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');

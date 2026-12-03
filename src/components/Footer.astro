@@ -29,9 +29,16 @@ const modes = Object.keys(commands.modes); // web, terminal, ssh
     <div class="row">
       <span>read this page in</span>
       <div class="radios" role="radiogroup" aria-label="Interface">
-        {modes.map((m) => <button type="button" role="radio" aria-checked={String(m === 'web')}>{m}{m !== 'web' && <span> · planned</span>}</button>)}
+        {modes.map((m) => <button type="button" role="radio" aria-checked={String(m === 'web')} tabindex={m === 'web' ? 0 : -1} data-act="mode" data-k={m}>{m}{m !== 'web' && <span> · planned</span>}</button>)}
       </div>
     </div>
+    {modes.filter((m) => m !== 'web').map((m) => (
+      <div class="modebox" data-mode-box={m} hidden>
+        <span><span class="acc">$</span> {commands.modes[m].command}</span>
+        <span class="note">{commands.modes[m].note}</span>
+        <button type="button" data-copy={commands.modes[m].command} data-copy-key={`mode-${m}`} data-copy-label>copy</button>
+      </div>
+    ))}
   </div>
 
   <div class="ftr-big">

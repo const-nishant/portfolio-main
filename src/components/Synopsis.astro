@@ -1,14 +1,11 @@
 ---
 import { model } from '../data.mjs';
-import { evaluate, shownFilterKeys, SOURCES } from '../../lib/index.mjs';
+import { SOURCES } from '../../lib/index.mjs';
 import { synopsisParts } from '../text.mjs';
+import { builderControls, builderTop, stdoutPanel } from '../render/synopsis.mjs';
 
 const note = synopsisParts(model.ui.sections.synopsis);
 const start = 'projects';
-const labels = model.filterLabels;
-const maxN = Math.max(...model.stack.map((x) => x.n));
-const results = Object.fromEntries(SOURCES.map((s) => [s, evaluate(model, s, [])]));
-const statusColor = (status) => (status === 'active' ? 'c-acc' : status.startsWith('[') ? 'c-d' : 'c-t');
 ---
 <section class="m-sec" id="synopsis">
   <h2 class="sec-h" tabindex="-1">SYNOPSIS</h2>
@@ -18,74 +15,12 @@ const statusColor = (status) => (status === 'active' ? 'c-acc' : status.startsWi
     ) : <p class="syn-note">{model.ui.sections.synopsis}</p>}
 
     <div class="builder">
-      <div class="builder-top">
-        <span class="acc">$</span>
-        <span class="chip">nishant</span>
-        <span class="bar">|</span>
-        <span class="chip">{start}</span>
-        <span class="cur"></span>
-      </div>
-      <div class="builder-ctl" data-needs-js>
-        <div class="grp">
-          <span>source</span>
-          {SOURCES.map((s) => <button type="button" class="pill pill--lg" aria-pressed={String(s === start)}>{s}</button>)}
-        </div>
-        <div class="grp">
-          <span>| filter</span>
-          {shownFilterKeys(model, start).map((k) => <button type="button" class="filter" aria-pressed="false">+ {labels[start][k]}</button>)}
-        </div>
-        <div class="grp grp--end">
-          <button type="button" class="btn-quiet">⌫ undo</button>
-          <button type="button" class="btn-quiet">clear</button>
-          <button type="button" class="btn-quiet">copy pipe</button>
-        </div>
-      </div>
+      <div class="builder-top" id="builder-top" set:html={builderTop(model, start, [])} />
+      <div class="builder-ctl" id="builder-ctl" data-needs-js set:html={builderControls(model, start, [])} />
     </div>
 
-    {SOURCES.map((s) => {
-      const r = results[s];
-      return (
-        <div data-reveal hidden={s !== start}>
-          <div class="out">
-            <div class="out-head">
-              <span>stdout · <b>{r.pipe}</b></span>
-              <span>{r.count} rows · exit <span style={`color:${r.exit ? 'var(--red)' : 'var(--acc-out)'}`}>{r.exit}</span></span>
-            </div>
-            <div class="out-body" aria-live="polite">
-              {s === 'projects' && r.rows.map((p) => (
-                <a class="m-prow" href="#projects">
-                  <span class="id">{p.id}</span>
-                  <span class="nm">{p.name}</span>
-                  <span>
-                    <span class="sum">{p.summary}</span><br />
-                    {p.tags.map((t, i) => <><span class="tag">{t}</span><span class="sep">{i < p.tags.length - 1 ? ' · ' : ''}</span></>)}
-                  </span>
-                  <span class={statusColor(p.status)}>{p.status}</span>
-                  <span class="open">open ↓</span>
-                </a>
-              ))}
-              {s === 'experience' && r.rows.map((e) => (
-                <div class="m-erow"><span class="d">{e.date}</span><span class="w">{e.what}</span><span class="at">{e.where}</span></div>
-              ))}
-              {s === 'stack' && r.rows.map((x) => (
-                <a class="m-srow" href="#synopsis">
-                  <span class="n">{x.n}</span><span class="t">{x.t}</span><span class="layer">{x.layer}</span>
-                  <span class="meter"><span style={`width:${Math.round((x.n / maxN) * 100)}%`}></span></span>
-                  <span class="by">{x.by.join(' · ')}</span>
-                  <span class="hint">grep in projects</span>
-                </a>
-              ))}
-              {s === 'contact' && r.rows.map((k) => (
-                <div class="m-crow">
-                  <span class="k">{k.k}</span>
-                  <span class={k.web ? 'c-t' : 'c-acc'}>{k.v}</span>
-                  <button type="button" class="copy-out" data-needs-js>copy</button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      );
-    })}
+    <div id="stdout">
+      {SOURCES.map((s) => <div data-reveal hidden={s !== start} set:html={stdoutPanel(model, s, [])} />)}
+    </div>
   </div>
 </section>

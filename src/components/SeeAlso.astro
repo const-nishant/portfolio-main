@@ -6,11 +6,11 @@ const items = model.links.seeAlso;
 <section class="m-sec" id="see-also">
   <h2 class="sec-h" tabindex="-1">SEE ALSO</h2>
   <div class="sec-body">
-    <div class="pills" data-needs-js>
-      {items.map((l, i) => <button type="button" class="pill pill--lg" aria-pressed={String(i === 0)}>{l.label}</button>)}
+    <div class="pills" role="radiogroup" aria-label="Links" data-needs-js>
+      {items.map((l, i) => <button type="button" role="radio" class="pill pill--lg" aria-checked={String(i === 0)} tabindex={i === 0 ? 0 : -1} data-act="link" data-i={i}>{l.label}</button>)}
     </div>
     {items.map((l, i) => (
-      <div data-reveal hidden={i !== 0}>
+      <div data-reveal hidden={i !== 0} data-link-out={i}>
         <div class="linkcard">
           <div class="l">
             <span class="c"><span>$</span> {l.command}</span>
@@ -18,7 +18,7 @@ const items = model.links.seeAlso;
           </div>
           <div class="r">
             {l.href && <a class="open btn" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">open ↗</a>}
-            <button type="button" data-needs-js>copy</button>
+            <button type="button" data-needs-js data-copy={l.copy} data-copy-key={`link-${i}`} data-copy-label>copy</button>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 ---
 import { model } from '../data.mjs';
 import { commandViews } from '../../lib/index.mjs';
+import { commandRun } from '../render/commands.mjs';
 
 const views = commandViews(model);
 const flagHead = (name) => (name === 'decisions' ? 'PROJECT' : name === 'filters' ? 'FILTERS' : 'FLAGS');
@@ -12,7 +13,7 @@ const flagHead = (name) => (name === 'decisions' ? 'PROJECT' : name === 'filters
     <div class="cmdbox">
       <div class="m-ctabs" role="tablist" aria-orientation="vertical" aria-label="Commands" data-needs-js>
         {views.map((v, i) => (
-          <button class="m-ctab" type="button" role="tab" aria-selected={String(i === 0)} aria-controls={`cmd-${v.name}`} id={`ctab-${v.name}`}>
+          <button class="m-ctab" type="button" role="tab" aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1} aria-controls={`cmd-${v.name}`} id={`ctab-${v.name}`} data-act="ctab" data-name={v.name}>
             <span class="n">{v.name}</span><span class="s">{v.short}</span>
           </button>
         ))}
@@ -20,36 +21,32 @@ const flagHead = (name) => (name === 'decisions' ? 'PROJECT' : name === 'filters
       {views.map((v, i) => {
         const first = v.variants[0];
         return (
-          <div class="cmdpanel" id={`cmd-${v.name}`} role="tabpanel" aria-labelledby={`ctab-${v.name}`} data-reveal hidden={i !== 0}>
+          <div class="cmdpanel" data-name={v.name} id={`cmd-${v.name}`} role="tabpanel" aria-labelledby={`ctab-${v.name}`} data-reveal hidden={i !== 0}>
             <div class="h"><span class="acc">$</span> nishant {v.name}</div>
             <p class="d">{v.description}</p>
             <div class="sub" data-needs-js>
               <span>{flagHead(v.name)}</span>
-              <div class="pills">
-                {v.variants.map((x, j) => <button type="button" class="pill" aria-pressed={String(j === 0)}>{x.label}</button>)}
+              <div class="pills" role="radiogroup" aria-label={flagHead(v.name).toLowerCase()}>
+                {v.variants.map((x, j) => <button type="button" role="radio" class="pill" aria-checked={String(j === 0)} tabindex={j === 0 ? 0 : -1} data-act="cflag" data-j={j}>{x.label}</button>)}
               </div>
             </div>
             {v.examples.length > 0 && (
               <div class="sub" data-needs-js>
                 <span>EXAMPLES</span>
                 <div class="examples">
-                  {v.examples.map((x) => (
-                    <button type="button" class="example" aria-pressed="false">
+                  {v.examples.map((x, j) => (
+                    <button type="button" class="example" aria-pressed="false" data-act="cex" data-j={j}>
                       <span class="c"><span>$ </span>{x.run}</span><span class="e">{x.description}</span>
                     </button>
                   ))}
                 </div>
               </div>
             )}
-            <div class="out out--cmd" aria-live="polite">
-              <div class="run">
-                <div class="dim"><span>$</span> {first.run}</div>
-                {first.lines.map((l) => <div>{l}</div>)}
-                <div class="dim">{first.foot}</div>
-              </div>
+            <div class="out out--cmd">
+              <Fragment set:html={commandRun(first)} />
               <div class="out-actions" data-needs-js>
-                {first.pipeable && <button type="button" class="load">↑ load in the pipe builder</button>}
-                <button type="button">copy</button>
+                {first.pipeable && <button type="button" class="load" data-act="cload">↑ load in the pipe builder</button>}
+                <button type="button" data-act="ccopy" data-copy={first.copy} data-copy-label>copy</button>
               </div>
             </div>
           </div>

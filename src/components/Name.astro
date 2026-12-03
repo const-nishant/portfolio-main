@@ -45,14 +45,14 @@ const href = (target) => '#' + (target.startsWith('shell:') ? 'bugs' : target);
     </div>
 
     <div class="ask">
-      <div class="pills" data-needs-js>
-        <span class="k">ASK THE BINARY</span>
-        {flags.map((f) => <button type="button" class="pill" aria-pressed={String(f.key === 'whoami')} data-flag={f.key}>{f.label}</button>)}
+      <div class="pills" role="radiogroup" aria-labelledby="ask-label" data-needs-js>
+        <span class="k" id="ask-label">ASK THE BINARY</span>
+        {flags.map((f) => <button type="button" role="radio" class="pill" aria-checked={String(f.key === 'whoami')} tabindex={f.key === 'whoami' ? 0 : -1} data-act="flag" data-k={f.key}>{f.label}</button>)}
       </div>
       {flags.map((f) => (
         <div data-reveal hidden={f.key !== 'whoami'} data-flag-out={f.key}>
           <div class="cmdline"><span class="d">$</span> {f.command}</div>
-          <p class="a" aria-live="polite">{f.output}</p>
+          <p class="a">{f.output}</p>
         </div>
       ))}
     </div>

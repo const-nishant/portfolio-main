@@ -8,11 +8,11 @@ const start = 'default';
 <section class="m-sec" id="description">
   <h2 class="sec-h" tabindex="-1">DESCRIPTION</h2>
   <div class="sec-body">
-    <div class="pills" data-needs-js>
-      {keys.map((k) => <button type="button" class="pill pill--lg" aria-pressed={String(k === start)}>{about[k].command}</button>)}
+    <div class="pills" role="radiogroup" aria-label="Verbosity" data-needs-js>
+      {keys.map((k) => <button type="button" role="radio" class="pill pill--lg" aria-checked={String(k === start)} tabindex={k === start ? 0 : -1} data-act="about" data-k={k}>{about[k].command}</button>)}
     </div>
     {keys.map((k) => (
-      <div data-reveal hidden={k !== start}>
+      <div data-reveal hidden={k !== start} data-about-out={k}>
         <div class="cmdline"><span class="acc">$</span> {about[k].command}</div>
         <div class="desc" style="margin-top:16px">
           {about[k].paragraphs.map((p) => <p class={p.color === 'mut' ? 'mut' : ''}>{p.text}</p>)}

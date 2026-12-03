@@ -16,7 +16,7 @@ const [user, tail] = [shell.prompt.slice(0, shell.prompt.indexOf(':')), shell.pr
       <p class="lede">{intro[0]}<code>{intro[1]}</code>{intro[2]}</p>
     ) : <p class="lede">{ui.sections.bugs}</p>}
     <div class="out tty1">
-      <div class="tty1-top"><span>tty1 · guest session</span><button type="button" data-needs-js>clear</button></div>
+      <div class="tty1-top"><span>tty1 · guest session</span><button type="button" data-needs-js data-act="shell-clear">clear</button></div>
       <div class="tty1-hist" aria-live="polite">
         <div data-reveal hidden>
           {Object.entries(shell.commands).map(([cmd, entry]) => (
@@ -26,10 +26,11 @@ const [user, tail] = [shell.prompt.slice(0, shell.prompt.indexOf(':')), shell.pr
             </>
           ))}
         </div>
+        <div data-hist></div>
         <div class="prompt"><span class="u">{user}</span><span class="t">{tail}</span> <span class="cur"></span></div>
       </div>
       <div class="tty1-btns" data-needs-js>
-        {Object.keys(shell.commands).map((cmd) => <button type="button">{cmd}</button>)}
+        {Object.keys(shell.commands).map((cmd) => <button type="button" data-act="shell" data-cmd={cmd}>{cmd}</button>)}
       </div>
     </div>
   </div>

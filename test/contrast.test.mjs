@@ -26,10 +26,11 @@ const pairs = [
   ['bg', 'fg', 'selected pill / tab'], ['on-acc', 'acc', 'primary button'], ['bg', 'acc', 'accent surface'],
   ['fg', 'tint', 'text on tint'],
   ['out-t', 'out', 'stdout text'], ['out-b', 'out', 'stdout secondary'], ['out-d', 'out', 'stdout dim'],
-  ['acc-out', 'out', 'stdout accent'], ['red', 'out', 'stdout error'],
+  ['acc-out', 'out', 'stdout accent'], ['red', 'out', 'stdout error'], ['amber', 'out', 'stdout warning'],
   ['acc-out', 'tint-out', 'editor selection'], ['out-t', 'tint-out', 'editor cursor line'], ['out-b', 'tint-out', 'editor secondary on selection'],
 ];
-const extra = [['#0b0b0c', 'acc-out', 'editor mode label (NORMAL)']];
+const extra = [['#0b0b0c', 'acc-out', 'editor mode label (NORMAL)'], ['#0b0b0c', 'red', 'editor mode label (ERROR)'], ['#0b0b0c', 'amber', 'editor mode label (warning)'], ['#0b0b0c', 'mark', 'highlighted tag in stdout']];
+extra.push(['red', 'tint-out', 'error text on the cursor line'], ['amber', 'tint-out', 'warning text on the cursor line']);
 
 for (const [name, theme] of [['dark', dark], ['light', light], ['light (no-JS media query)', lightNoJs]]) {
   for (const [f, b, use] of [...pairs, ...extra]) {

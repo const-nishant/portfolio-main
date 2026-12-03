@@ -21,6 +21,7 @@ code { font-family: var(--mono); }
 
 .out { --ring: var(--out-t); }
 
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip {
   position: absolute; left: 8px; top: -64px; z-index: 10;
   padding: 10px 14px; background: var(--fg); color: var(--bg);
@@ -81,7 +82,7 @@ code { font-family: var(--mono); }
   background: transparent; color: var(--fg); font: 13px var(--mono);
 }
 .pill--lg { min-height: 36px; padding: 6px 12px; }
-.pill[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.pill[aria-pressed='true'], .pill[aria-checked='true'] { background: var(--fg); color: var(--bg); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .cmdline { font: 500 14px var(--mono); color: var(--mut); }
 .cmdline .d, .acc { color: var(--acc); }
@@ -146,6 +147,8 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .builder-ctl .grp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .builder-ctl .grp > span { color: var(--mut); margin-right: 4px; }
 .builder-ctl .grp--end { margin-left: auto; }
+.xchip { padding: 4px 10px; border: 1px solid var(--acc); background: var(--tint); color: var(--fg); font: inherit; }
+.xchip .x { color: var(--acc); font-size: .7em; }
 .filter { min-height: 36px; padding: 6px 12px; border: 1px dashed var(--fg); background: transparent; color: var(--fg); font: 13px var(--mono); }
 .filter[aria-pressed='true'] { border-color: var(--acc); background: var(--tint); color: var(--acc); }
 
@@ -165,6 +168,7 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .m-prow .nm { font-weight: 700; }
 .m-prow .sum { font-family: var(--serif); color: var(--out-b); }
 .m-prow .tag { padding: 0 3px; color: var(--out-d); }
+.m-prow .tag.hit { background: var(--mark); color: #0b0b0c; }
 .m-prow .sep { color: var(--out-d); }
 .m-prow .open { color: var(--acc-out); font-size: 12px; }
 .m-erow { display: grid; grid-template-columns: 10ch 22ch minmax(0, 1fr); gap: 16px; padding: 12px 0; min-width: 640px; }
@@ -224,7 +228,7 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .m-efoot button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--mut); background: transparent; color: var(--fg); }
 .more { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; font: 13px var(--mono); }
 .more > span { color: var(--mut); }
-.more a { color: var(--fg); border-bottom: 1px solid var(--mut); padding: 2px 0; }
+.more a { color: var(--fg); border-bottom: 1px solid var(--mut); padding: 2px 0; display: inline-block; min-height: 24px; }
 .more a:hover { text-decoration: none; }
 .more a span { color: var(--mut); }
 
@@ -284,6 +288,9 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .nvim-buf .txt { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 .nvim-buf .dim { color: var(--out-d); }
 .nvim-buf .val { color: var(--acc-out); }
+.nvim-buf .warn, .nvim-buf .note.warn { color: var(--amber); }
+.nvim-buf .sign.err, .nvim-buf .note.err { color: var(--red); }
+.nvim-buf .sign.warn { color: var(--amber); }
 .nvim-pane { flex: 2 1 320px; min-width: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
 .nvim-pane .title { font-size: 11px; color: var(--out-d); letter-spacing: .08em; }
 .nvim-pane > [data-reveal]:not([hidden]) { display: contents; }
@@ -295,14 +302,23 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .tty .cap { padding: 4px 10px; border-bottom: 1px solid var(--out-r); color: var(--out-d); }
 .tty .row { display: block; padding: 3px 10px; color: var(--out-d); font: 12px/1.65 var(--mono); white-space: pre; }
 .tty .row.sel { background: var(--tint-out); color: var(--acc-out); box-shadow: inset 2px 0 0 var(--acc-out); }
+.tty .row.sel.bad { color: var(--red); box-shadow: inset 2px 0 0 var(--red); }
+.tty a.row:hover { text-decoration: none; }
 .tty .detail { padding: 6px 10px; border-top: 1px solid var(--out-r); color: var(--out-b); white-space: pre-wrap; }
 .nvim-status { display: flex; flex-wrap: wrap; align-items: stretch; border-top: 1px solid var(--out-r); font-size: 12px; }
 .nvim-status > span { padding: 3px 10px; }
 .nvim-status .mode { background: var(--acc-out); color: #0b0b0c; font-weight: 700; }
+.nvim-status .mode.err { background: var(--red); }
+.nvim-status .mode.warn { background: var(--amber); }
+.nvim-status .diag.err { color: var(--red); }
+.nvim-status .diag.warn { color: var(--amber); }
 .nvim-status .diag, .nvim-status .pos { color: var(--out-d); }
 .nvim-status .pos { margin-left: auto; }
 .nvim-status .mod { color: var(--acc-out); }
 .nvim-msg { padding: 4px 10px; min-height: 22px; border-top: 1px solid var(--out-r); color: var(--acc-out); }
+.nvim-msg.n { color: var(--out-b); }
+.nvim-msg.err { color: var(--red); }
+.nvim-msg.warn { color: var(--amber); }
 .nvim-keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--out-r); font-size: 12px; }
 .nvim-keys button { display: inline-flex; gap: 6px; align-items: center; min-height: 30px; padding: 3px 9px; border: 1px solid var(--out-d); background: transparent; color: var(--out-t); font: 12px var(--mono); }
 .nvim-keys b { color: var(--acc-out); }
@@ -336,6 +352,7 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .c-acc { color: var(--acc-out); }
 .c-t { color: var(--out-t); }
 .c-b { color: var(--out-b); }
+.c-red { color: var(--red); }
 
 /* ---------- footer ---------- */
 .ftr { border-top: 1px solid var(--fg); padding: 48px 0 0; font-family: var(--mono); }
@@ -358,6 +375,10 @@ h1 .cur { margin-left: .1em; width: .32em; height: .72em; vertical-align: 0; }
 .ftr-mode button { padding: 4px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--mut); font: 13px var(--mono); }
 .ftr-mode button[aria-checked='true'] { border-bottom-color: var(--acc); color: var(--fg); }
 .ftr-mode button span { color: var(--mut); }
+.modebox { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--out); color: var(--out-t); border: 1px solid var(--out-r); font: 14px/1.5 var(--mono); }
+.modebox .acc { color: var(--acc-out); }
+.modebox .note { color: var(--out-d); font-size: 12px; }
+.modebox button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--out-r); background: transparent; color: var(--acc-out); font: 12px var(--mono); }
 .ftr-big { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .ftr-big .word { font: 800 clamp(40px, 9.4vw, 124px)/.85 var(--mono); letter-spacing: -.05em; color: var(--rule); user-select: none; }
 .ftr-big .exit { min-height: 44px; padding: 10px 16px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font: 500 14px var(--mono); display: inline-flex; align-items: center; gap: 1ch; }

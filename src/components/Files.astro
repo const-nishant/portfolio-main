@@ -1,102 +1,19 @@
 ---
 import { model } from '../data.mjs';
-import { apiRequest, projectFilePath } from '../../lib/index.mjs';
+import { editor as state } from '../../lib/index.mjs';
+import { editor } from '../render/editor.mjs';
 import { around } from '../text.mjs';
 
-const { ui, projects } = model;
-const ed = ui.filesEditor;
-const fields = ed.fields; // id, name, summary, stack, status
-const sp = projects[0];
-const startTab = 'cli';
-const cursorField = fields[1]; // the editor opens with the cursor on line 3
-const cursorLine = 2; // zero-based index into the buffer rows
-
-const json = {
-  id: JSON.stringify(sp.id),
-  name: JSON.stringify(sp.name),
-  summary: JSON.stringify(sp.summary),
-  stack: '[' + sp.tags.map((t) => JSON.stringify(t)).join(', ') + ']',
-  status: JSON.stringify(sp.status),
-};
-const rows = [{ k: '{' }, ...fields.map((f, i) => ({ f, k: `  "${f}": `, v: json[f], e: i < fields.length - 1 ? ',' : '' })), { k: '}' }];
-const path = projectFilePath(sp.slug);
-const rendered = ed.messages.rendered.replace('{slug}', sp.slug);
-const intro = around(ui.sections.files, 'dd');
-const status = sp.status === 'active' ? 'c-acc' : 'c-d';
-const sshDetail = `${cursorField}  ${cursorField === 'stack' ? sp.tags.join(' · ') : sp[cursorField]}`;
-const hl = (f) => (f === cursorField ? 'hl' : '');
+const intro = around(model.ui.sections.files, 'dd');
+const html = editor(model, state.view(model, state.initialState(model)));
 ---
 <section class="m-sec" id="files">
   <h2 class="sec-h" tabindex="-1">FILES</h2>
   <div class="sec-body">
     {intro ? (
       <p class="lede" style="max-width:38em">{intro[0]}<b style="font-family:var(--mono);font-size:15px">{intro[1]}</b>{intro[2]}</p>
-    ) : <p class="lede" style="max-width:38em">{ui.sections.files}</p>}
+    ) : <p class="lede" style="max-width:38em">{model.ui.sections.files}</p>}
 
-    <div class="out nvim">
-      <div class="nvim-top">
-        <span>NVIM · nishant/</span>
-        <div class="nvim-tabs" role="tablist" aria-label="Renderer" data-needs-js>
-          {ed.renderers.map((r) => <button type="button" role="tab" aria-selected={String(r === startTab)}>{r}</button>)}
-        </div>
-      </div>
-
-      <div class="nvim-main">
-        <div class="nvim-tree" data-needs-js>
-          {ed.tree.map((n) => <button type="button" class="dir" aria-pressed="false">{`  ${n.label}`}</button>)}
-          {projects.map((p, i) => <button type="button" aria-pressed={String(i === 0)}>{`    ${i === 0 ? '● ' : '  '}${p.slug}.json`}</button>)}
-          {ed.renderers.map((r) => <button type="button" class="rend" aria-pressed={String(r === startTab)}>{`  ${r}/`}</button>)}
-        </div>
-
-        <div class="nvim-buf">
-          {rows.map((r, i) => (
-            <button type="button" class={i === cursorLine ? 'cursor' : ''} tabindex={i === cursorLine ? 0 : -1}>
-              <span class="sign"></span>
-              <span class="num">{i + 1}</span>
-              <span class="txt"><span class="dim">{r.k}</span>{r.v && <span class="val">{r.v}</span>}{r.e && <span class="dim">{r.e}</span>}</span>
-            </button>
-          ))}
-        </div>
-
-        <div class="nvim-pane" aria-live="polite">
-          <div data-reveal>
-            <div class="title">{ed.paneTitles.cli}</div>
-            <div class="ln dim"><span class="ok">$</span> nishant projects {sp.slug}</div>
-            <div class="ln"><span class={hl('id') || 'dim'}>{sp.id}</span><span class="dim">{'  '}</span><span class={hl('name')}>{sp.name}</span><span class="dim">{'  '}</span><span class={hl('status') || status}>{sp.status}</span></div>
-            <div class="ln"><span class="dim">{'        '}</span><span class={hl('stack') || 'dim'}>{sp.tags.join(' · ')}</span></div>
-            <div class="ln"><span class="dim">{'        '}</span><span class={hl('summary') || 'c-b'}>{sp.summary}</span></div>
-            <div class="ln dim">exit 0</div>
-          </div>
-          <div data-reveal hidden>
-            <div class="title">{ed.paneTitles.ssh}</div>
-            <div class="tty">
-              <div class="cap">03 / PROJECTS</div>
-              {projects.map((p, i) => <span class={`row${i === 0 ? ' sel' : ''}`}>{`${i === 0 ? '› ' : '  '}${p.id}  ${p.name}`}</span>)}
-              <div class="detail">{sshDetail}</div>
-            </div>
-          </div>
-          <div data-reveal hidden>
-            <div class="title">{ed.paneTitles.api}</div>
-            <div class="ln dim"><span class="ok">$</span> {apiRequest(model, sp.slug)}</div>
-            <div class="ln ok">HTTP/1.1 200 OK</div>
-            <div class="ln dim">content-type: application/json</div>
-            <div class="ln dim">{'{'}</div>
-            {fields.map((f) => <div class="ln"><span class="dim">{`  ${f}: `}</span><span class={hl(f)}>{json[f]}</span></div>)}
-            <div class="ln dim">{'}'}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="nvim-status">
-        <span class="mode">NORMAL</span>
-        <span>{path}</span>
-        <span class="diag">✗ 0  ! 0</span>
-        <span class="pos">json · utf-8 · {cursorLine + 1}:1</span>
-      </div>
-      <div class="nvim-msg">{rendered}</div>
-      <div class="nvim-keys" data-needs-js>
-        {ed.keys.map((k) => <button type="button"><b>{k.key}</b><span>{k.description}</span></button>)}
-      </div>
-    </div>
+    <div class="out nvim" id="nvim" set:html={html} />
   </div>
 </section>
