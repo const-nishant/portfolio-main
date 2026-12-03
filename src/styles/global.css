@@ -287,7 +287,7 @@ a.m-link:hover .u, a.m-link:focus-visible .u { text-decoration: underline; }
 .nvim-buf button { display: flex; width: 100%; text-align: left; border: 0; padding: 0; min-height: 24px; background: transparent; color: var(--out-t); font: 13px/1.75 var(--mono); }
 .nvim-buf button.cursor { background: var(--tint-out); }
 .nvim-buf .sign { flex: none; width: 2ch; text-align: center; font-weight: 700; }
-.nvim-buf .num { flex: none; width: 3ch; text-align: right; padding-right: 1ch; color: var(--out-d); }
+.nvim-buf .num { box-sizing: content-box; flex: none; width: 3ch; text-align: right; padding-right: 1ch; color: var(--out-d); }
 .nvim-buf .cursor .num { color: var(--out-t); }
 .nvim-buf .txt { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 .nvim-buf .dim { color: var(--out-d); }
