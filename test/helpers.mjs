@@ -20,6 +20,7 @@ export const raw = {
   commands: json('content/commands.json'),
   ui: json('content/ui.json'),
   profile: json('content/profile.json'),
+  shell: json('content/shell.json'),
 };
 
 export const model = buildModel(loadContent(root));

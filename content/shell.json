@@ -32,7 +32,7 @@
     "rm -rf /": {
       "lines": [
         {
-          "text": "rm: refusing. this portfolio is stateless — it would just render again.",
+          "text": "rm: cannot remove '/': permission denied (nice try)",
           "color": "outD"
         }
       ]
