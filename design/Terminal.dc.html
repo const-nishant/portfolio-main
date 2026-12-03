@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>nishant(1) — terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.scr{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2A2A30 transparent}
+</style>
+</helmet>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:48px;background:#0B0B0C;color:#EDEDEF;font-family:'IBM Plex Serif',Georgia,serif;display:flex;gap:40px">
+
+<aside style="flex:0 0 320px;display:flex;flex-direction:column;gap:18px">
+<div>
+<div style="font:700 12px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#A1A1A8">NISHANT(1) · TERMINAL</div>
+<h1 style="margin:10px 0 0;font:800 40px/1 'JetBrains Mono',monospace;letter-spacing:-.04em">curl<span style="color:#3DDC84">.</span></h1>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.5;color:#A1A1A8">When the client is <b style="color:#EDEDEF;font-weight:500">curl</b> or <b style="color:#EDEDEF;font-weight:500">wget</b>, const-nishant.in answers in plain text — the same data as the web page, laid out as a man page.</p>
+<span style="display:inline-block;margin-top:10px;font:12px 'JetBrains Mono',monospace;color:#A1A1A8;border:1px dashed #A1A1A8;padding:3px 8px">planned</span>
+</div>
+<div role="tablist" aria-orientation="vertical" aria-label="Commands" style="display:flex;flex-direction:column;border:1px solid #26262B">
+<sc-for list="{{cmds}}" as="k" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{k.on}}" onClick="{{k.pick}}" style="text-align:left;border:0;border-bottom:1px solid #26262B;padding:10px 14px;min-height:44px;background:{{k.bg}};color:{{k.fg}};box-shadow:{{k.sh}};display:flex;flex-direction:column;gap:2px">
+<span style="font:500 13px 'JetBrains Mono',monospace">{{k.path}}</span><span style="font:13px/1.35 'IBM Plex Serif',serif;color:#A1A1A8">{{k.d}}</span>
+</button></sc-for>
+</div>
+<sc-if value="{{needsSlug}}" hint-placeholder-val="{{true}}">
+<div>
+<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#A1A1A8;margin-bottom:8px">&lt;slug&gt;</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{slugs}}" as="s" hint-placeholder-count="7"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="min-height:32px;padding:0 10px;border:1px solid {{s.bd}};background:{{s.bg}};color:{{s.fg}};font:12px 'JetBrains Mono',monospace">{{s.t}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+</aside>
+
+<section style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;background:#000000;border:1px solid #232327">
+<div style="flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #232327;font:12px 'JetBrains Mono',monospace;color:#8C8C94">
+<span>guest@laptop: ~ — zsh — 80×{{rowsN}}</span>
+<button type="button" onClick="{{copy}}" style="min-height:28px;padding:0 10px;border:1px solid #232327;background:transparent;color:#3DDC84;font:12px 'JetBrains Mono',monospace">{{copyLabel}}</button>
+</div>
+<div class="scr" aria-live="polite" style="flex:1 1 auto;padding:16px 20px;font:13px/1.55 'JetBrains Mono',monospace;white-space:pre;color:#C4C4CA">
+<div><span style="color:#3DDC84">~ $</span> <span style="color:#EDEDEF">{{cmdLine}}</span></div>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="20"><div style="color:{{l.col}};font-weight:{{l.w}};min-height:1.55em">{{l.t}}</div></sc-for>
+<div><span style="color:#3DDC84">~ $</span> <span style="display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#EDEDEF"></span></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { cmd: 'man', slug: 'sonorus', copied: false }; }
+  renderVals() {
+    const st = this.state, set = o => this.setState(o);
+    const P = [{"id": "agg/01", "slug": "offbeat-pravasi", "name": "Offbeat Pravasi", "summary": "Trekking and travel community app — now on its own backend", "tags": ["NestJS", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Flutter"], "status": "active", "label": "v3 in development", "period": "2024 → now", "role": "Sole developer — app and backend", "built": ["NestJS 11 API: treks, bookings, posts, stories, leaderboards, organizers", "Email OTP sign-up; JWT access + refresh, refresh hash kept in Redis; argon2 passwords", "BullMQ workers for story expiry, bookings and notifications", "Media on Cloudflare R2; Swagger docs; Docker"], "dec": [["context", "v1 on Firebase → v2 on Appwrite → v3 on my own backend"], ["decision", "move off backend-as-a-service to a NestJS + PostgreSQL API"], ["why", "bookings and leaderboards need relational data, background jobs and auth I control"]], "links": [["repo", "github.com/const-nishant/backend-offbeat-pravasi"], ["app", "github.com/const-nishant/offbeat_pravasi_v2"]]}, {"id": "agg/02", "slug": "formata", "name": "Formata", "summary": "Turns messy data files into clean, validated datasets", "tags": ["FastAPI", "Python", "Pandas", "Next.js", "Docker"], "status": "shipped", "label": "shipped · CodeVerse 3.0", "period": "2026-01", "role": "Backend lead, team Const_Coders — top committer (24 commits)", "built": ["Built the FastAPI backend: API, job manager, processing pipeline, API-key guard", "Type enforcement, missing-data handling, IQR outlier removal, duplicate removal", "Data quality scoring, CSV ↔ JSON conversion, embedding generation endpoints", "Unit tests for parser, normalisation, validation and scoring; Docker + Azure deploy"], "dec": [["context", "large files make a request-per-file API time out"], ["decision", "every upload becomes a job; clients poll its status"], ["why", "the API stays responsive while big files process in the background"]], "links": [["repo", "github.com/JadhavAnsh/Formata"]]}, {"id": "agg/03", "slug": "personalapi", "name": "PersonalAPI", "summary": "One searchable API over Gmail, Drive, Calendar, GitHub, Notion, Spotify and Slack", "tags": ["FastAPI", "PostgreSQL", "pgvector", "Redis", "Celery", "Next.js"], "status": "shipped", "label": "shipped · MegaHacks 6.0", "period": "2026-03", "role": "Backend lead, team of 4 — top committer (70 of ~120 commits)", "built": ["Core API, routers and connector sync workers for 7 services", "RAG retrieval: rank fusion, MMR diversity, neighbour-chunk expansion, token budgets", "MCP server over JSON-RPC + SSE; API keys with scopes, plan tiers and quotas", "Rate limits, connection pooling, HNSW indexes, row-level security per tenant"], "dec": [["context", "each service syncs at its own pace and fails in its own way"], ["decision", "one Celery queue and worker per service, plus a Redis dead-letter queue"], ["why", "one slow or broken connector never blocks the others"]], "links": [["repo", "github.com/Arch-777/personalapi"]]}, {"id": "agg/04", "slug": "surfboard", "name": "Surfboard", "summary": "Desktop app that records, transcribes and summarises meetings", "tags": ["Rust", "Tauri", "TypeScript", "Python", "Whisper"], "status": "internship", "label": "internship · private", "period": "2025-06 → 2025-09", "role": "Full-Stack Developer Intern, Surfboard Ventures", "built": ["Rust audio crate: one API to capture mic, system and per-app audio", "WASAPI on Windows, ScreenCaptureKit on macOS (adapted from ruhear), PipeWire on Linux", "PyO3 bridge running Whisper and ONNX embeddings from Rust", "Diarization with pyannote, ChromaDB semantic search, Gemini summaries"], "dec": [["context", "each OS exposes audio capture through a different native API"], ["decision", "one capture trait, one backend per OS, picked by a registry"], ["why", "the app code never changes when a platform does"]], "links": [["repo", "private · audio crate available on request"]]}, {"id": "agg/05", "slug": "studylyon", "name": "StudyLyon", "summary": "Multi-tenant school & coaching ERP API", "tags": ["NestJS", "MongoDB", "Redis", "BullMQ", "Kubernetes"], "status": "active", "label": "active · private", "period": "2026 → now", "role": "Backend developer", "built": ["Multi-tenant ERP API on NestJS", "Data and jobs on MongoDB, Redis and BullMQ", "api, worker and migrate roles run from one Docker image", "Kubernetes + MongoDB Atlas deployment design"], "dec": [["context", "one NestJS codebase, three jobs"], ["decision", "one Docker image runs the api, worker and migrate roles"], ["why", "one build to test and ship; the three roles can never run different versions"]], "links": [["repo", "private"]]}, {"id": "agg/06", "slug": "sonorus", "name": "Sonorus", "summary": "Hi-res Android player: your lossless library from S3, bit-perfect to a USB DAC", "tags": ["Rust", "Kotlin", "Android", "SQLite", "S3"], "status": "active", "label": "active", "period": "2026-11 → now", "role": "Sole developer", "built": ["Rust core (storage, engine, library crates) bound to Android with uniffi", "Bit-perfect AAudio output, gapless playback, ReplayGain only off the bit-perfect path", "Streams with range requests from B2, R2, S3 or MinIO; offline cache", "No server, no account, no telemetry; playlists sync through the bucket"], "dec": [["context", "the audio thread must never wait on the network or the database"], ["decision", "decode in Rust and feed the output through a lock-free ring buffer (rtrb)"], ["why", "a network stall or slow query never causes a dropout"]], "links": [["repo", "github.com/const-nishant/sonorus"]]}, {"id": "agg/07", "slug": "cipherline", "name": "CipherLine", "summary": "End-to-end encrypted messenger for desktop and Android", "tags": ["Rust", "Tauri", "React", "TypeScript", "SQLCipher"], "status": "shipped", "label": "shipped", "period": "2026-03", "role": "Sole developer", "built": ["Signal-style crypto: X3DH key agreement and the Double Ratchet", "X25519 / Ed25519, ChaCha20-Poly1305, BLAKE2b", "Axum + Tokio WebSocket relay that never sees plaintext", "SQLCipher storage; Tauri v2 + React 19 clients"], "dec": [["context", "the server must be able to relay messages it cannot read"], ["decision", "a stateless relay; keys and history live only on devices"], ["why", "a breached server leaks no messages"]], "links": [["repo", "github.com/const-nishant/cipherline"]]}];
+    const E = [["2022-10", "Education", "Diploma, Computer Engineering · VIVA College"], ["2025-03", "Hackathon", "MegaHacks 5.0 · Syncora"], ["2025", "Hackathon", "TechBlitz 2025 · event discovery"], ["2025-06", "Internship", "Full-stack developer · Surfboard Ventures"], ["2025-08", "Education", "BE, AI & ML · Universal College of Engineering"], ["2026-01", "Hackathon", "CodeVerse 3.0 · Formata"], ["2026-03", "Hackathon", "MegaHacks 6.0 · PersonalAPI"]].map(e => ({ d: e[0], what: e[1], where: e[2] }));
+    const K = [["web", "https://const-nishant.in"], ["github", "github.com/const-nishant"], ["linkedin", "linkedin.com/in/const-nishant"], ["mail", "nishantspatil04@gmail.com"], ["ssh", "ssh const-nishant.in  [planned]"]].map(k => ({ k: k[0], v: k[1] }));
+    const S = [...new Set(P.flatMap(p => p.tags))].map(t => ({ t, n: P.filter(p => p.tags.includes(t)).length, by: P.filter(p => p.tags.includes(t)).map(p => p.name) })).sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
+    const W = 78, IND = '       ';
+    const wrap = (text, ind = IND) => { const out = []; let line = ''; for (const w of String(text).split(' ')) { if ((ind + line + ' ' + w).length > W && line) { out.push(ind + line); line = w; } else line = line ? line + ' ' + w : w; } if (line) out.push(ind + line); return out; };
+    const L = [];
+    const h = t => L.push([t, 'h']), n = t => L.push([t, '']), d = t => L.push([t, 'd']), a = t => L.push([t, 'a']), gap = () => L.push(['', '']);
+    const para = (t, ind) => wrap(t, ind).forEach(n);
+    const head = (l, m) => { const r = l; const mid = Math.max(1, Math.floor((W - l.length - r.length - m.length) / 2)); d(l + ' '.repeat(mid) + m + ' '.repeat(Math.max(1, W - l.length - r.length - m.length - mid)) + r); gap(); };
+    const foot = (l, r = 'NISHANT(1)') => { gap(); const m = 'December 2026'; const sp = Math.max(1, Math.floor((W - l.length - m.length - r.length) / 2)); d(l + ' '.repeat(sp) + m + ' '.repeat(Math.max(1, W - l.length - m.length - r.length - sp)) + r); };
+    const p = P.find(x => x.slug === st.slug) || P[0];
+    const CM = [
+      ['man', 'const-nishant.in', 'the whole manual'],
+      ['projects', 'const-nishant.in/projects', 'every project, one line each'],
+      ['project', 'const-nishant.in/projects/<slug>', 'one project, as a man(7) page'],
+      ['stack', 'const-nishant.in/stack', 'technologies, counted from projects'],
+      ['contact', 'const-nishant.in/contact', 'every way to reach me'],
+      ['json', 'const-nishant.in/projects/<slug>', 'same file, as JSON']
+    ];
+    const cur = st.cmd;
+    if (cur === 'man') {
+      head('NISHANT(1)', "Developer's Manual");
+      h('NAME'); para('nishant - backend & systems developer; builds APIs, workers and the apps on top'); gap();
+      h('SYNOPSIS'); n(IND + 'nishant [projects | experience | stack | contact]'); n(IND + '        [| grep PATTERN] [| sort] [| head -n N] [| wc -l]'); gap();
+      h('DESCRIPTION'); para('Nishant Patil, known online as const-nishant. Backend & Systems Developer in Mumbai — full-stack and cross-platform when the product needs it. Studying BE in AI & ML at Universal College of Engineering; previously a full-stack intern at Surfboard Ventures. Works with NestJS, FastAPI, Rust, PostgreSQL and Redis, on GCP and AWS.'); gap();
+      h('PROJECTS'); P.forEach(x => n(IND + x.id + '  ' + x.name.padEnd(17) + x.label)); n(IND + 'Read one:  curl const-nishant.in/projects/<slug>'); gap();
+      h('EXPERIENCE'); E.forEach(e => n(IND + e.d.padEnd(9) + e.where)); gap();
+      h('SEE ALSO'); n(IND + 'github(1)    github.com/const-nishant'); n(IND + 'linkedin(1)  linkedin.com/in/const-nishant'); n(IND + 'mail(1)      nishantspatil04@gmail.com'); n(IND + 'ssh(1)       ssh const-nishant.in  [planned]');
+      foot('const-nishant.in');
+    } else if (cur === 'projects') {
+      d('ID      NAME             STATUS                    STACK');
+      P.forEach(x => n(x.id + '  ' + x.name.padEnd(17) + x.label.padEnd(26) + x.tags.slice(0, 2).join(', ')));
+      gap(); d(P.length + ' projects · exit 0');
+    } else if (cur === 'project') {
+      head(p.slug.toUpperCase() + '(7)', 'Projects');
+      h('NAME'); para(p.slug + ' - ' + p.summary); gap();
+      h('STATUS'); n(IND + p.label + '  ·  ' + p.period); gap();
+      h('ROLE'); para(p.role); gap();
+      h('WHAT I BUILT'); p.built.forEach(b => wrap(b, IND + '  ').forEach((ln, i) => n(i ? ln : IND + '• ' + ln.trim()))); gap();
+      h('DECISIONS'); p.dec.forEach(([k, v]) => wrap(v, IND + '          ').forEach((ln, i) => n(i ? ln : IND + k.padEnd(10) + ln.trim()))); gap();
+      h('STACK'); para(p.tags.join(' · ')); gap();
+      h('LINKS'); p.links.forEach(([k, v]) => n(IND + k.padEnd(6) + v));
+      foot('const-nishant.in', p.slug.toUpperCase() + '(7)');
+    } else if (cur === 'stack') {
+      const mx = Math.max(...S.map(x => x.n));
+      d('N  TECH        USED IN');
+      S.forEach(x => n(String(x.n).padStart(1) + '  ' + x.t.padEnd(11) + ' ' + '█'.repeat(x.n * 3).padEnd(mx * 3 + 1) + x.by.join(', ')));
+      gap(); d(S.length + ' technologies · derived, never typed by hand · exit 0');
+    } else if (cur === 'contact') {
+      K.forEach(x => n(x.k.padEnd(10) + x.v)); gap(); d(K.length + ' transports · exit 0');
+    } else {
+      d('HTTP/1.1 200 OK'); d('content-type: application/json'); gap();
+      const obj = { id: p.id, slug: p.slug, name: p.name, summary: p.summary, status: p.status, period: p.period, stack: p.tags };
+      JSON.stringify(obj, null, 2).split('\n').forEach(ln => a(ln));
+    }
+    const ci = CM.findIndex(x => x[0] === cur);
+    const path = CM[ci][1].replace('<slug>', p.slug);
+    const cmdLine = cur === 'json' ? "curl -H 'Accept: application/json' " + path : 'curl ' + path;
+    const COL = { h: '#EDEDEF', d: '#8C8C94', a: '#3DDC84', '': '#C4C4CA' };
+    const lines = L.map(([t, k]) => ({ t: t || ' ', col: COL[k], w: k === 'h' ? '700' : '400' }));
+    const cmds = CM.map(([k, pth, desc]) => { const on = k === cur; return { path: (k === 'json' ? '-H json ' : '') + pth, d: desc, on: String(on), pick: () => set({ cmd: k, copied: false }), bg: on ? '#131315' : 'transparent', fg: on ? '#3DDC84' : '#EDEDEF', sh: on ? 'inset 3px 0 0 #3DDC84' : 'none' }; });
+    const slugs = P.map(x => { const on = x.slug === p.slug; return { t: x.slug, on: String(on), pick: () => set({ slug: x.slug, copied: false }), bd: on ? '#3DDC84' : '#26262B', bg: on ? '#0F2A1B' : 'transparent', fg: on ? '#3DDC84' : '#EDEDEF' }; });
+    return { cmds, slugs, needsSlug: cur === 'project' || cur === 'json', cmdLine, lines, rowsN: String(Math.max(34, lines.length + 3)),
+      copy: () => { try { navigator.clipboard && navigator.clipboard.writeText(cmdLine); } catch (e) {} set({ copied: true }); }, copyLabel: st.copied ? 'copied ✓' : 'copy command' };
+  }
+}
+</script>
+</body>
+</html>

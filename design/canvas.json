@@ -1,0 +1,63 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T13:35:00Z"
+ },
+ "title": "NISHANT — Unix Pipes portfolio v2",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 7340,
+   "title": "Home — man nishant(1)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DesignSystem.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1700,
+   "title": "Design system v2 — light / dark"
+  },
+  "Mobile.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 390,
+   "h": 8000,
+   "title": "Mobile — the home page at phone width",
+   "is_interactive": true
+  },
+  "Terminal.dc.html": {
+   "x": 3190,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Terminal — curl const-nishant.in (planned)",
+   "is_interactive": true
+  },
+  "SSH.dc.html": {
+   "x": 4550,
+   "y": 0,
+   "w": 1280,
+   "h": 880,
+   "title": "SSH — TUI (planned)",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "DesignSystem.dc.html",
+  "Mobile.dc.html",
+  "Terminal.dc.html",
+  "SSH.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

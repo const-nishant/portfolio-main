@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>nishant(1) — home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;min-height:24px;min-width:24px}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.cur{display:inline-block;width:.55em;height:.95em;vertical-align:-.08em;animation:blink 1.1s steps(1) 5}
+@keyframes blink{50%{opacity:0}}
+.type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:11ch;animation:type 1.2s steps(11) .3s both}
+@keyframes type{from{width:0}}
+@media (max-width:720px){
+.m-wrap{padding:0 18px!important}
+.m-sec{min-height:0!important;padding-top:28px!important;padding-bottom:36px!important}
+.m-stats{grid-template-columns:1fr 1fr!important}
+.m-stats>button{padding:14px!important}
+.m-stats>button>span:first-child{font-size:36px!important}
+.m-stats>button>span{overflow-wrap:anywhere}
+.m-prow,.m-erow,.m-srow{min-width:0!important;gap:4px 12px!important}
+.m-prow{grid-template-columns:7ch minmax(0,1fr) auto!important}
+.m-prow>:nth-child(3){grid-column:1/-1;grid-row:2}
+.m-prow>:nth-child(5){display:none}
+.m-erow{grid-template-columns:9ch minmax(0,1fr)!important}
+.m-erow>:nth-child(n+3){grid-column:1/-1}
+.m-srow{grid-template-columns:3ch minmax(0,1fr) auto!important}
+.m-srow>:nth-child(4),.m-srow>:nth-child(5){grid-column:1/-1}
+.m-srow>:nth-child(6){display:none}
+.m-crow{grid-template-columns:8ch minmax(0,1fr) auto!important;gap:10px!important}
+.m-crow>:nth-child(2){overflow-wrap:anywhere}
+.m-ehead{padding:18px 16px!important}
+.m-emeta{align-items:flex-start!important}
+.m-dl{grid-template-columns:1fr!important}
+.m-dl>dt{padding:14px 16px 4px!important;border-bottom:0!important}
+.m-dl>dd{padding:0 16px 14px!important}
+.m-link{text-align:left;overflow-wrap:anywhere;max-width:100%}
+.m-efoot{padding:12px 16px!important}
+.m-ptab{flex:1 1 40%!important}
+.m-stats>button>span:last-child{font-size:10px!important}
+.m-ctabs{flex:1 1 100%!important;flex-direction:row!important;overflow-x:auto;border-right:0!important;border-bottom:1px solid rgba(128,128,128,.35);padding:0!important;scrollbar-width:none}
+.m-ctab{flex:0 0 auto;padding:10px 14px!important;box-shadow:none!important}
+.m-ctab[aria-selected="true"]{box-shadow:inset 0 -2px 0 currentColor!important}
+}
+@media (prefers-reduced-motion:reduce){.cur,.type{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:{{c.bg}};color:{{c.fg}};font-family:'IBM Plex Serif',Georgia,serif;background-image:linear-gradient(to right, {{c.grid}} 1px, transparent 1px);background-size:8.4ch 100%">
+<div class="m-wrap" style="max-width:1180px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+
+<header style="position:sticky;top:0;z-index:5;background:{{c.bg}};display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid {{c.fg}};font-family:'JetBrains Mono',monospace;font-size:13px">
+<button type="button" onClick="{{top}}" style="border:0;background:transparent;color:{{c.fg}};padding:0;font:700 13px 'JetBrains Mono',monospace">NISHANT(1)</button>
+<span style="color:{{c.mut}}">Developer's Manual</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div role="group" aria-label="Theme" style="display:flex;border:1px solid {{c.mut}}">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding:6px 12px;border:0;background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</header>
+
+<main>
+<section class="m-sec" id="name" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:56px 0 48px">
+<div aria-hidden="true" style="flex:0 0 14ch;margin:10px 0 0;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">NAME</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div>
+<div style="font:500 14px 'JetBrains Mono',monospace;color:{{c.mut}};margin-bottom:18px"><span style="color:{{c.acc}}">$</span> <span class="type">man nishant</span></div>
+<h1 style="margin:0;font:800 clamp(48px,10vw,132px)/.92 'JetBrains Mono',monospace;letter-spacing:-.05em">nishant<span style="color:{{c.acc}}">(1)</span><span class="cur" style="margin-left:.1em;width:.32em;height:.72em;vertical-align:0;background:{{c.acc}}"></span></h1>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:22px;font:500 14px 'JetBrains Mono',monospace;color:{{c.mut}}">
+<span style="color:{{c.fg}};font-size:18px;font-weight:700">Nishant Patil</span><span style="color:{{c.fg}}">Backend &amp; Systems Developer</span><span>full-stack · cross-platform</span><span>a.k.a. <b style="color:{{c.acc}}">const-nishant</b></span><span>Mumbai, India</span>
+</div>
+<p style="margin:22px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.4;max-width:28em">I build backends, queues and workers — and ship the apps on top.</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{ctas}}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{b.pick}}" style="min-height:44px;padding:10px 16px;border:1px solid {{b.bd}};background:{{b.bg}};color:{{b.fg}};font:500 14px 'JetBrains Mono',monospace">{{b.t}}</button></sc-for>
+</div>
+
+<div class="m-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:{{c.rule}};border:1px solid {{c.rule}}">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{s.pick}}" title="load this pipe" style="text-align:left;border:0;padding:18px;background:{{c.bg}};color:{{c.fg}};display:flex;flex-direction:column;gap:6px;min-height:44px">
+<span style="font:800 44px/1 'JetBrains Mono',monospace;letter-spacing:-.03em">{{s.n}}</span>
+<span style="font-size:16px">{{s.label}}</span>
+<span style="font:11px 'JetBrains Mono',monospace;color:{{c.mut}}"><span style="color:{{c.acc}}">$</span> {{s.pipe}}</span>
+</button></sc-for>
+</div>
+
+<div style="border:1px solid {{c.rule}};background:{{c.raised}};padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font:11px 'JetBrains Mono',monospace;color:{{c.mut}};letter-spacing:.08em;margin-right:6px">ASK THE BINARY</span><sc-for list="{{flags}}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height:34px;padding:5px 11px;border:1px solid {{c.fg}};background:{{o.bg}};color:{{o.fg}};font:13px 'JetBrains Mono',monospace">{{o.t}}</button></sc-for></div>
+<div style="font:500 13px 'JetBrains Mono',monospace;color:{{c.mut}}"><span style="color:{{c.acc}}">$</span> {{nameCmd}}</div>
+<p aria-live="polite" style="margin:0;font-size:20px;line-height:1.45;min-height:2.9em">{{nameOut}}</p>
+</div>
+
+<nav aria-label="Sections" style="display:flex;flex-wrap:wrap;gap:4px 0;font:13px 'JetBrains Mono',monospace;border-top:1px solid {{c.rule}};padding-top:14px">
+<span style="color:{{c.mut}};margin-right:12px;padding:6px 0">CONTENTS</span>
+<sc-for list="{{toc}}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{t.pick}}" style="border:0;background:transparent;color:{{c.fg}};padding:6px 10px;font:13px 'JetBrains Mono',monospace;min-height:32px"><span style="color:{{c.acc}}">{{t.n}}</span> {{t.t}}</button></sc-for>
+</nav>
+</div>
+</section>
+
+<section class="m-sec" id="synopsis" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 48px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:6px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">SYNOPSIS</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font:500 15px/1.6 'JetBrains Mono',monospace;color:{{c.mut}}"><b style="color:{{c.fg}}">nishant</b> <i>source</i> [ <span style="color:{{c.acc}}">|</span> <i>filter</i> ... ] — click filters to chain them, click a chip to remove it.</p>
+
+<div style="border:1px solid {{c.fg}};background:{{c.raised}}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:22px;font:500 clamp(18px,2.2vw,26px)/1.3 'JetBrains Mono',monospace">
+<span style="color:{{c.acc}}">$</span>
+<span style="padding:4px 10px;border:1px solid {{c.fg}}">nishant</span>
+<span style="color:{{c.acc}};font-weight:800">|</span>
+<span style="padding:4px 10px;border:1px solid {{c.fg}}">{{src}}</span>
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="2">
+<span style="color:{{c.acc}};font-weight:800">|</span>
+<button type="button" onClick="{{s.drop}}" aria-label="{{s.aria}}" style="padding:4px 10px;border:1px solid {{c.acc}};background:{{c.tint}};color:{{c.fg}};font:inherit">{{s.t}} <span style="color:{{c.acc}};font-size:.7em">×</span></button>
+</sc-for>
+<span class="cur" style="background:{{c.acc}}"></span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px 28px;padding:14px 22px 18px;border-top:1px solid {{c.rule}};font:13px/1.4 'JetBrains Mono',monospace">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="color:{{c.mut}};margin-right:4px">source</span>
+<sc-for list="{{sources}}" as="it" hint-placeholder-count="4">
+<button type="button" onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.fg}};background:{{it.bg}};color:{{it.fg}}">{{it.t}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="color:{{c.mut}};margin-right:4px">| filter</span>
+<sc-for list="{{filters}}" as="it" hint-placeholder-count="5">
+<button type="button" onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="min-height:36px;padding:6px 12px;border:1px dashed {{it.bd}};background:{{it.bg}};color:{{it.fg}}">{{it.mark}}{{it.t}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto">
+<button type="button" onClick="{{undo}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.mut}}">⌫ undo</button>
+<button type="button" onClick="{{clearPipe}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.mut}}">clear</button>
+<button type="button" onClick="{{copyPipe}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.mut}}">{{copyPipeLabel}}</button>
+</div>
+</div>
+</div>
+
+<div style="background:{{c.out}};color:{{c.outT}};border:1px solid {{c.outR}};font:14px/1.6 'JetBrains Mono',monospace">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid {{c.outR}};color:{{c.outD}};font-size:12px">
+<span>stdout · <span style="color:{{c.outB}}">{{pipeText}}</span></span><span>{{count}} rows · exit <span style="color:{{exitCol}}">{{exitCode}}</span></span>
+</div>
+<div aria-live="polite" style="padding:8px 20px 16px;overflow-x:auto">
+<sc-if value="{{isWc}}" hint-placeholder-val="{{false}}">
+<div style="padding:14px 0;font:800 56px/1 'JetBrains Mono',monospace;color:{{c.accOut}}">{{wcN}}</div>
+<div style="color:{{c.outD}};font-size:12px">wc -l counts the lines that made it through the pipe.</div>
+</sc-if>
+<sc-if value="{{isProjects}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="2">
+<button class="m-prow" type="button" onClick="{{p.open}}" style="width:100%;text-align:left;border:0;border-bottom:1px solid {{c.outR}};background:transparent;color:{{c.outT}};font:inherit;display:grid;grid-template-columns:8ch minmax(14ch,18ch) minmax(0,1fr) 20ch 9ch;gap:16px;padding:12px 0;align-items:baseline;min-width:760px">
+<span style="color:{{c.outD}}">{{p.id}}</span>
+<span style="font-weight:700">{{p.name}}</span>
+<span><span style="font-family:'IBM Plex Serif',serif;color:{{c.outB}}">{{p.summary}}</span><br><sc-for list="{{p.tags}}" as="g" hint-placeholder-count="3"><span style="background:{{g.bg}};color:{{g.fg}};padding:0 3px">{{g.t}}</span><span style="color:{{c.outD}}">{{g.sep}}</span></sc-for></span>
+<span style="color:{{p.sc}}">{{p.status}}</span>
+<span style="color:{{c.accOut}};font-size:12px">open ↓</span>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{isExperience}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{experience}}" as="e" hint-placeholder-count="3">
+<div class="m-erow" style="display:grid;grid-template-columns:10ch 22ch minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid {{c.outR}};min-width:640px">
+<span style="color:{{c.accOut}}">{{e.d}}</span><span style="font-weight:700">{{e.what}}</span><span style="font-family:'IBM Plex Serif',serif;color:{{c.outB}}">{{e.where}}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{isStack}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{stack}}" as="s" hint-placeholder-count="4">
+<button class="m-srow" type="button" onClick="{{s.grep}}" style="width:100%;text-align:left;border:0;border-bottom:1px solid {{c.outR}};background:transparent;color:{{c.outT}};font:inherit;display:grid;grid-template-columns:4ch 16ch 12ch 120px minmax(0,1fr) 14ch;gap:16px;padding:10px 0;align-items:center;min-width:760px">
+<span style="color:{{c.accOut}};text-align:right">{{s.n}}</span><span style="font-weight:700">{{s.t}}</span><span style="color:{{c.outD}}">{{s.layer}}</span>
+<span style="display:block;height:6px;background:{{c.outR}}"><span style="display:block;height:6px;width:{{s.w}};background:{{c.outT}}"></span></span>
+<span style="color:{{c.outD}}">{{s.by}}</span>
+<span style="color:{{c.accOut}};font-size:12px">{{s.hint}}</span>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{isContact}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{contact}}" as="k" hint-placeholder-count="4">
+<div class="m-crow" style="display:grid;grid-template-columns:12ch minmax(0,1fr) 10ch;gap:16px;padding:12px 0;border-bottom:1px solid {{c.outR}};align-items:baseline">
+<span style="color:{{c.outD}}">{{k.k}}</span><span style="color:{{k.col}}">{{k.v}}</span>
+<button type="button" onClick="{{k.copy}}" style="border:1px solid {{c.outR}};background:transparent;color:{{c.accOut}};font:12px 'JetBrains Mono',monospace;padding:4px 8px">{{k.copied}}</button>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+<div style="padding:14px 0;color:{{c.outD}}">(no lines) — grep matched nothing. Remove a filter or press undo.</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="description" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 40px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">DESCRIPTION</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><sc-for list="{{verbs}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.fg}};background:{{o.bg}};color:{{o.fg}};font:13px 'JetBrains Mono',monospace">{{o.t}}</button></sc-for></div>
+<div style="font:500 14px 'JetBrains Mono',monospace;color:{{c.mut}}"><span style="color:{{c.acc}}">$</span> {{descCmd}}</div>
+<div style="font-size:19px;line-height:1.65;max-width:38em">
+<sc-for list="{{desc}}" as="d" hint-placeholder-count="2"><p style="margin:0 0 14px;color:{{d.col}}">{{d.t}}</p></sc-for>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="projects" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 40px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">PROJECTS</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:34em">One entry per project — what it is, what I did, and why it's built the way it is.</p>
+</div>
+<div role="tablist" aria-label="Projects" style="display:flex;flex-wrap:wrap;border:1px solid {{c.fg}}">
+<sc-for list="{{ptabs}}" as="t" hint-placeholder-count="4"><button class="m-ptab" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex:1 1 112px;text-align:left;border:0;border-right:1px solid {{c.rule}};padding:12px 16px;min-height:56px;background:{{t.bg}};color:{{t.fg}};display:flex;flex-direction:column;gap:2px">
+<span style="font:11px 'JetBrains Mono',monospace;opacity:.75">{{t.id}}</span><span style="font:700 15px 'JetBrains Mono',monospace">{{t.name}}</span>
+</button></sc-for>
+</div>
+<article role="tabpanel" aria-live="polite" style="border:1px solid {{c.rule}};background:{{c.raised}}">
+<header class="m-ehead" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;padding:22px 24px;border-bottom:1px solid {{c.rule}}">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<span style="font:12px 'JetBrains Mono',monospace;color:{{c.mut}}">{{pe.id}} · {{pe.slug}}(7)</span>
+<h3 style="margin:0;font:500 clamp(28px,3.4vw,40px)/1.1 'IBM Plex Serif',serif">{{pe.name}}</h3>
+<span style="font-size:18px;line-height:1.5;color:{{c.mut}}">{{pe.summary}}</span>
+</div>
+<div class="m-emeta" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;font:12px 'JetBrains Mono',monospace">
+<span style="color:{{pe.sc}}">● {{pe.status}}</span><span style="color:{{c.mut}}">{{pe.period}}</span>
+</div>
+</header>
+<dl class="m-dl" style="margin:0;display:grid;grid-template-columns:minmax(12ch,16ch) minmax(0,1fr);gap:0">
+<dt style="padding:14px 24px;font:700 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em;border-bottom:1px solid {{c.rule}}">ROLE</dt>
+<dd style="margin:0;padding:14px 24px 14px 0;font-size:17px;line-height:1.55;border-bottom:1px solid {{c.rule}};color:{{pe.roleCol}}">{{pe.role}}</dd>
+<dt style="padding:14px 24px;font:700 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em;border-bottom:1px solid {{c.rule}}">WHAT I BUILT</dt>
+<dd style="margin:0;padding:14px 24px 14px 0;border-bottom:1px solid {{c.rule}}"><ul style="margin:0;padding-left:18px;font-size:17px;line-height:1.55;display:flex;flex-direction:column;gap:4px"><sc-for list="{{pe.built}}" as="b" hint-placeholder-count="3"><li style="color:{{b.col}}">{{b.t}}</li></sc-for></ul></dd>
+<dt style="padding:14px 24px;font:700 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em;border-bottom:1px solid {{c.rule}}">DECISIONS</dt>
+<dd style="margin:0;padding:14px 24px 14px 0;border-bottom:1px solid {{c.rule}};font:14px/1.7 'JetBrains Mono',monospace"><sc-for list="{{pe.dec}}" as="d" hint-placeholder-count="2"><div><span style="color:{{c.mut}}">{{d.k}}</span> <span style="color:{{d.col}}">{{d.v}}</span></div></sc-for></dd>
+<dt style="padding:14px 24px;font:700 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em;border-bottom:1px solid {{c.rule}}">STACK</dt>
+<dd style="margin:0;padding:14px 24px 14px 0;border-bottom:1px solid {{c.rule}};display:flex;flex-wrap:wrap;gap:6px;align-items:center"><sc-for list="{{pe.tags}}" as="g" hint-placeholder-count="4"><button type="button" onClick="{{g.grep}}" title="find other projects with this" style="font:12px 'JetBrains Mono',monospace;padding:4px 9px;border:1px solid {{c.mut}};background:{{c.bg}};color:{{c.fg}}">{{g.t}} ↑</button></sc-for><span style="font:12px 'JetBrains Mono',monospace;color:{{c.mut}};margin-left:4px">{{pe.tagNote}}</span></dd>
+<dt style="padding:14px 24px;font:700 12px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">LINKS</dt>
+<dd style="margin:0;padding:12px 24px 12px 0;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{pe.links}}" as="l" hint-placeholder-count="2"><button class="m-link" type="button" onClick="{{l.copy}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.fg}};font:13px 'JetBrains Mono',monospace"><span style="color:{{c.mut}}">{{l.k}}</span> {{l.v}} <span style="color:{{c.acc}}">{{l.state}}</span></button></sc-for>
+</dd>
+</dl>
+<footer class="m-efoot" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 24px;border-top:1px solid {{c.rule}};font:13px 'JetBrains Mono',monospace">
+<span style="display:flex;gap:8px"><button type="button" onClick="{{pprev}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.fg}}">← prev</button><button type="button" onClick="{{pnext}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.fg}}">next →</button></span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onClick="{{ptrace}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.fg}}">open its JSON in FILES ↓</button><button type="button" onClick="{{pman}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.mut}};background:transparent;color:{{c.fg}}">{{pmanLabel}}</button></span>
+</footer>
+</article>
+<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;font:13px 'JetBrains Mono',monospace">
+<span style="color:{{c.mut}}">also on github —</span>
+<sc-for list="{{more}}" as="o" hint-placeholder-count="3"><a href="{{o.href}}" target="_blank" rel="noopener" style="color:{{c.fg}};text-decoration:none;border-bottom:1px solid {{c.mut}};padding:2px 0"><b>{{o.name}}</b> <span style="color:{{c.mut}}">{{o.note}}</span></a></sc-for>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="commands" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 40px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">COMMANDS<br><span style="font-weight:400;color:{{c.mut}}">&amp; EXAMPLES</span></h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:36em">Every command, its flags, and ready-made recipes. Pick one, run it here, or load it into the pipe builder.</p>
+<div style="display:flex;flex-wrap:wrap;border:1px solid {{c.fg}};background:{{c.raised}}">
+<div class="m-ctabs" role="tablist" aria-orientation="vertical" aria-label="Commands" style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;border-right:1px solid {{c.rule}};padding:8px 0">
+<sc-for list="{{cmds}}" as="k" hint-placeholder-count="6"><button class="m-ctab" type="button" role="tab" aria-selected="{{k.on}}" onClick="{{k.pick}}" style="text-align:left;border:0;padding:12px 18px;min-height:44px;background:{{k.bg}};color:{{k.fg}};box-shadow:{{k.sh}};display:flex;flex-direction:column;gap:2px">
+<span style="font:700 15px 'JetBrains Mono',monospace">{{k.n}}</span><span style="font:13px/1.4 'IBM Plex Serif',serif;color:{{c.mut}}">{{k.short}}</span>
+</button></sc-for>
+</div>
+<div role="tabpanel" style="flex:999 1 460px;min-width:0;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+<div style="font:500 18px 'JetBrains Mono',monospace"><span style="color:{{c.acc}}">$</span> nishant {{ck.n}}</div>
+<p style="margin:0;font-size:17px;line-height:1.55;max-width:34em">{{ck.d}}</p>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{c.mut}}">{{ck.flagHead}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ck.flags}}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="min-height:34px;padding:5px 11px;border:1px solid {{c.fg}};background:{{v.bg}};color:{{v.fg}};font:13px 'JetBrains Mono',monospace">{{v.t}}</button></sc-for></div>
+</div>
+<sc-if value="{{ck.hasEx}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:{{c.mut}}">EXAMPLES</span>
+<div style="display:flex;flex-direction:column;border-top:1px solid {{c.rule}}"><sc-for list="{{ck.ex}}" as="x" hint-placeholder-count="2"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;text-align:left;border:0;border-bottom:1px solid {{c.rule}};padding:10px 8px;min-height:44px;background:{{x.bg}};color:{{c.fg}}">
+<span style="font:14px 'JetBrains Mono',monospace"><span style="color:{{c.acc}}">$ </span>{{x.cmd}}</span><span style="font:italic 15px 'IBM Plex Serif',serif;color:{{c.mut}}">{{x.desc}}</span>
+</button></sc-for></div>
+</div>
+</sc-if>
+<div style="background:{{c.out}};color:{{c.outT}};border:1px solid {{c.outR}};font:13px/1.7 'JetBrains Mono',monospace" aria-live="polite">
+<div style="padding:12px 16px">
+<div style="color:{{c.outD}}"><span style="color:{{c.accOut}}">$</span> {{ck.run}}</div>
+<sc-for list="{{ck.out}}" as="l" hint-placeholder-count="3"><div style="white-space:pre-wrap;overflow-wrap:anywhere">{{l.t}}</div></sc-for>
+<div style="color:{{c.outD}}">{{ck.foot}}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid {{c.outR}}">
+<sc-if value="{{ck.pipeable}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{ck.pipe}}" style="min-height:32px;padding:4px 12px;border:1px solid {{c.accOut}};background:transparent;color:{{c.accOut}};font:12px 'JetBrains Mono',monospace">↑ load in the pipe builder</button></sc-if>
+<button type="button" onClick="{{ck.copy}}" style="min-height:32px;padding:4px 12px;border:1px solid {{c.outD}};background:transparent;color:{{c.outT}};font:12px 'JetBrains Mono',monospace">{{ck.copied}}</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="files" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 40px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">FILES</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:38em">Every project is one JSON file. Open one, move the cursor to a field, and see it on the right. Try <b style="font-family:'JetBrains Mono',monospace;font-size:15px">dd</b> to delete a line — the core rejects the file before any interface shows it.</p>
+
+<div style="background:{{c.out}};color:{{c.outT}};border:1px solid {{c.outR}};font:13px/1.6 'JetBrains Mono',monospace">
+<div style="display:flex;justify-content:space-between;align-items:stretch;border-bottom:1px solid {{c.outR}};font-size:12px">
+<span style="padding:6px 12px;color:{{c.outD}}">NVIM · nishant/</span>
+<div role="tablist" aria-label="Renderer" style="display:flex">
+<sc-for list="{{nv.tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="border:0;border-left:1px solid {{c.outR}};padding:6px 14px;background:{{t.bg}};color:{{t.fg}};font:12px 'JetBrains Mono',monospace">{{t.t}}</button></sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;min-height:300px">
+<div style="flex:1 1 190px;min-width:0;border-right:1px solid {{c.outR}};padding:8px 0">
+<sc-for list="{{nv.tree}}" as="n" hint-placeholder-count="8"><button type="button" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="display:block;width:100%;text-align:left;border:0;padding:2px 12px;min-height:24px;background:{{n.bg}};color:{{n.fg}};font:12px/1.6 'JetBrains Mono',monospace;white-space:pre">{{n.t}}</button></sc-for>
+</div>
+
+<div style="flex:2 1 320px;min-width:0;border-right:1px solid {{c.outR}};padding:8px 0">
+<sc-for list="{{nv.buf}}" as="l" hint-placeholder-count="7"><button type="button" onClick="{{l.pick}}" style="display:flex;width:100%;text-align:left;border:0;padding:0;min-height:24px;background:{{l.bg}};color:{{c.outT}};font:13px/1.75 'JetBrains Mono',monospace">
+<span style="flex:none;width:2ch;text-align:center;color:{{l.signCol}};font-weight:700">{{l.sign}}</span>
+<span style="flex:none;width:3ch;text-align:right;padding-right:1ch;color:{{l.numCol}}">{{l.n}}</span>
+<span style="white-space:pre-wrap;overflow-wrap:anywhere;min-width:0"><span style="color:{{c.outD}}">{{l.k}}</span><span style="color:{{l.vc}}">{{l.v}}</span><span style="color:{{c.outD}}">{{l.e}}</span><span style="color:{{l.vtCol}}">{{l.vt}}</span></span>
+</button></sc-for>
+</div>
+
+<div aria-live="polite" style="flex:2 1 320px;min-width:0;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:11px;color:{{c.outD}};letter-spacing:.08em">{{nv.paneTitle}}</div>
+
+<sc-if value="{{nv.isWeb}}" hint-placeholder-val="{{true}}">
+<div style="background:{{c.bg}};color:{{c.fg}};border:1px solid {{c.outR}};padding:14px;display:flex;flex-direction:column;gap:8px;opacity:{{nv.op}}">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font:500 20px/1.2 'IBM Plex Serif',serif;background:{{nv.hlW.name}};padding:0 2px">{{nv.name}}</span><span style="font:11px 'JetBrains Mono',monospace;color:{{nv.scW}};background:{{nv.hlW.status}};padding:0 2px">● {{nv.status}}</span></div>
+<span style="font:14px/1.5 'IBM Plex Serif',serif;color:{{c.mut}};background:{{nv.hlW.summary}};padding:0 2px">{{nv.summary}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px;background:{{nv.hlW.stack}};padding:2px"><sc-for list="{{nv.tags}}" as="g" hint-placeholder-count="3"><span style="font:11px 'JetBrains Mono',monospace;padding:2px 7px;border:1px solid {{c.mut}}">{{g.t}}</span></sc-for></div>
+<span style="font:11px 'JetBrains Mono',monospace;color:{{c.mut}};background:{{nv.hlW.id}};padding:0 2px;align-self:flex-start">{{nv.id}}</span>
+</div>
+<sc-if value="{{nv.bad}}" hint-placeholder-val="{{false}}"><div style="color:{{c.red}};font-size:12px">✗ build failed — still serving the last good build</div></sc-if>
+</sc-if>
+
+<sc-if value="{{nv.isText}}" hint-placeholder-val="{{false}}">
+<div style="color:{{c.outD}}"><span style="color:{{c.accOut}}">$</span> {{nv.cmd}}</div>
+<sc-for list="{{nv.text}}" as="r" hint-placeholder-count="4"><div style="white-space:pre-wrap;overflow-wrap:anywhere"><sc-for list="{{r.parts}}" as="q" hint-placeholder-count="2"><span style="color:{{q.col}};background:{{q.bg}}">{{q.t}}</span></sc-for></div></sc-for>
+</sc-if>
+
+<sc-if value="{{nv.isSsh}}" hint-placeholder-val="{{false}}">
+<div style="border:1px solid {{c.outR}}">
+<div style="padding:4px 10px;border-bottom:1px solid {{c.outR}};color:{{c.outD}}">03 / PROJECTS</div>
+<sc-for list="{{nv.tty}}" as="r" hint-placeholder-count="4"><button type="button" onClick="{{r.pick}}" style="display:block;width:100%;text-align:left;border:0;padding:3px 10px;background:{{r.bg}};color:{{r.fg}};box-shadow:{{r.sh}};font:12px/1.65 'JetBrains Mono',monospace;white-space:pre">{{r.t}}</button></sc-for>
+<div style="padding:6px 10px;border-top:1px solid {{c.outR}};color:{{c.outB}};white-space:pre-wrap">{{nv.sshDetail}}</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;border-top:1px solid {{c.outR}};font-size:12px">
+<span style="padding:3px 10px;background:{{nv.modeBg}};color:#0B0B0C;font-weight:700">{{nv.mode}}</span>
+<span style="padding:3px 10px;color:{{c.outT}}">{{nv.path}}<span style="color:{{c.accOut}}">{{nv.mod}}</span></span>
+<span style="padding:3px 10px;color:{{nv.diagCol}}">{{nv.diag}}</span>
+<span style="margin-left:auto;padding:3px 10px;color:{{c.outD}}">json · utf-8 · {{nv.pos}}</span>
+</div>
+<div style="padding:4px 10px;min-height:22px;color:{{nv.msgCol}};border-top:1px solid {{c.outR}}">{{nv.msg}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid {{c.outR}};font-size:12px">
+<sc-for list="{{nv.keys}}" as="k" hint-placeholder-count="6"><button type="button" onClick="{{k.pick}}" style="display:inline-flex;gap:6px;align-items:center;min-height:30px;padding:3px 9px;border:1px solid {{c.outD}};background:transparent;color:{{c.outT}};font:12px 'JetBrains Mono',monospace"><b style="color:{{c.accOut}}">{{k.k}}</b><span style="color:{{c.outB}}">{{k.d}}</span></button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="see-also" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 40px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">SEE ALSO</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><sc-for list="{{links}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height:36px;padding:6px 12px;border:1px solid {{c.fg}};background:{{o.bg}};color:{{o.fg}};font:13px 'JetBrains Mono',monospace">{{o.t}}</button></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px 18px;border:1px solid {{c.fg}};background:{{c.raised}}">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<span style="font:500 15px 'JetBrains Mono',monospace;overflow-wrap:anywhere"><span style="color:{{c.acc}}">$</span> {{link.cmd}}</span>
+<span style="font-size:16px;color:{{c.mut}}">{{link.note}}</span>
+</div>
+<div style="display:flex;gap:8px">
+<sc-if value="{{link.canOpen}}" hint-placeholder-val="{{true}}"><a href="{{link.href}}" target="{{link.target}}" rel="noopener" style="min-height:36px;box-sizing:border-box;padding:8px 14px;border:1px solid {{c.fg}};background:{{c.fg}};color:{{c.bg}};font:13px 'JetBrains Mono',monospace">open ↗</a></sc-if>
+<button type="button" onClick="{{link.copy}}" style="min-height:36px;padding:6px 14px;border:1px solid {{c.fg}};background:transparent;color:{{c.fg}};font:13px 'JetBrains Mono',monospace">{{link.copied}}</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="m-sec" id="bugs" style="scroll-margin-top:72px;min-height:{{vp}};box-sizing:border-box;align-content:center;display:flex;flex-wrap:wrap;gap:0 32px;padding:32px 0 56px;border-top:1px solid {{c.rule}}">
+<h2 tabindex="-1" style="outline:none;flex:0 0 14ch;margin:4px 0 16px;font:700 13px/1.6 'JetBrains Mono',monospace;letter-spacing:.08em">BUGS</h2>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:18px;line-height:1.6">Cannot stop refactoring. Responds to <code style="font:500 15px 'JetBrains Mono',monospace;color:{{c.acc}}">sudo hire nishant</code> — try it below.</p>
+<div style="background:{{c.out}};color:{{c.outT}};border:1px solid {{c.outR}};font:14px/1.7 'JetBrains Mono',monospace">
+<div style="display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid {{c.outR}};color:{{c.outD}};font-size:12px"><span>tty1 · guest session</span><button type="button" onClick="{{clear}}" style="border:0;background:transparent;color:{{c.outD}};font:12px 'JetBrains Mono',monospace;padding:0">clear</button></div>
+<div aria-live="polite" style="padding:12px 16px;min-height:150px">
+<sc-for list="{{hist}}" as="h" hint-placeholder-count="3"><div style="white-space:pre-wrap;color:{{h.col}}">{{h.t}}</div></sc-for>
+<div><span style="color:{{c.accOut}}">guest@const-nishant.in</span><span style="color:{{c.outD}}">:~$</span> <span class="cur" style="background:{{c.outT}}"></span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid {{c.outR}}">
+<sc-for list="{{shell}}" as="x" hint-placeholder-count="5"><button type="button" onClick="{{x.run}}" style="min-height:36px;padding:6px 12px;border:1px solid {{x.bd}};background:transparent;color:{{x.fg}};font:13px 'JetBrains Mono',monospace">{{x.t}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<footer style="border-top:1px solid {{c.fg}};padding:48px 0 0;font-family:'JetBrains Mono',monospace">
+<div style="display:flex;flex-wrap:wrap;gap:40px 48px">
+<div style="flex:2 1 300px;display:flex;flex-direction:column;gap:12px">
+<span style="font:800 28px/1 'JetBrains Mono',monospace;letter-spacing:-.03em">const-nishant<span style="color:{{c.acc}}">_</span></span>
+<p style="margin:0;font:18px/1.55 'IBM Plex Serif',serif;color:{{c.mut}};max-width:24em">Nishant Patil — backend &amp; systems developer in Mumbai. Backends, queues and workers — and the apps on top.</p>
+<span style="font-size:13px;color:{{c.mut}}">Mumbai · Asia/Kolkata (UTC+05:30)</span>
+</div>
+<div style="flex:1 1 150px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;letter-spacing:.08em;color:{{c.mut}};margin-bottom:8px">SECTIONS</span>
+<sc-for list="{{toc}}" as="t" hint-placeholder-count="8"><button type="button" onClick="{{t.pick}}" style="text-align:left;border:0;background:transparent;color:{{c.fg}};padding:4px 0;font:13px 'JetBrains Mono',monospace"><span style="color:{{c.mut}}">{{t.n}}</span> {{t.lc}}</button></sc-for>
+</div>
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:11px;letter-spacing:.08em;color:{{c.mut}};margin-bottom:8px">ELSEWHERE</span>
+<a href="https://github.com/const-nishant" target="_blank" rel="noopener" style="color:{{c.fg}};padding:4px 0;font-size:13px">github/const-nishant ↗</a>
+<a href="https://linkedin.com/in/const-nishant" target="_blank" rel="noopener" style="color:{{c.fg}};padding:4px 0;font-size:13px">linkedin/const-nishant ↗</a>
+<a href="mailto:nishantspatil04@gmail.com" style="color:{{c.fg}};padding:4px 0;font-size:13px">nishantspatil04@gmail.com</a>
+</div>
+
+</div>
+
+<div style="margin-top:40px;padding-top:20px;border-top:1px dashed {{c.rule}}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin-top:0;font:13px 'JetBrains Mono',monospace">
+<span style="color:{{c.mut}};margin-right:8px">read this page in</span>
+<div role="radiogroup" aria-label="Interface" style="display:flex;gap:4px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}" style="padding:4px 10px;border:0;border-bottom:2px solid {{m.bd}};background:transparent;color:{{m.fg}};font:13px 'JetBrains Mono',monospace">{{m.t}}<span style="color:{{c.mut}}">{{m.tag}}</span></button></sc-for>
+</div>
+</div>
+<div style="margin-top:12px"><sc-if value="{{modeAlt}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 18px;background:{{c.out}};color:{{c.outT}};border:1px solid {{c.outR}};font:14px/1.5 'JetBrains Mono',monospace">
+<span><span style="color:{{c.accOut}}">$</span> {{modeCmd}}</span>
+<span style="color:{{c.outD}};font-size:12px">{{modeNote}}</span>
+<button type="button" onClick="{{modeCopy}}" style="min-height:32px;padding:4px 12px;border:1px solid {{c.outR}};background:transparent;color:{{c.accOut}};font:12px 'JetBrains Mono',monospace">{{modeCopied}}</button>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="margin-top:48px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<span aria-hidden="true" style="font:800 clamp(40px,9.4vw,124px)/.85 'JetBrains Mono',monospace;letter-spacing:-.05em;color:{{c.rule}};user-select:none">const-nishant</span>
+<button type="button" onClick="{{top}}" style="min-height:44px;padding:10px 16px;border:1px solid {{c.fg}};background:transparent;color:{{c.fg}};font:500 14px 'JetBrains Mono',monospace"><span style="color:{{c.acc}}">$</span> exit <span style="color:{{c.mut}}">· back to top ↑</span></button>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;margin-top:24px;padding:16px 0 28px;border-top:1px solid {{c.fg}};font-size:13px">
+<span>const-nishant.in</span>
+<span style="color:{{c.mut}};font-size:12px">Set in JetBrains Mono &amp; IBM Plex Serif · December 2026</span>
+<span style="font-weight:700">NISHANT(1)</span>
+</div>
+</footer>
+
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"accent":{"editor":"enum","options":["green","blue","violet","amber"],"default":"green"},"$preview":{"width":1280,"height":7340}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { src: 'projects', chain: [], theme: null, file: 0, mode: 'web', nf: 'whoami', v: 'default', cmd: 'projects', cv: 'f0', link: 0, copied: null, hist: [],
+    to: ['web','cli','ssh','api'], fault: 'none', log: [], seq: 0, field: null, fmt: 'table', sshOpen: false, coreOpen: false, treeShut: false }; }
+  renderVals() {
+    const ACC = {
+      green:  { dark: '#3DDC84', light: '#0A7A3A', mark: '#3DDC84', tint: { dark: '#0F2A1B', light: '#E6F6EC' } },
+      blue:   { dark: '#6AA8FF', light: '#1D5BD0', mark: '#9CC2FF', tint: { dark: '#10203A', light: '#E8F0FD' } },
+      violet: { dark: '#A991FF', light: '#6438DB', mark: '#C9B8FF', tint: { dark: '#1E1838', light: '#EFEAFD' } },
+      amber:  { dark: '#FFB224', light: '#9A5700', mark: '#FFD27A', tint: { dark: '#2E2109', light: '#FDF3E1' } }
+    };
+    const st = this.state, set = o => this.setState(o);
+    const mode = st.theme || this.props.theme || 'dark';
+    const a = ACC[this.props.accent] || ACC.green;
+    const dark = mode === 'dark';
+    const c = dark ? {
+      bg: '#0B0B0C', fg: '#EDEDEF', mut: '#A1A1A8', rule: '#26262B', raised: '#131315', grid: 'rgba(255,255,255,.035)',
+      out: '#000000', outT: '#EDEDEF', outB: '#C4C4CA', outD: '#8C8C94', outR: '#232327',
+      acc: a.dark, accOut: a.dark, mark: a.mark, tint: a.tint.dark
+    } : {
+      bg: '#FFFFFF', fg: '#0B0B0C', mut: '#5E5E66', rule: '#E4E4E8', raised: '#F6F6F7', grid: 'rgba(11,11,12,.04)',
+      out: '#0B0B0C', outT: '#EDEDEF', outB: '#C4C4CA', outD: '#8C8C94', outR: '#232327',
+      acc: a.light, accOut: a.dark, mark: a.mark, tint: a.tint.light
+    };
+    c.tintOut = a.tint.dark; c.red = '#FF6B6B'; c.redBg = dark ? '#FF6B6B' : '#C62828';
+    const pill = (t, active, pick) => ({ t, pick, on: String(active), bg: active ? c.fg : 'transparent', fg: active ? c.bg : c.fg });
+    const cp = st.copied;
+    const copy = (k, v) => () => { try { navigator.clipboard && navigator.clipboard.writeText(v); } catch (e) {} set({ copied: k }); };
+    const copyLbl = k => cp === k ? 'copied ✓' : 'copy';
+    const go = id => { try { const r = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; const el = document.getElementById(id); el.scrollIntoView({ behavior: r ? 'auto' : 'smooth', block: 'start' }); const h = el.querySelector('h2,h1'); h && h.focus({ preventScroll: true }); } catch (e) {} };
+    const themes = ['light', 'dark'].map(t => ({ label: t, on: String(t === mode), pick: () => set({ theme: t }), bg: t === mode ? c.fg : 'transparent', fg: t === mode ? c.bg : c.mut }));
+
+    // ---------- data ----------
+    const P = [
+      { id: 'agg/01', slug: 'offbeat-pravasi', name: 'Offbeat Pravasi', summary: 'Trekking and travel community app — now on its own backend', tags: ['NestJS','TypeScript','PostgreSQL','Redis','BullMQ','Flutter'], status: 'active' },
+      { id: 'agg/02', slug: 'formata', name: 'Formata', summary: 'Turns messy data files into clean, validated datasets', tags: ['FastAPI','Python','Pandas','Next.js','Docker'], status: 'shipped' },
+      { id: 'agg/03', slug: 'personalapi', name: 'PersonalAPI', summary: 'One searchable API over Gmail, Drive, Calendar, GitHub, Notion, Spotify and Slack', tags: ['FastAPI','PostgreSQL','pgvector','Redis','Celery','Next.js'], status: 'shipped' },
+      { id: 'agg/04', slug: 'surfboard', name: 'Surfboard', summary: 'Desktop app that records, transcribes and summarises meetings', tags: ['Rust','Tauri','TypeScript','Python','Whisper'], status: 'internship' },
+      { id: 'agg/05', slug: 'studylyon', name: 'StudyLyon', summary: 'Multi-tenant school & coaching ERP API', tags: ['NestJS','MongoDB','Redis','BullMQ','Kubernetes'], status: 'active' },
+      { id: 'agg/06', slug: 'sonorus', name: 'Sonorus', summary: 'Hi-res Android player: your lossless library from S3, bit-perfect to a USB DAC', tags: ['Rust','Kotlin','Android','SQLite','S3'], status: 'active' },
+      { id: 'agg/07', slug: 'cipherline', name: 'CipherLine', summary: 'End-to-end encrypted messenger for desktop and Android', tags: ['Rust','Tauri','React','TypeScript','SQLCipher'], status: 'shipped' }
+    ];
+    const MORE = [['Expense Tracker', 'React · Firebase', 'https://github.com/const-nishant/expense-tracker'], ['StintEngine', 'vibe project · built with AI', 'https://github.com/const-nishant/StintEngine']];
+    const more = MORE.map(([name, note, href]) => ({ name, note: '(' + note + ')', href }));
+    const E = [['2022-10','Education · start','Diploma, Computer Engineering · VIVA College'],['2025','Hackathon','TechBlitz 2025 · local event discovery platform'],['2025-03','Hackathon','MegaHacks 5.0 · Syncora'],['2025-06','Education · done','Diploma, Computer Engineering · VIVA College'],['2025-06','Internship · start','Full-stack developer · Surfboard Ventures'],['2025-08','Education · start','BE, AI & ML · Universal College of Engineering'],['2025-09','Internship · done','Full-stack developer · Surfboard Ventures'],['2026-01','Hackathon','CodeVerse 3.0 · Formata'],['2026-03','Hackathon','MegaHacks 6.0 · PersonalAPI']].map(e => ({ d: e[0], what: e[1], where: e[2] }));
+    const LAYERS = { language: ['TypeScript','Python','Rust','Kotlin'], framework: ['NestJS','FastAPI','Next.js','React','Flutter','Tauri','Pandas'], datastore: ['PostgreSQL','pgvector','MongoDB','SQLite','SQLCipher','S3'], queue: ['Redis','BullMQ','Celery'], infra: ['Docker','Kubernetes','Android'], ml: ['Whisper'] };
+    const layerOf = t => Object.keys(LAYERS).find(k => LAYERS[k].includes(t)) || 'infra';
+    const S = [...new Set(P.flatMap(p => p.tags))]
+      .map(t => { const by = P.filter(p => p.tags.includes(t)).map(p => p.name); return { t, layer: layerOf(t), n: by.length, by: by.join(' · ') }; })
+      .sort((x, y) => y.n - x.n || x.t.localeCompare(y.t));
+    const K = [{ k: 'web', v: 'https://const-nishant.in', web: 1 }, { k: 'github', v: 'github.com/const-nishant', web: 1 }, { k: 'linkedin', v: 'linkedin.com/in/const-nishant', web: 1 }, { k: 'mail', v: 'nishantspatil04@gmail.com' }, { k: 'ssh', v: 'ssh const-nishant.in  [planned]' }];
+    const SRC = { projects: P, experience: E, stack: S, contact: K };
+    const grepTag = w => r => r.filter(p => p.tags.some(t => t.toLowerCase() === w));
+    const LAYER = ['language','framework','datastore','queue','infra','ml'];
+    const F = {
+      projects: { ...Object.fromEntries(S.map(x => [x.t.toLowerCase(), ['grep ' + x.t.toLowerCase(), grepTag(x.t.toLowerCase())]])),
+        active: ['grep status=active', r => r.filter(p => p.status === 'active')], name: ['sort --by name', r => r.slice().sort((x, y) => x.name.localeCompare(y.name))], head: ['head -n 2', r => r.slice(0, 2)], wc: ['wc -l', r => r] },
+      experience: { edu: ['grep Education', r => r.filter(e => e.what.startsWith('Education'))], hack: ['grep Hackathon', r => r.filter(e => e.what.startsWith('Hackathon'))], intern: ['grep Internship', r => r.filter(e => e.what.startsWith('Internship'))], rev: ['sort -r --by date', r => r.slice().reverse()], head: ['head -n 2', r => r.slice(0, 2)], wc: ['wc -l', r => r] },
+      stack: { layer: ['sort --by layer', r => r.slice().sort((x, y) => LAYER.indexOf(x.layer) - LAYER.indexOf(y.layer))], fw: ['grep framework', r => r.filter(x => x.layer === 'framework')], infra: ['grep infra', r => r.filter(x => x.layer === 'infra')], head: ['head -n 3', r => r.slice(0, 3)], wc: ['wc -l', r => r] },
+      contact: { web: ['grep http', r => r.filter(x => x.web)], ssh: ['grep ssh', r => r.filter(x => x.k === 'ssh')], head: ['head -n 1', r => r.slice(0, 1)], wc: ['wc -l', r => r] }
+    };
+    const SHOWN = { projects: ['nestjs','fastapi','redis','active','name','head','wc'], experience: ['edu','intern','hack','rev','head','wc'], stack: ['layer','fw','infra','head','wc'], contact: ['web','ssh','head','wc'] };
+    const run = (src, chain) => chain.reduce((r, k) => (F[src][k] ? F[src][k][1](r) : r), SRC[src]);
+    const pipeStr = (src, chain) => ['nishant ' + src].concat(chain.map(k => F[src][k][0])).join(' | ');
+    const fmtRow = {
+      projects: p => p.id + '  ' + p.name.padEnd(17) + p.status,
+      experience: e => e.d.padEnd(9) + e.what.padEnd(21) + e.where,
+      stack: x => String(x.n).padStart(3) + '  ' + x.t.padEnd(12) + x.layer,
+      contact: x => x.k.padEnd(10) + x.v
+    };
+    const lines = (src, chain) => { const r = run(src, chain); return chain.includes('wc') ? [{ t: String(r.length) }] : r.length ? r.map(x => ({ t: fmtRow[src](x) })) : [{ t: '(no lines)' }]; };
+    const load = (src, chain) => () => { set({ src, chain: chain.slice() }); go('synopsis'); };
+
+    // ---------- header ----------
+    const MODES = { web: ['', ''], terminal: ['curl const-nishant.in', '[planned] Same data, plain-text renderer.'], ssh: ['ssh const-nishant.in', '[planned] Same data, TUI renderer.'] };
+    const md = st.mode;
+    const modes = Object.keys(MODES).map(t => ({ t, tag: t === 'web' ? '' : ' · planned', on: String(t === md), pick: () => set({ mode: t, copied: null }), bd: t === md ? c.acc : 'transparent', fg: t === md ? c.fg : c.mut }));
+
+    // ---------- NAME ----------
+    const NF = { whatis: ['whatis nishant', 'nishant (1) — backend & systems developer; builds APIs, workers and the apps on top.'],
+      whoami: ['whoami', 'Nishant Patil — goes by const-nishant on GitHub, LinkedIn and everywhere else.'],
+      where: ['nishant --where', 'Mumbai, India · Asia/Kolkata (UTC+05:30)'],
+      studying: ['nishant --studying', 'BE in AI & ML at Universal College of Engineering, since 2025-08.'],
+      now: ['nishant --now', 'Building Sonorus (Rust audio player) and the v3 backend for Offbeat Pravasi.'] };
+    const flags = Object.keys(NF).map(k => pill(k === 'whatis' || k === 'whoami' ? k : '--' + k, k === st.nf, () => set({ nf: k })));
+
+    // ---------- DESCRIPTION ----------
+    const D = {
+      '-q': [['Backend & systems developer in Mumbai. NestJS, FastAPI, Rust; GCP and AWS.', c.fg]],
+      'default': [['Backend & systems developer in Mumbai — APIs, queues and workers, and the apps on top. Studying BE in AI & ML at Universal College of Engineering; previously a full-stack intern at Surfboard Ventures. Works with NestJS, FastAPI, Rust, PostgreSQL and Redis, on GCP and AWS.', c.fg], ['This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. Terminal and SSH versions that run the same commands are planned.', c.mut]],
+      '-v': [['Nishant Patil, known online as const-nishant. Backend & systems developer in Mumbai — full-stack and cross-platform when the product needs it. Works on GCP and AWS.', c.fg], ['2022–2025 · Diploma in Computer Engineering, VIVA College.', c.fg], ['2025-06 → 2025-09 · Full-stack developer intern, Surfboard Ventures.', c.fg], ['2025-08 → now · BE in AI & ML, Universal College of Engineering.', c.fg], ['Hackathons · MegaHacks 5.0 and 6.0, CodeVerse 3.0, TechBlitz 2025.', c.fg], ['Takes freelance work, builds passion projects and contributes to other open-source projects.', c.fg], ['This page follows the Unix philosophy: small commands, piped together. Terminal and SSH versions are planned.', c.mut]]
+    };
+    const vv = st.v;
+    const verbs = ['-q', 'default', '-v'].map(k => pill(k === 'default' ? 'nishant --about' : 'nishant --about ' + k, k === vv, () => set({ v: k })));
+    const desc = D[vv].map(([t, col]) => ({ t, col }));
+
+    // ---------- SYNOPSIS ----------
+    const src = st.src, chain = st.chain.filter(k => F[src][k]);
+    const sources = Object.keys(F).map(s => ({ t: s, on: String(s === src), pick: () => set({ src: s, chain: [] }), bg: s === src ? c.fg : 'transparent', fg: s === src ? c.bg : c.fg }));
+    const toggle = k => () => { let ch = chain.slice(); if (ch.includes(k)) ch = ch.filter(x => x !== k); else { const w = ch.includes('wc'); ch = ch.filter(x => x !== 'wc'); ch.push(k); if (w && k !== 'wc') ch.push('wc'); } set({ chain: ch }); };
+    const filters = SHOWN[src].map(k => { const o = chain.includes(k); return { t: F[src][k][0], pick: toggle(k), on: String(o), mark: o ? '✓ ' : '+ ', bg: o ? c.tint : 'transparent', fg: o ? c.acc : c.fg, bd: o ? c.acc : c.fg }; });
+    const segs = chain.map((k, i) => ({ t: F[src][k][0], aria: 'remove ' + F[src][k][0], drop: () => set({ chain: chain.filter((_, j) => j !== i) }) }));
+    const undo = () => set({ chain: chain.slice(0, -1) });
+    const clearPipe = () => set({ chain: [] });
+    const pipeText = pipeStr(src, chain);
+    const rows = run(src, chain);
+    const isWc = chain.includes('wc');
+    const hits = chain.filter(k => F.projects[k] && !['active','name','head','wc'].includes(k));
+    const fileIdx = id => P.findIndex(p => p.id === id);
+    const projects = src === 'projects' ? rows.map(p => ({ ...p, sc: p.status === 'active' ? c.accOut : (p.status.startsWith('[') ? c.outD : c.outT),
+      open: () => { set({ pj: fileIdx(p.id) }); go('projects'); },
+      tags: p.tags.map((t, i) => { const hit = hits.includes(t.toLowerCase()); return { t, bg: hit ? c.mark : 'transparent', fg: hit ? '#0B0B0C' : c.outD, sep: i < p.tags.length - 1 ? ' · ' : '' }; }) })) : [];
+    const maxN = Math.max(...S.map(x => x.n)); const stack = src === 'stack' ? rows.map(x => ({ ...x, w: Math.round(x.n / maxN * 100) + '%', hint: 'grep in projects', grep: () => set({ src: 'projects', chain: [x.t.toLowerCase()] }) })) : [];
+    const contact = src === 'contact' ? rows.map(x => ({ ...x, col: x.web ? c.outT : c.accOut, copy: copy('k' + x.k, x.v), copied: copyLbl('k' + x.k) })) : [];
+
+    // ---------- PROJECTS ----------
+    const PX = {
+      'offbeat-pravasi': { label: 'v3 in development', period: '2024 → now', role: 'Sole developer — app and backend',
+        built: ['NestJS 11 API: treks, bookings, posts, stories, leaderboards, organizers', 'Email OTP sign-up; JWT access + refresh, refresh hash kept in Redis; argon2 passwords', 'BullMQ workers for story expiry, bookings and notifications', 'Media on Cloudflare R2; Swagger docs; Docker'],
+        dec: [['context ', 'v1 on Firebase → v2 on Appwrite → v3 on my own backend'], ['decision', 'move off backend-as-a-service to a NestJS + PostgreSQL API'], ['why     ', 'bookings and leaderboards need relational data, background jobs and auth I control']],
+        links: [['repo', 'github.com/const-nishant/backend-offbeat-pravasi'], ['app', 'github.com/const-nishant/offbeat_pravasi_v2']] },
+      'formata': { label: 'shipped · CodeVerse 3.0', period: '2026-01', role: 'Backend lead, team Const_Coders — top committer (24 commits)',
+        built: ['Built the FastAPI backend: API, job manager, processing pipeline, API-key guard', 'Type enforcement, missing-data handling, IQR outlier removal, duplicate removal', 'Data quality scoring, CSV ↔ JSON conversion, embedding generation endpoints', 'Unit tests for parser, normalisation, validation and scoring; Docker + Azure deploy'],
+        dec: [['context ', 'large files make a request-per-file API time out'], ['decision', 'every upload becomes a job; clients poll its status'], ['why     ', 'the API stays responsive while big files process in the background']],
+        links: [['repo', 'github.com/JadhavAnsh/Formata']] },
+      'personalapi': { label: 'shipped · MegaHacks 6.0', period: '2026-03', role: 'Backend lead, team of 4 — top committer (70 of ~120 commits)',
+        built: ['Core API, routers and connector sync workers for 7 services', 'RAG retrieval: rank fusion, MMR diversity, neighbour-chunk expansion, token budgets', 'MCP server over JSON-RPC + SSE; API keys with scopes, plan tiers and quotas', 'Rate limits, connection pooling, HNSW indexes, row-level security per tenant'],
+        dec: [['context ', 'each service syncs at its own pace and fails in its own way'], ['decision', 'one Celery queue and worker per service, plus a Redis dead-letter queue'], ['why     ', 'one slow or broken connector never blocks the others']],
+        links: [['repo', 'github.com/Arch-777/personalapi']] },
+      'surfboard': { label: 'internship · private', period: '2025-06 → 2025-09', role: 'Full-Stack Developer Intern, Surfboard Ventures',
+        built: ['Rust audio crate: one API to capture mic, system and per-app audio', 'WASAPI on Windows, ScreenCaptureKit on macOS (adapted from ruhear), PipeWire on Linux', 'PyO3 bridge running Whisper and ONNX embeddings from Rust', 'Diarization with pyannote, ChromaDB semantic search, Gemini summaries'],
+        dec: [['context ', 'each OS exposes audio capture through a different native API'], ['decision', 'one capture trait, one backend per OS, picked by a registry'], ['why     ', 'the app code never changes when a platform does']],
+        links: [['repo', 'private · audio crate available on request']] },
+      'studylyon': { label: 'active · private', period: '2026 → now', role: 'Backend developer',
+        built: ['Multi-tenant school & coaching ERP API on NestJS', 'Data and jobs on MongoDB, Redis and BullMQ', 'api, worker and migrate roles run from one Docker image', 'Kubernetes + MongoDB Atlas deployment design'],
+        dec: [['context ', 'one NestJS codebase, three jobs'], ['decision', 'one Docker image runs the api, worker and migrate roles'], ['why     ', 'one build to test and ship; the three roles can never run different versions']],
+        links: [['repo', 'private']] },
+      'sonorus': { label: 'active', period: '2026-11 → now', role: 'Sole developer',
+        built: ['Rust core (storage, engine, library crates) bound to Android with uniffi', 'Bit-perfect AAudio output, gapless playback, ReplayGain only off the bit-perfect path', 'Streams with range requests from B2, R2, S3 or MinIO; offline cache', 'No server, no account, no telemetry; playlists sync through the bucket'],
+        dec: [['context ', 'the audio thread must never wait on the network or the database'], ['decision', 'decode in Rust and feed the output through a lock-free ring buffer (rtrb)'], ['why     ', 'a network stall or slow query never causes a dropout']],
+        links: [['repo', 'github.com/const-nishant/sonorus']] },
+      'cipherline': { label: 'shipped', period: '2026-03', role: 'Sole developer',
+        built: ['Signal-style crypto: X3DH key agreement and the Double Ratchet', 'X25519 / Ed25519, ChaCha20-Poly1305, BLAKE2b', 'Axum + Tokio WebSocket relay that never sees plaintext', 'SQLCipher storage; Tauri v2 + React 19 clients'],
+        dec: [['context ', 'the server must be able to relay messages it cannot read'], ['decision', 'a stateless relay; keys and history live only on devices'], ['why     ', 'a breached server leaks no messages']],
+        links: [['repo', 'github.com/const-nishant/cipherline']] }
+    };
+    const pj = st.pj == null ? 0 : st.pj, pp = P[pj], px = PX[pp.slug];
+    const isPh = t => /^\[.*\]$/.test(t.trim()) || /\[.*\]/.test(t);
+    const ptabs = P.map((p, i) => ({ id: p.id, name: p.name, on: String(i === pj), pick: () => set({ pj: i }), bg: i === pj ? c.fg : 'transparent', fg: i === pj ? c.bg : c.fg }));
+    const pe = { id: pp.id, slug: pp.slug, name: pp.name, summary: pp.summary, status: px.label, period: px.period,
+      sc: pp.status === 'active' ? c.acc : c.mut, role: px.role, roleCol: isPh(px.role) ? c.mut : c.fg,
+      built: px.built.map(t => ({ t, col: isPh(t) ? c.mut : c.fg })),
+      dec: px.dec.map(([k, v]) => ({ k, v, col: isPh(v) ? c.mut : c.fg })),
+      tags: pp.tags.map(t => ({ t, grep: () => { set({ src: 'projects', chain: [t.toLowerCase()] }); go('synopsis'); } })), tagNote: '',
+      links: px.links.map(([k, v]) => ({ k, v, copy: copy('pl' + k, v), state: cp === 'pl' + k ? 'copied ✓' : 'copy' })) };
+    const pprev = () => set({ pj: (pj + P.length - 1) % P.length }), pnext = () => set({ pj: (pj + 1) % P.length });
+    const ptrace = () => { set({ file: pj, ed: [], cur: 2, msg: null }); go('files'); };
+    const pman = copy('pman', 'man 7 ' + pp.slug);
+    const pmanLabel = cp === 'pman' ? 'copied ✓' : '$ man 7 ' + pp.slug;
+
+    // ---------- COMMANDS & EXAMPLES ----------
+    const CM = [
+      ['projects', 'every project', 'List every project. Flags: --status, --stack.', [['nishant projects', 'projects', []], ['--stack nestjs', 'projects', ['nestjs']], ['--status active', 'projects', ['active']]],
+        [['what is in active development', 'projects', ['active']], ['everything built with FastAPI', 'projects', ['fastapi']], ['how many projects use Redis', 'projects', ['redis', 'wc']]]],
+      ['experience', 'education & work', 'Education and work, one line per change.', [['nishant experience', 'experience', []], ['--only education', 'experience', ['edu']], ['--only internship', 'experience', ['intern']], ['--only hackathons', 'experience', ['hack']]],
+        [['career, newest first', 'experience', ['rev']]]],
+      ['stack', 'derived from projects', 'Technologies, derived from the projects that use them — never typed in by hand.', [['all', 'stack', []], ['--layer framework', 'stack', ['fw']], ['--layer infra', 'stack', ['infra']]],
+        [['which tech I use most', 'stack', ['head']]]],
+      ['decisions', 'design notes', 'Design notes per project: context, decision, consequences.', P.map(p => [p.slug, null, PX[p.slug].dec.map(([k, v]) => k.trim().padEnd(10) + ' ' + v)]), []],
+      ['contact', 'ways to reach me', 'Every way to reach me, as transports.', [['nishant contact', 'contact', []], ['--transport web', 'contact', ['web']], ['--transport ssh', 'contact', ['ssh']]], []],
+      ['filters', 'grep · sort · head · wc', 'Filters work on any source. Chain as many as you like.', [['grep redis', 'projects', ['redis']], ['sort --by name', 'projects', ['name']], ['head -n 2', 'projects', ['head']], ['wc -l', 'projects', ['wc']]],
+        [['projects with FastAPI, then Redis', 'projects', ['fastapi', 'redis']]]]
+    ];
+    const ci = Math.max(0, CM.findIndex(x => x[0] === st.cmd));
+    const [cn, cshort, cd, CV, CX] = CM[ci];
+    const sel2 = st.cv || 'f0';
+    const isX = sel2[0] === 'x', idx = +sel2.slice(1);
+    const cur2 = isX ? CX[Math.min(idx, CX.length - 1)] : CV[Math.min(idx, CV.length - 1)];
+    const runTxt = cur2[1] ? (!isX && cur2[0].startsWith('--') ? 'nishant ' + cn + ' ' + cur2[0] + '   # same as: ' + pipeStr(cur2[1], cur2[2]) : pipeStr(cur2[1], cur2[2])) : 'nishant decisions ' + cur2[0];
+    const cmds = CM.map((x, i) => { const o = i === ci; return { n: x[0], short: x[1], on: String(o), pick: () => set({ cmd: x[0], cv: 'f0' }), bg: o ? c.bg : 'transparent', fg: o ? c.acc : c.fg, sh: o ? 'inset 3px 0 0 ' + c.acc : 'none' }; });
+    const outL = cur2[1] ? lines(cur2[1], cur2[2]) : cur2[2].map(t => ({ t }));
+    const nRows = cur2[1] ? run(cur2[1], cur2[2]).length : outL.length;
+    const ck = { n: cn, d: cd, flagHead: cn === 'decisions' ? 'PROJECT' : cn === 'filters' ? 'FILTERS' : 'FLAGS',
+      flags: CV.map((v, j) => pill(v[0], !isX && j === idx, () => set({ cv: 'f' + j }))),
+      hasEx: CX.length > 0, ex: CX.map((e, j) => { const o = isX && j === idx; return { cmd: pipeStr(e[1], e[2]), desc: e[0], on: String(o), pick: () => set({ cv: 'x' + j }), bg: o ? c.tint : 'transparent' }; }),
+      run: runTxt, out: outL, foot: cur2[1] ? (cur2[2].includes('wc') ? 'exit 0' : nRows + ' rows · exit ' + (nRows ? '0' : '1')) : 'exit 0',
+      pipeable: !!cur2[1], pipe: cur2[1] ? load(cur2[1], cur2[2]) : null, copy: copy('ck', runTxt.split('   #')[0]), copied: copyLbl('ck') };
+
+    // ---------- FILES (neovim) ----------
+    const fi = st.file, sp = P[fi];
+    const FIELDS = ['id','name','summary','stack','status'];
+    const ed = st.ed || [];                       // edit history: ['del', field] | ['add']
+    const deleted = ed.filter(e => e[0] === 'del').map(e => e[1]);
+    const extra = ed.some(e => e[0] === 'add');
+    const present = FIELDS.filter(f => !deleted.includes(f));
+    const bad = deleted.length > 0, warn = extra;
+    const RED = c.red, AMB = '#FFB224';
+    const jv = { id: '"' + sp.id + '"', name: '"' + sp.name + '"', summary: '"' + sp.summary + '"', stack: '[' + sp.tags.map(t => '"' + t + '"').join(', ') + ']', status: '"' + sp.status + '"' };
+    const brows = [{ k: '{', f: null }].concat(present.map(f => ({ k: '  "' + f + '": ', v: jv[f], f }))).concat(extra ? [{ k: '  "draft": ', v: 'true', f: 'draft' }] : []).concat([{ k: '}', f: null }]);
+    const bodyIdx = brows.map((r, i) => r.f ? i : -1).filter(i => i >= 0);
+    let bcur = st.cur == null ? 2 : st.cur; if (!brows[bcur] || !brows[bcur].f) bcur = bodyIdx[0] != null ? bodyIdx[0] : 0;
+    const curF = brows[bcur] && brows[bcur].f;
+    const tab = ['cli','ssh','api'].includes(st.tab) ? st.tab : 'cli';
+    const say = (msg, col, patch) => set({ ...patch, msg: [msg, col || 'n'] });
+    const errText = bad ? '"' + deleted[0] + '" is required' : '';
+    const buf = brows.map((r, i) => { const last = i < brows.length - 2 && r.f ? ',' : '';
+      const sign = i === 0 && bad ? 'E' : r.f === 'draft' ? 'W' : '';
+      return { n: String(i + 1), k: r.k, v: r.v || '', e: r.f && i < brows.length - 2 ? ',' : '', vc: r.f === 'draft' ? AMB : c.accOut,
+        sign, signCol: sign === 'E' ? RED : AMB, vt: i === 0 && bad ? '   ■ ' + errText : r.f === 'draft' ? '   ■ unknown field — ignored' : '', vtCol: i === 0 && bad ? RED : AMB,
+        bg: i === bcur ? c.tintOut : 'transparent', numCol: i === bcur ? c.outT : c.outD,
+        pick: () => set({ cur: i }) }; });
+    const openFile = i => () => say('"data/projects/' + P[i].slug + '.json" opened · rendered to cli, ssh, api', 'ok', { file: i, ed: [], cur: 2 });
+    const tree = [{ t: '  core/  go validator', pick: () => say('core/ — reads each JSON file once, validates it, then hands the same struct to every renderer.', 'n'), on: 'false', bg: 'transparent', fg: c.outB },
+      { t: '  data/projects/', pick: () => say(P.length + ' files · one per project', 'n'), on: 'false', bg: 'transparent', fg: c.outB }]
+      .concat(P.map((p, i) => ({ t: '    ' + (i === fi ? '● ' : '  ') + p.slug + '.json', pick: openFile(i), on: String(i === fi), bg: i === fi ? c.tintOut : 'transparent', fg: i === fi ? c.accOut : c.outT })))
+      .concat(['cli','ssh','api'].map(r => ({ t: '  ' + r + '/', pick: () => set({ tab: r }), on: String(r === tab), bg: 'transparent', fg: r === tab ? c.accOut : c.outD })));
+    const TABS = ['cli','ssh','api'];
+    const tabs = TABS.map(t => ({ t, on: String(t === tab), pick: () => set({ tab: t }), bg: t === tab ? c.tintOut : 'transparent', fg: t === tab ? c.accOut : c.outD }));
+    const hl = f => curF === f ? c.mark + '55' : 'transparent';
+    const hlW = {}; FIELDS.forEach(f => { hlW[f] = curF === f ? c.tint : 'transparent'; });
+    const sp0 = t => ({ t, col: c.outD, bg: 'transparent' });
+    const pt = (t, f, col) => ({ t, col: curF === f ? c.accOut : (col || c.outT), bg: curF === f ? c.tintOut : 'transparent' });
+    const scO = sp.status === 'active' ? c.accOut : c.outD;
+    let text = [], cmd = '';
+    if (tab === 'cli') { cmd = 'nishant projects ' + sp.slug;
+      text = bad ? [[{ t: 'error: data/projects/' + sp.slug + '.json: ' + errText, col: RED, bg: 'transparent' }], [sp0('exit 1')]]
+        : [[pt(sp.id, 'id', c.outD), sp0('  '), pt(sp.name, 'name'), sp0('  '), pt(sp.status, 'status', scO)], [sp0('        '), pt(sp.tags.join(' · '), 'stack', c.outD)], [sp0('        '), pt(sp.summary, 'summary', c.outB)], [sp0('exit 0')]]; }
+    if (tab === 'api') { cmd = 'curl /v1/projects/' + sp.slug;
+      text = [[{ t: bad ? 'HTTP/1.1 422 Unprocessable Entity' : 'HTTP/1.1 200 OK', col: bad ? RED : c.accOut, bg: 'transparent' }], [sp0('content-type: application/json')], [sp0('{')]]
+        .concat(bad ? [[sp0('  error: '), { t: '"' + errText + '"', col: RED, bg: 'transparent' }]] : FIELDS.map(f => [sp0('  ' + f + ': '), pt(jv[f], f)]))
+        .concat([[sp0('}')]]); }
+    const tty = P.map((p, i) => { const s = i === fi; return { t: (s ? '› ' : '  ') + p.id + '  ' + p.name + (s && bad ? '  ✗' : ''), pick: openFile(i), bg: s ? c.tintOut : 'transparent', fg: s ? (bad ? RED : c.accOut) : c.outD, sh: s ? 'inset 2px 0 0 ' + (bad ? RED : c.accOut) : 'none' }; });
+    const N = P.length;
+    const keys = [
+      { k: 'j', d: 'down', pick: () => { const nx = bodyIdx.find(i => i > bcur); set({ cur: nx == null ? bcur : nx }); } },
+      { k: 'k', d: 'up', pick: () => { const pv = bodyIdx.filter(i => i < bcur).pop(); set({ cur: pv == null ? bcur : pv }); } },
+      { k: 'dd', d: 'delete line', pick: () => { if (!curF) return; if (curF === 'draft') return say('1 line less · warning cleared', 'n', { ed: ed.filter(e => e[0] !== 'add') }); say('E: data/projects/' + sp.slug + '.json: "' + curF + '" is required — nothing rendered', 'err', { ed: ed.concat([['del', curF]]) }); } },
+      { k: 'o', d: 'add field', pick: () => extra ? say('"draft" already added', 'n') : say('W: unknown field "draft" — ignored, everything still renders', 'warn', { ed: ed.concat([['add']]), cur: brows.length - 1 }) },
+      { k: 'u', d: 'undo', pick: () => ed.length ? say('1 change; before #' + ed.length, 'n', { ed: ed.slice(0, -1) }) : say('Already at oldest change', 'n') },
+      { k: 'gt', d: 'next tab', pick: () => set({ tab: TABS[(TABS.indexOf(tab) + 1) % TABS.length] }) },
+      { k: ']b', d: 'next file', pick: openFile((fi + 1) % N) }
+    ];
+    const m = st.msg || ['"data/projects/' + sp.slug + '.json" rendered to cli, ssh, api', 'ok'];
+    const msgCol = { ok: c.accOut, err: RED, warn: AMB, n: c.outB }[m[1]] || c.outB;
+    const nv = { tabs, tree, buf, keys, tab, isWeb: tab === 'web', isText: tab === 'cli' || tab === 'api', isSsh: tab === 'ssh',
+      paneTitle: { web: 'WEB · how the site shows it', cli: 'CLI · same file in a terminal', ssh: 'SSH · same file in the TUI', api: 'API · same file over HTTP' }[tab],
+      name: sp.name, summary: sp.summary, status: sp.status, id: sp.id, tags: sp.tags.map(t => ({ t })), scW: sp.status === 'active' ? c.acc : c.mut, hlW, op: bad ? .45 : 1, bad,
+      cmd, text: text.map(parts => ({ parts })), tty,
+      sshDetail: bad ? '✗ cannot open — ' + errText : (curF && curF !== 'draft' ? curF + '  ' + (curF === 'stack' ? sp.tags.join(' · ') : sp[curF === 'id' ? 'id' : curF]) : sp.summary),
+      mode: bad ? 'ERROR' : 'NORMAL', modeBg: bad ? RED : warn ? AMB : c.accOut,
+      path: 'data/projects/' + sp.slug + '.json', mod: ed.length ? ' [+]' : '',
+      diag: (bad ? '✗ 1' : '✗ 0') + '  ' + (warn ? '! 1' : '! 0'), diagCol: bad ? RED : warn ? AMB : c.outD,
+      pos: (bcur + 1) + ':1', msg: m[0], msgCol };
+    const filesVals = { nv };
+
+    // ---------- SEE ALSO ----------
+    const L = [
+      ['github(1)', 'open https://github.com/const-nishant', 'Code, FOSS contributions and passion projects — as const-nishant.', 'https://github.com/const-nishant', 'github.com/const-nishant'],
+      ['linkedin(1)', 'open https://linkedin.com/in/const-nishant', 'Work history and education.', 'https://linkedin.com/in/const-nishant', 'linkedin.com/in/const-nishant'],
+      ['mail(1)', 'mail nishantspatil04@gmail.com', 'The fastest way to reach Nishant Patil.', 'mailto:nishantspatil04@gmail.com', 'nishantspatil04@gmail.com'],
+      ['ssh(1)', 'ssh const-nishant.in', '[planned] This whole portfolio, in your terminal.', '', 'ssh const-nishant.in']
+    ];
+    const li = st.link, lk = L[li];
+    const links = L.map((l, i) => pill(l[0], i === li, () => set({ link: i, copied: null })));
+    const link = { cmd: lk[1], note: lk[2], href: lk[3], canOpen: !!lk[3], target: lk[3].startsWith('http') ? '_blank' : '_self', copy: copy('l' + li, lk[4]), copied: copyLbl('l' + li) };
+
+    // ---------- BUGS ----------
+    const SH = {
+      'sudo hire nishant': [['[sudo] password for guest: ********', c.outD], ['✓ request accepted. next step: mail nishantspatil04@gmail.com or github.com/const-nishant', c.accOut]],
+      'whoami': [['guest — but you are talking to Nishant Patil (const-nishant)', c.outT]],
+      'ls ~/projects': [[P.map(p => p.slug).join('  '), c.outT]],
+      'rm -rf /': [['rm: refusing. this portfolio is stateless — it would just render again.', c.outD]],
+      'exit': [['logout. the man page stays open.', c.outD]]
+    };
+    const hist = st.hist.map(([t, col]) => ({ t, col }));
+    const shell = Object.keys(SH).map((k, i) => ({ t: k, bd: i === 0 ? c.accOut : c.outR, fg: i === 0 ? c.accOut : c.outT,
+      run: () => set({ hist: st.hist.concat([['guest@const-nishant.in:~$ ' + k, c.outD]], SH[k]).slice(-9) }) }));
+
+    const TOC = [['name','NAME'],['synopsis','SYNOPSIS'],['description','DESCRIPTION'],['projects','PROJECTS'],['commands','COMMANDS'],['files','FILES'],['see-also','SEE ALSO'],['bugs','BUGS']];
+    const toc = TOC.map(([id, t], i) => ({ t, lc: t.toLowerCase(), n: String(i + 1).padStart(2, '0'), pick: () => go(id) }));
+    const hire = () => { set({ hist: st.hist.concat([['guest@const-nishant.in:~$ sudo hire nishant', c.outD]], SH['sudo hire nishant']).slice(-9) }); go('bugs'); };
+    const ctas = [
+      { t: '▶ run a pipe', pick: () => go('synopsis'), bg: c.acc, fg: dark ? '#0B0B0C' : '#FFFFFF', bd: c.acc },
+      { t: 'browse the files', pick: () => go('files'), bg: 'transparent', fg: c.fg, bd: c.fg },
+      { t: 'see the projects', pick: () => go('projects'), bg: 'transparent', fg: c.fg, bd: c.mut },
+      { t: 'sudo hire nishant', pick: hire, bg: 'transparent', fg: c.acc, bd: c.mut }
+    ];
+    const stats = [['projects', 'projects, one JSON file each'], ['stack', 'technologies, counted from projects'], ['experience', 'career milestones since 2022'], ['contact', 'ways to reach me (ssh is planned)']]
+      .map(([s2, label]) => ({ n: String(SRC[s2].length), label, pipe: 'nishant ' + s2 + ' | wc -l', pick: () => { set({ src: s2, chain: ['wc'] }); go('synopsis'); } }));
+    const runs = [['web', 'open https://const-nishant.in'], ['cli', 'curl const-nishant.in  [planned]'], ['ssh', 'ssh const-nishant.in  [planned]']].map(([k, cmd]) => ({ k, cmd, copy: copy('run-' + k, cmd), copied: copyLbl('run-' + k) }));
+    const top = () => { try { const r = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' }); } catch (e) {} };
+    const vp = '739px'; // one 1280×800 screen minus the 61px sticky header; on the live site: calc(100svh - header)
+    return { vp, more, ptabs, pe, pprev, pnext, ptrace, pman, pmanLabel, toc, ctas, stats, runs, top, c, themes, modes, modeAlt: md !== 'web', modeCmd: MODES[md][0], modeNote: MODES[md][1], modeCopy: copy('m', MODES[md][0]), modeCopied: copyLbl('m'),
+      flags, nameCmd: NF[st.nf][0], nameOut: NF[st.nf][1], verbs, descCmd: vv === 'default' ? 'nishant --about' : 'nishant --about ' + vv, desc,
+      src, segs, sources, filters, undo, clearPipe, copyPipe: copy('pipe', pipeText), copyPipeLabel: cp === 'pipe' ? 'copied ✓' : 'copy pipe', pipeText,
+      count: rows.length, exitCode: !isWc && rows.length === 0 ? '1' : '0', exitCol: !isWc && rows.length === 0 ? '#FF6B6B' : c.accOut, isWc, wcN: rows.length, isEmpty: !isWc && rows.length === 0,
+      isProjects: !isWc && src === 'projects', isExperience: !isWc && src === 'experience', isStack: !isWc && src === 'stack', isContact: !isWc && src === 'contact',
+      projects, experience: src === 'experience' ? rows : [], stack, contact,
+      cmds, ck,
+      ...filesVals,
+      links, link, hist, shell, clear: () => set({ hist: [] }) };
+  }
+}
+</script>
+</body>
+</html>
