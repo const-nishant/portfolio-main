@@ -4,12 +4,15 @@ Status: **prepared, not run.** Nothing here has touched Cloudflare DNS, Cloudfla
 Every step below is for a person to do, in order. (The earlier VM design is archived on the git branch
 `archive/vm-deploy`.)
 
-> **One thing is unconfirmed, and everything about `curl const-nishant.in` depends on it.**
-> `curl const-nishant.in` has no `https://`, so it arrives as plain HTTP. The plan needs Cloudflare to hand that
-> request to the Worker. Cloudflare's documentation does not say whether it does (it says nothing about plain HTTP
-> and Custom Domains), and `wrangler dev` cannot answer it because it is not Cloudflare's edge. The first check
-> after go-live is therefore [section 7, step 1](#7-after-go-live-checklist): `curl -i http://const-nishant.in/`.
-> If that returns an empty 301, stop and tell the maintainer before anything else.
+> **Confirmed on the real edge (2026-12-03):** with *Always Use HTTPS* switched off, plain HTTP reaches the Worker on
+> the Custom Domain: `curl http://const-nishant.in/projects` gets the man page, a browser gets the Worker's 301 to
+> HTTPS. With it on, Cloudflare answers HTTP with its own empty 301 before the Worker. (Cloudflare's documentation
+> says nothing either way; this was measured. `wrangler dev` cannot show it, so re-check with
+> `curl -i http://const-nishant.in/` after any zone change.)
+>
+> **Side effect to handle:** *Always Use HTTPS* is a zone-wide setting. Turning it off also stops the edge redirect
+> for every other hostname in the zone (`coolify`, `studylyon`, `offbeat-dev-api`, the GitHub Pages subdomains, …).
+> Add a Redirect Rule that keeps it for them ([section 4, step 4](#4-cutover)).
 
 ## 0. How it fits together
 
@@ -129,6 +132,7 @@ Do the DNS steps in one sitting; the apex is briefly unreachable between steps 2
 2. **Remove the GitHub Pages records for the apex**: the four `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), the `AAAA` records (`2606:50c0:8000::153` to `2606:50c0:8003::153`), and any `CNAME` for `const-nishant.in` (confirm against GitHub's current Pages documentation before deleting). Cloudflare says a Custom Domain cannot be created on a hostname that has a `CNAME`, and does not say what it does with `A`/`AAAA`; removing all three removes the question. Leave MX, SPF/DKIM `TXT` and other records alone. Keep any `_github-pages-challenge-…` `TXT` until [section 5](#5-disabling-github-pages) (whether it exists or not, nothing below depends on it).
 3. **Deploy** (re-run the Deploy workflow). `wrangler deploy` creates the Custom Domain for `const-nishant.in`, which creates its DNS record and certificate. Wait until `https://const-nishant.in` answers (minutes).
 4. **SSL/TLS → Edge Certificates → Always Use HTTPS: OFF.** This is required, and the reason is `curl`: `curl const-nishant.in` is plain HTTP. With Always Use HTTPS on, Cloudflare answers every HTTP request with a 301 and an empty body, so curl users would see nothing. With it off, the Worker answers curl, wget and JSON clients on HTTP itself and redirects browsers to HTTPS. (Leave "Automatic HTTPS Rewrites" as it is. HSTS is sent by the Worker and `_headers`; do not enable Cloudflare's own HSTS setting as well.) Also check there is no Redirect Rule or Page Rule that forces HTTPS for the whole zone.
+   **Then keep HTTPS-only for every other hostname** with a Redirect Rule (Rules → Redirect Rules → Create), *custom expression* `(not ssl and http.host ne "const-nishant.in")`, dynamic redirect to `concat("https://", http.host, http.request.uri.path)`, status 301, preserve query string. Without it the other subdomains would accept plain HTTP at the edge.
 5. **`www`**: DNS → Add record: `A`, name `www`, content `192.0.2.0` (a placeholder), **Proxied**. Then Rules → Redirect Rules → Create: *If* Hostname equals `www.const-nishant.in` *Then* Dynamic redirect to `concat("https://const-nishant.in", http.request.uri.path)`, status 301, **preserve query string** on.
    - *Why a Redirect Rule and not a Worker route:* a Custom Domain Worker only sees its exact hostname, and `run_worker_first` matches **paths**, not hostnames, so a Worker on `www` could not reliably catch every path (an asset path would be served as an asset instead of redirecting). A Redirect Rule runs before assets and the Worker, covers every path, costs no Worker request and is free.
 6. **CAA records (optional).** Without any CAA record on the zone, no CA is restricted and nothing is needed. If you want them, a CAA set that omits a CA Cloudflare issues from can block renewal, so add all of these (name `@`, type CAA), `issue` and `issuewild` each:
@@ -185,8 +189,8 @@ curl -sSI https://www.const-nishant.in/anything?x=1                # 301 -> http
 ```
 
 Step 1: if it is an empty `301`, Cloudflare redirects before the Worker. Check Always Use HTTPS is really off and that
-no Redirect Rule forces HTTPS, wait a few minutes, retry. If it still is, stop: the plan needs a different approach
-(the likely one is to publish `curl https://const-nishant.in` / `curl -L const-nishant.in` as the command).
+no Redirect Rule forces HTTPS, wait a few seconds (the setting takes a moment to apply), retry. Also check another
+hostname still redirects: `curl -sSI http://coolify.const-nishant.in/` must be a 301 to HTTPS.
 
 Headers (`curl -sSI -A 'Mozilla/5.0' -H 'Accept: text/html' https://const-nishant.in/`):
 

@@ -15,8 +15,9 @@ test('the runbook covers the hand steps, token, cutover, CAA, Pages, rollback an
   for (const caa of ['letsencrypt.org', 'pki.goog', 'ssl.com', 'sectigo.com']) assert.ok(doc.includes(caa), caa);
 });
 
-test('it says plainly that plain-HTTP delivery to the Worker is unconfirmed, and checks it first', () => {
-  assert.match(doc, /unconfirmed/i);
+test('it records that plain-HTTP delivery to the Worker was measured, keeps the check first, and protects the other hostnames', () => {
+  assert.match(doc, /Confirmed on the real edge/);
+  assert.match(doc, /not ssl and http\.host ne "const-nishant\.in"/);
   assert.ok(doc.indexOf('curl -i http://const-nishant.in/') > 0);
   assert.match(doc, /Always Use HTTPS: OFF/);
   assert.match(doc, /empty body/);
