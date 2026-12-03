@@ -51,9 +51,9 @@ test('typed commands: the five visible ones work, ls ~/projects is derived from 
   await expect(page.locator('.tty1')).toHaveAttribute('data-exit', '0');
 });
 
-test('help lists exactly the five visible commands, none of the hidden ones', async ({ page }) => {
+test('help lists the five visible commands and clear, none of the hidden ones', async ({ page }) => {
   await type(page, 'help');
-  await expect(hist(page)).toHaveText([`${shell.prompt} help`, ...Object.keys(shell.commands)]);
+  await expect(hist(page)).toHaveText([`${shell.prompt} help`, ...Object.keys(shell.commands), 'clear']);
   const text = await page.locator('.tty1-hist').innerText();
   for (const hidden of ['sl', '--version']) expect(text.split('\n').filter((l) => l.trim() === hidden || l.includes(`nishant ${hidden}`))).toEqual([]);
 });
@@ -62,8 +62,22 @@ test('unknown commands print "<cmd>: command not found" and exit 127', async ({ 
   await type(page, 'frobnicate --now');
   await expect(hist(page)).toHaveText([`${shell.prompt} frobnicate --now`, 'frobnicate: command not found']);
   await expect(page.locator('.tty1')).toHaveAttribute('data-exit', '127');
+  await type(page, 'SL');
+  await expect(hist(page).last()).toHaveText('SL: command not found'); // case matters
+});
+
+test('typed clear works like the button: the history empties, nothing is printed, the field keeps focus and history recall', async ({ page }) => {
+  await type(page, 'whoami');
+  await type(page, 'ls ~/projects');
+  await expect(hist(page)).toHaveCount(4);
   await type(page, 'clear');
-  await expect(hist(page).last()).toHaveText('clear: command not found');
+  await expect(hist(page)).toHaveCount(0);
+  await expect(input(page)).toBeFocused();
+  await expect(input(page)).toHaveValue('');
+  await input(page).press('ArrowUp');
+  await expect(input(page)).toHaveValue('clear');
+  await type(page, 'whoami'); // and the shell goes on working
+  await expect(hist(page)).toHaveText([`${shell.prompt} whoami`, shell.commands.whoami.lines[0].text]);
 });
 
 test('an empty line only prints a new prompt line', async ({ page }) => {

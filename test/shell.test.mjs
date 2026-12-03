@@ -17,22 +17,28 @@ test('the five visible commands print what content/shell.json says, exit 0 (rm: 
   }
 });
 
+test('clear empties the history like the button: no output, no prompt line, exit 0', () => {
+  const r = run('clear');
+  assert.deepEqual(r, { command: 'clear', lines: [], exit: 0, effect: 'clear' });
+  assert.deepEqual(run('  clear '), r);
+});
+
 test('rm -rf / prints the permission-denied line and asks for the crumble', () => {
   const r = run('rm -rf /');
   assert.deepEqual(text(r), ["rm: cannot remove '/': permission denied (nice try)"]);
   assert.equal(r.effect, 'crumble');
 });
 
-test('help lists exactly the five visible commands and nothing hidden', () => {
+test('help lists the five visible commands and clear, nothing hidden', () => {
   const r = run('help');
-  assert.deepEqual(text(r), Object.keys(raw.shell.commands));
-  assert.equal(text(r).length, 5);
+  assert.deepEqual(text(r), [...Object.keys(raw.shell.commands), 'clear']);
+  assert.equal(text(r).length, 6);
   for (const hidden of ['sl', 'nishant --version', 'help']) assert.ok(!text(r).includes(hidden), hidden);
   assert.equal(r.exit, 0);
 });
 
 test('unknown commands: "<cmd>: command not found", exit 127; only the first word is named', () => {
-  for (const [typed, named] of [['foo', 'foo'], ['ls -la', 'ls'], ['clear', 'clear'], ['SL', 'SL'], ['nishant', 'nishant'], ['rm -rf', 'rm']]) {
+  for (const [typed, named] of [['foo', 'foo'], ['ls -la', 'ls'], ['SL', 'SL'], ['nishant', 'nishant'], ['rm -rf', 'rm']]) {
     const r = run(typed);
     assert.deepEqual(text(r), [`${named}: command not found`], typed);
     assert.equal(r.exit, 127, typed);

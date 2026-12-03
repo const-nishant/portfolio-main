@@ -160,6 +160,7 @@ function runShell(raw) {
   typed = remember(typed, r.command);
   recallAt = typed.length;
   draft = '';
+  if (r.effect === 'clear') { history = []; drawShell(); $('.tty1').dataset.exit = '0'; return; } // no prompt line, like a real clear
   print([{ text: `${model.shell.prompt} ${r.command}`, color: 'outD' }]);
   $('.tty1').dataset.exit = String(r.exit);
   if (r.effect === 'train' && !reducedMotion()) { startTrain(); return; } // the picture is the output
