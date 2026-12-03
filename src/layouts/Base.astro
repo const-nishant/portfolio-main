@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import AppData from '../components/AppData.astro';
 import { model } from '../data.mjs';
 
 const { profile } = model;
@@ -40,5 +41,10 @@ const { profile } = model;
         <slot />
       </div>
     </div>
+    <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    <AppData />
+    <script>
+      import '../client/app.mjs';
+    </script>
   </body>
 </html>

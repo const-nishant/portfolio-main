@@ -1,0 +1,22 @@
+---
+// What the browser needs to run the pipe builder, the FILES editor, the commands and the shell.
+// A slice of the same model the page was rendered from, so nothing is typed twice.
+import { model } from '../data.mjs';
+import { commandViews } from '../../lib/index.mjs';
+
+const slice = {
+  ui: { filesEditor: model.ui.filesEditor, pipe: model.ui.pipe },
+  profile: { domain: model.profile.domain },
+  projects: model.projects,
+  stack: model.stack,
+  experience: model.experience,
+  contact: model.contact,
+  filterLabels: model.filterLabels,
+  shownFilters: model.shownFilters,
+  layerOrder: model.layerOrder,
+  shell: model.shell,
+};
+// "<" is escaped so no content can close the script element.
+const json = JSON.stringify({ model: slice, views: commandViews(model) }).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="app-data" set:html={json} />
