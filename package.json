@@ -10,6 +10,7 @@
     "predev": "npm run fonts",
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node tools/deploy-meta.mjs",
     "preview": "astro preview",
     "serve": "node server/index.mjs",
     "test:e2e": "playwright test"
