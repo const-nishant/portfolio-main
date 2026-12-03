@@ -1,0 +1,91 @@
+name: Deploy
+
+# Runs after CI has passed on a push to master. Uploads the build to the VM over SSH with a key that can only
+# rsync into one directory and ask for a release to be activated (see docs/deploy.md and deploy/vm/).
+# Everything about the VM comes from secrets of the "production" environment; nothing is written in this file.
+#   DEPLOY_HOST          the VM's name or address
+#   DEPLOY_USER          the deploy user on the VM
+#   DEPLOY_SSH_KEY       the private half of the restricted key
+#   DEPLOY_KNOWN_HOSTS   the VM's host key line(s), copied once from ssh-keyscan on a trusted network
+# Optional repository variable SITE_URL (for example https://const-nishant.in) turns on the smoke test at the end.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+
+      - name: Stage the release
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          release="${SHA:0:12}"
+          test -f dist/index.html
+          test -f build-meta/headers.caddy
+          mkdir -p "stage/$release"
+          cp -R dist "stage/$release/site"
+          cp -R server lib content "stage/$release/"
+          cp -R build-meta "stage/$release/meta"
+          echo "RELEASE=$release" >> "$GITHUB_ENV"
+
+      - name: Prepare SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh_cmd="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
+          rsync -rz --delete --chmod=D0755,F0644 -e "$ssh_cmd" stage/ "$DEPLOY_USER@$DEPLOY_HOST:"
+
+      - name: Activate
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" "activate $RELEASE"
+
+      - name: Smoke test
+        if: vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          curl -fsS -A 'curl/ci' "$SITE_URL/projects" | head -3
+          curl -fsS -H 'Accept: application/json' "$SITE_URL/projects" | head -c 200; echo
+          curl -sSI -A 'curl/ci' "$SITE_URL/" | grep -i '^x-hire-me:'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/coffee")" = 418
+          curl -sSI "$SITE_URL/" | grep -i '^content-security-policy:'
