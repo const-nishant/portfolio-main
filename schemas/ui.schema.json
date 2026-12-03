@@ -61,8 +61,37 @@
             ]
           },
           "label": {
-            "type": "string",
-            "minLength": 1
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ifLive": {
+                    "enum": [
+                      "terminal",
+                      "ssh"
+                    ]
+                  },
+                  "live": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "planned": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "ifLive",
+                  "live",
+                  "planned"
+                ],
+                "additionalProperties": false
+              }
+            ]
           },
           "pipe": {
             "type": "string",

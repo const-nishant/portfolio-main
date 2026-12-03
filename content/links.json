@@ -24,7 +24,11 @@
     {
       "label": "ssh(1)",
       "command": "ssh const-nishant.in",
-      "note": "[planned] This whole portfolio, in your terminal.",
+      "note": {
+        "ifLive": "ssh",
+        "live": "This whole portfolio, in your terminal.",
+        "planned": "[planned] This whole portfolio, in your terminal."
+      },
       "href": "",
       "copy": "ssh const-nishant.in"
     }

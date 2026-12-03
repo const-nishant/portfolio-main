@@ -69,7 +69,11 @@
     },
     {
       "source": "contact",
-      "label": "ways to reach me (ssh is planned)",
+      "label": {
+        "ifLive": "ssh",
+        "live": "ways to reach me",
+        "planned": "ways to reach me (ssh is planned)"
+      },
       "pipe": "nishant contact | wc -l"
     }
   ],

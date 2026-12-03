@@ -20,6 +20,10 @@
   },
   {
     "k": "ssh",
-    "v": "ssh const-nishant.in  [planned]"
+    "v": {
+      "ifLive": "ssh",
+      "live": "ssh const-nishant.in",
+      "planned": "ssh const-nishant.in  [planned]"
+    }
   }
 ]

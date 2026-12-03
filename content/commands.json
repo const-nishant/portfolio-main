@@ -298,11 +298,19 @@
     },
     "terminal": {
       "command": "curl const-nishant.in",
-      "note": "[planned] Same data, plain-text renderer."
+      "note": {
+        "ifLive": "terminal",
+        "live": "Same manual, plain text. Works in any terminal.",
+        "planned": "[planned] Same data, plain-text renderer."
+      }
     },
     "ssh": {
       "command": "ssh const-nishant.in",
-      "note": "[planned] Same data, TUI renderer."
+      "note": {
+        "ifLive": "ssh",
+        "live": "Same data, TUI renderer.",
+        "planned": "[planned] Same data, TUI renderer."
+      }
     }
   },
   "terminalCommands": [

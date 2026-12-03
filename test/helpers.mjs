@@ -25,6 +25,9 @@ export const raw = {
 
 export const model = buildModel(loadContent(root));
 
+// Text in the "not live yet" wording: a content string may be a { ifLive, live, planned } variant.
+export const planned = (v) => (typeof v === 'string' ? v : v.planned);
+
 // Same collation the code is specified to use.
 export const collator = new Intl.Collator('en');
 

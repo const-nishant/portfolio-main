@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { WIDTH, condensedExperience, contactJson, contactPage, indexJson, manPage, notFoundText, projectJson, projectPage, projectsJson, projectsPage, stackJson, stackPage, toText, methodNotAllowedText } from '../lib/index.mjs';
-import { expectedStack, model, raw } from './helpers.mjs';
+import { expectedStack, model, planned, raw } from './helpers.mjs';
 
 const pages = () => ({
   man: manPage(model),
@@ -64,7 +64,7 @@ test('stack table: a long "used in" list wraps under its column and stays within
 
 test('contact list: every transport with its value, then the derived count', () => {
   const lines = contactPage(model).map((l) => l.t);
-  for (const [i, c] of raw.contact.entries()) assert.equal(lines[i], c.k.padEnd(10) + c.v);
+  for (const [i, c] of raw.contact.entries()) assert.equal(lines[i], c.k.padEnd(10) + planned(c.v));
   assert.equal(lines.at(-1), `${raw.contact.length} transports · exit 0`);
 });
 
@@ -88,7 +88,7 @@ test('JSON: projects carry the same fields as the FILES editor (tags are "stack"
     for (const f of raw.ui.filesEditor.fields) assert.ok(f in j[i], f);
   }
   assert.deepEqual(stackJson(model).map((x) => [x.tech, x.count]), expectedStack().map((x) => [x.t, x.n]));
-  assert.deepEqual(contactJson(model).map((c) => [c.transport, c.value]), raw.contact.map((c) => [c.k, c.v]));
+  assert.deepEqual(contactJson(model).map((c) => [c.transport, c.value]), raw.contact.map((c) => [c.k, planned(c.v)]));
   const index = indexJson(model);
   assert.equal(index.domain, raw.profile.domain);
   assert.equal(index.projects.length, raw.projects.length);

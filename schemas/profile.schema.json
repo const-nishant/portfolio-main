@@ -183,8 +183,49 @@
                 "type": "object",
                 "properties": {
                   "text": {
-                    "type": "string",
-                    "minLength": 1
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "byLive": {
+                            "type": "object",
+                            "properties": {
+                              "none": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "terminal": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ssh": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "both": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "none",
+                              "terminal",
+                              "ssh",
+                              "both"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "byLive"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
                   },
                   "color": {
                     "enum": [
@@ -221,8 +262,49 @@
                 "type": "object",
                 "properties": {
                   "text": {
-                    "type": "string",
-                    "minLength": 1
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "byLive": {
+                            "type": "object",
+                            "properties": {
+                              "none": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "terminal": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ssh": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "both": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "none",
+                              "terminal",
+                              "ssh",
+                              "both"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "byLive"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
                   },
                   "color": {
                     "enum": [
@@ -259,8 +341,49 @@
                 "type": "object",
                 "properties": {
                   "text": {
-                    "type": "string",
-                    "minLength": 1
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "byLive": {
+                            "type": "object",
+                            "properties": {
+                              "none": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "terminal": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ssh": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "both": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "none",
+                              "terminal",
+                              "ssh",
+                              "both"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "byLive"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
                   },
                   "color": {
                     "enum": [

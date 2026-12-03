@@ -1,13 +1,11 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { contact, experience, profile } from './content.mjs'; // resolved for the current live/planned flags
 
 // Expected text comes from the content files, not from the page code.
 const root = path.resolve(import.meta.dirname, '..');
 const projects = fs.readdirSync(path.join(root, 'content/projects')).map((f) => JSON.parse(fs.readFileSync(path.join(root, 'content/projects', f), 'utf8')));
-const profile = JSON.parse(fs.readFileSync(path.join(root, 'content/profile.json'), 'utf8'));
-const experience = JSON.parse(fs.readFileSync(path.join(root, 'content/experience.json'), 'utf8'));
-const contact = JSON.parse(fs.readFileSync(path.join(root, 'content/contact.json'), 'utf8'));
 
 test.use({ javaScriptEnabled: false });
 

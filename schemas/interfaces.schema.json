@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "content/interfaces.json",
+  "type": "object",
+  "properties": {
+    "terminal": {
+      "type": "object",
+      "properties": {
+        "live": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "live"
+      ],
+      "additionalProperties": false
+    },
+    "ssh": {
+      "type": "object",
+      "properties": {
+        "live": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "live"
+      ],
+      "additionalProperties": false
+    },
+    "plannedTag": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "terminal",
+    "ssh",
+    "plannedTag"
+  ],
+  "additionalProperties": false
+}

@@ -50,7 +50,14 @@
           "color": "fg"
         },
         {
-          "text": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. Terminal and SSH versions that run the same commands are planned.",
+          "text": {
+            "byLive": {
+              "none": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. Terminal and SSH versions that run the same commands are planned.",
+              "terminal": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. A terminal version that runs the same commands is live; an SSH version is planned.",
+              "ssh": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. An SSH version that runs the same commands is live; a terminal version is planned.",
+              "both": "This page follows the Unix philosophy. Every part of the portfolio is a small command that does one thing. Pipe them together to ask your own question. Terminal and SSH versions run the same commands."
+            }
+          },
           "color": "mut"
         }
       ]
@@ -83,7 +90,14 @@
           "color": "fg"
         },
         {
-          "text": "This page follows the Unix philosophy: small commands, piped together. Terminal and SSH versions are planned.",
+          "text": {
+            "byLive": {
+              "none": "This page follows the Unix philosophy: small commands, piped together. Terminal and SSH versions are planned.",
+              "terminal": "This page follows the Unix philosophy: small commands, piped together. A terminal version is live; an SSH version is planned.",
+              "ssh": "This page follows the Unix philosophy: small commands, piped together. An SSH version is live; a terminal version is planned.",
+              "both": "This page follows the Unix philosophy: small commands, piped together. Terminal and SSH versions are live."
+            }
+          },
           "color": "mut"
         }
       ]

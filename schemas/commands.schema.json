@@ -154,7 +154,36 @@
             "type": "string"
           },
           "note": {
-            "type": "string"
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "ifLive": {
+                    "enum": [
+                      "terminal",
+                      "ssh"
+                    ]
+                  },
+                  "live": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "planned": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "ifLive",
+                  "live",
+                  "planned"
+                ],
+                "additionalProperties": false
+              }
+            ]
           }
         },
         "required": [

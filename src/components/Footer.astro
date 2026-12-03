@@ -3,7 +3,7 @@ import { model } from '../data.mjs';
 
 const { profile, ui, links, commands } = model;
 const city = profile.location.split(',')[0];
-const modes = Object.keys(commands.modes); // web, terminal, ssh
+const modes = model.modes; // web, terminal, ssh; the tag says "planned" until that interface is live
 ---
 <footer class="ftr">
   <div class="ftr-cols">
@@ -29,10 +29,10 @@ const modes = Object.keys(commands.modes); // web, terminal, ssh
     <div class="row">
       <span>read this page in</span>
       <div class="radios" role="radiogroup" aria-label="Interface">
-        {modes.map((m) => <button type="button" role="radio" aria-checked={String(m === 'web')} tabindex={m === 'web' ? 0 : -1} data-act="mode" data-k={m}>{m}{m !== 'web' && <span> · planned</span>}</button>)}
+        {modes.map((m) => <button type="button" role="radio" aria-checked={String(m.key === 'web')} tabindex={m.key === 'web' ? 0 : -1} data-act="mode" data-k={m.key}>{m.key}{m.tag && <span>{m.tag}</span>}</button>)}
       </div>
     </div>
-    {modes.filter((m) => m !== 'web').map((m) => (
+    {modes.filter((m) => m.key !== 'web').map(({ key: m }) => (
       <div class="modebox" data-mode-box={m} hidden>
         <span><span class="acc">$</span> {commands.modes[m].command}</span>
         <span class="note">{commands.modes[m].note}</span>

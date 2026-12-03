@@ -1,0 +1,9 @@
+{
+  "terminal": {
+    "live": false
+  },
+  "ssh": {
+    "live": false
+  },
+  "plannedTag": " · planned"
+}
