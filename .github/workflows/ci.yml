@@ -18,20 +18,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The Caddyfile test runs `caddy validate` when the binary exists (official apt repository).
-      - name: Install Caddy
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y debian-keyring debian-archive-keyring apt-transport-https curl
-          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-          curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-          sudo apt-get update
-          sudo apt-get install -y caddy
-          sudo systemctl disable --now caddy || true
-          caddy version
       - run: npm run validate
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          CI: 'true'
+      - run: npm run test:e2e:worker
         env:
           CI: 'true'

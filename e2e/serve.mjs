@@ -8,7 +8,7 @@ const root = path.resolve(import.meta.dirname, '..', 'dist');
 const port = Number(process.argv[2] || 4321);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
-// The same Content-Security-Policy Caddy sends in production (generated at build), so every test also
+// The same Content-Security-Policy the Worker sends in production (generated at build), so every test also
 // proves the page works under it.
 const cspFile = path.resolve(import.meta.dirname, '..', 'build-meta', 'csp.txt');
 const csp = fs.existsSync(cspFile) ? fs.readFileSync(cspFile, 'utf8').trim() : null;
