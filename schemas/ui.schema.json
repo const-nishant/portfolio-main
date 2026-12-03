@@ -129,6 +129,49 @@
       ],
       "additionalProperties": false
     },
+    "terminal": {
+      "type": "object",
+      "properties": {
+        "readOne": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectsFoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stackFoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contactFoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notFound": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unknownProject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "methodNotAllowed": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "readOne",
+        "projectsFoot",
+        "stackFoot",
+        "contactFoot",
+        "notFound",
+        "unknownProject",
+        "methodNotAllowed"
+      ],
+      "additionalProperties": false
+    },
     "filesEditor": {
       "type": "object",
       "properties": {
@@ -317,6 +360,7 @@
     "stats",
     "sections",
     "pipe",
+    "terminal",
     "filesEditor",
     "ssh",
     "designSystem"

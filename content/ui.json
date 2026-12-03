@@ -84,6 +84,15 @@
     "wcNote": "wc -l counts the lines that made it through the pipe.",
     "empty": "(no lines) — grep matched nothing. Remove a filter or press undo."
   },
+  "terminal": {
+    "readOne": "Read one:  curl {path}",
+    "projectsFoot": "{n} projects · exit 0",
+    "stackFoot": "{n} technologies · derived, never typed by hand · exit 0",
+    "contactFoot": "{n} transports · exit 0",
+    "notFound": "404 Not Found: {path} — try /projects instead",
+    "unknownProject": "404 Not Found: no project \"{slug}\" — try /projects instead",
+    "methodNotAllowed": "405 Method Not Allowed: {method} — this site is read-only, use GET"
+  },
   "filesEditor": {
     "tree": [
       {
