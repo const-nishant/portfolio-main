@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "serve": "node server/index.mjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
