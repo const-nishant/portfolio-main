@@ -12,7 +12,7 @@ standard GitHub Pages ones, listed in section 4, step 2; the maintainer keeps th
 > `curl -i http://const-nishant.in/` after any zone change.)
 >
 > **Side effect to handle:** *Always Use HTTPS* is a zone-wide setting. Turning it off also stops the edge redirect
-> for every other hostname in the zone (`coolify`, `studylyon`, `offbeat-dev-api`, the GitHub Pages subdomains, …).
+> for every other hostname in the zone (`coolify`, `warden`, the GitHub Pages subdomains, …).
 > Add a Redirect Rule that keeps it for them ([section 4, step 4](#4-cutover)).
 
 ## 0. How it fits together
@@ -82,8 +82,8 @@ Still to do by hand:
 - [ ] **Scoped API token** ([section 2](#2-the-api-token)); revoke the temporary one.
 - [ ] **GitHub**: Settings → Environments → New environment `production`; restrict it to the `master` branch; optionally add yourself as a required reviewer. Add the two environment secrets below. Optionally a repository variable `SITE_URL` = `https://const-nishant.in` for the smoke test at the end of each deploy. Protect `master` (require CI, no force pushes): whoever can merge there can publish to the site. The first CI deploy replaces the version that was deployed by hand.
 - [ ] **GitHub Pages**: disable it ([section 5](#5-disabling-github-pages)), after a day.
-- [ ] **After a day**: set `"workers_dev": false` in `wrangler.jsonc` and deploy.
-- [ ] **Decide** about the scripts Cloudflare injects into the page ([section 7](#7-after-go-live-checklist)).
+- [x] `workers_dev` set to `false` and redeployed: the `*.workers.dev` address no longer serves the site.
+- [x] Bot Fight Mode off, JavaScript detections off, Web Analytics automatic injection off (done by the maintainer in the dashboard; they **must stay off**, see [section 7](#7-after-go-live-checklist)).
 
 | Secret (environment `production`) | Value |
 |---|---|
@@ -114,8 +114,9 @@ template; the table is a trimmed version of it.
 
 ## 3. First deploy, before DNS moves
 
-`workers_dev` is `true` in `wrangler.jsonc` for now, so a deploy is reachable at
-`https://const-nishant.<your-subdomain>.workers.dev` while GitHub Pages still serves the real domain.
+`workers_dev` is `false` in `wrangler.jsonc` (the site is served only on the Custom Domain). To try a *new* setup before DNS
+moves, set it to `true` for that deploy, so the Worker is reachable at `https://const-nishant.<your-subdomain>.workers.dev`
+while the old site still serves the real domain, and set it back to `false` afterwards.
 The `routes` entry (the Custom Domain) is created by the same deploy; if `wrangler deploy` refuses because the apex
 still has Pages DNS records, do section 4, step 2 first, or deploy once with the `routes` entry removed.
 
@@ -158,7 +159,7 @@ Steps 4 and 5 can be done before step 2 without any visible change, which is the
    Cloudflare adds these automatically for Universal SSL when you add any CAA record, but says this does not apply to Advanced certificates, and which kind a Custom Domain gets is not stated in the pages read. So add the four sets yourself, and re-check the list at developers.cloudflare.com/ssl/reference/certificate-authorities before saving.
 8. **Run the checklist** ([section 7](#7-after-go-live-checklist)), starting with the plain-HTTP curl.
 9. **Then flip the copy.** Set `"terminal": { "live": true }` in `content/interfaces.json` (the footer switcher loses "· planned", its note becomes "Same manual, plain text. Works in any terminal.", and the command shown is `curl const-nishant.in`). Commit, merge, let CI and Deploy run, and re-check the footer. Do this only after step 7's first check passes: the new copy promises that plain `curl const-nishant.in` works. `ssh.live` stays `false` (Phase 6 is blocked until there is a VM).
-10. After a day: set `"workers_dev": false` in `wrangler.jsonc` and deploy, so the workers.dev address stops answering.
+10. `workers_dev` is `false` (done 2026-12-03): the workers.dev address stops answering. Verify: `curl -sSI https://const-nishant.<your-subdomain>.workers.dev/` must not return the site.
 
 ## 5. Disabling GitHub Pages
 
@@ -227,19 +228,24 @@ In a browser (DevTools, Console):
 - [ ] the shell: `nishant --version` shows the git hash of this deploy
 - [ ] footer switcher: after step 9 of the cutover, "terminal" has no "· planned" and its note is "Same manual, plain text. Works in any terminal."; ssh still says planned
 
-Measured on production on 2026-12-03 (automated: 134 curl/wget/header checks, all passed; a browser load at desktop, 375 px and dark):
-the page works, fonts apply, no horizontal scroll, no failed site request. **Three console errors remain, and they are Cloudflare's, not the page's.**
-The strict CSP blocks two things Cloudflare injects into every HTML response:
+**Zone and account settings that must stay as they are** (set by the maintainer on 2026-12-03; re-check after any Cloudflare change):
 
-- the **Web Analytics beacon** (`static.cloudflareinsights.com/beacon.min.js`; Analytics & Logs → Web Analytics, automatic setup is on for this zone);
-- an **inline script from "JavaScript detections"** (`/cdn-cgi/challenge-platform/…`; Security → Settings → Bots; `enable_js` is on for this zone). Its text changes on every request, so it cannot be allowed by hash.
+| Setting | Must be | Why |
+|---|---|---|
+| Security → Bots → **Bot Fight Mode** | **off** | `curl` is a primary interface of this site. Bot Fight Mode challenges automated clients, especially from cloud and datacenter IP ranges, so `curl const-nishant.in` from a server, a CI runner or a VPS could get a "Just a moment" challenge page instead of the manual. The deploy workflow's smoke test runs on a GitHub-hosted runner and would fail the same way. |
+| Security → Bots → **JavaScript detections** (`enable_js`) | **off** | it injects an inline `<script>` (`/cdn-cgi/challenge-platform/…`) whose text changes on every request, so the CSP cannot allow it by hash; it is blocked and logs a CSP violation on every load. |
+| Analytics & Logs → **Web Analytics**, automatic setup (`auto_install`) | **off** | it injects `static.cloudflareinsights.com/beacon.min.js`, which the CSP (`script-src 'self'` + two hashes) blocks and logs. |
+| SSL/TLS → **Always Use HTTPS** | **off** | see section 4, step 6; Redirect Rule 2 replaces it for the other hostnames. |
 
-Nothing breaks (the browser just refuses them), but the console shows a CSP violation for each load. To make the checklist's "no CSP violation" true,
-turn both off; to keep them, accept the console noise. Do not loosen the CSP with `'unsafe-inline'` for this.
+Do not loosen the CSP (`'unsafe-inline'`, extra origins) to make an injected script run.
 
-**Bot Fight Mode is on** for the zone (`fight_mode`). It can challenge automated clients from cloud IP ranges, so `curl const-nishant.in` from a
-server (and the deploy workflow's smoke test, which runs on a GitHub-hosted runner) may get a challenge page instead of the manual. From a home
-connection it passed. If the smoke test fails with a 403 and a "Just a moment" page, that is why; the options are to turn Bot Fight Mode off or to drop the smoke test.
+Check (read-only API calls need a token that can read these; or look in the dashboard):
+
+```sh
+curl -s https://const-nishant.in/ -A 'Mozilla/5.0' -H 'Accept: text/html' | grep -c 'cloudflareinsights\|challenge-platform'   # must print 0
+```
+
+and load the page in a browser with the console open: **zero** CSP violations and zero console errors.
 
 Usage:
 

@@ -71,3 +71,13 @@ test('the old VM design is gone from master (it lives on archive/vm-deploy)', ()
   for (const f of ['deploy', 'server']) assert.ok(!fs.existsSync(path.join(root, f)), f);
   assert.ok(doc.includes('archive/vm-deploy'));
 });
+
+test('the runbook says which Cloudflare settings must stay off, and why curl needs it', () => {
+  for (const s of ['Bot Fight Mode', 'JavaScript detections', 'Web Analytics', 'Always Use HTTPS', 'challenge', 'curl` is a primary interface']) assert.ok(doc.includes(s), s);
+  assert.ok(doc.includes('| **off** |') && !/Bot Fight Mode[^\n]*\| \*\*on\*\*/.test(doc));
+  assert.match(doc, /`workers_dev` is `false`/);
+});
+
+test('removed hostnames are not in the runbook', () => {
+  for (const h of ['studylyon', 'offbeat-dev-api']) assert.ok(!doc.includes(h), h);
+});
