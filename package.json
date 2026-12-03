@@ -5,10 +5,17 @@
   "scripts": {
     "validate": "node tools/validate-content.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "prebuild": "npm run validate"
+    "prebuild": "npm run validate",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "ajv": "^8.17.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "ajv": "^8.17.1",
+    "astro": "^7.4.14"
   },
   "engines": {
     "node": ">=26"
