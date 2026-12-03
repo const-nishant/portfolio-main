@@ -53,7 +53,18 @@ test('the runbook does not contain the address, a phone number or a date of birt
 
 test('IP addresses in the runbook are only the GitHub Pages ones to remove and the documentation placeholder', () => {
   const ips = [...doc.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)].map((m) => m[0]);
-  for (const ip of ips) assert.match(ip, /^(185\.199\.(108|109|110|111)\.153|192\.0\.2\.0)$/, ip);
+  for (const ip of ips) assert.match(ip, /^(185\.199\.(108|109|110|111)\.153|192\.0\.2\.1)$/, ip);
+});
+
+test('the deployed redirect rules are written exactly, and no DNS backup is kept in the repository', () => {
+  assert.ok(doc.includes('(http.host eq "www.const-nishant.in")'));
+  assert.ok(doc.includes('concat("https://const-nishant.in", http.request.uri.path)'));
+  assert.ok(doc.includes('(not ssl and http.host ne "const-nishant.in")'));
+  assert.ok(doc.includes('concat("https://", http.host, http.request.uri.path)'));
+  assert.ok(doc.indexOf('*www to apex*') > 0 && doc.indexOf('*www to apex*') < doc.indexOf('*HTTPS for every host except the apex*'), 'rule 1 is www');
+  // the DNS backup is the maintainer's own: it is not in the repository and the runbook does not point at one
+  assert.ok(!fs.existsSync(path.join(root, 'docs', 'dns-backup-github-pages.json')));
+  assert.ok(!doc.includes('dns-backup'));
 });
 
 test('the old VM design is gone from master (it lives on archive/vm-deploy)', () => {
