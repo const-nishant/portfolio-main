@@ -80,6 +80,10 @@
     "files": "Every project is one JSON file. Open one, move the cursor to a field, and see it on the right. Try dd to delete a line — the core rejects the file before any interface shows it.",
     "bugs": "Cannot stop refactoring. Responds to sudo hire nishant — try it below."
   },
+  "pipe": {
+    "wcNote": "wc -l counts the lines that made it through the pipe.",
+    "empty": "(no lines) — grep matched nothing. Remove a filter or press undo."
+  },
   "filesEditor": {
     "tree": [
       {
