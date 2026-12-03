@@ -15,8 +15,8 @@
   // The apex is a Custom Domain. www is not: a Custom Domain Worker only sees its exact hostname, and
   // run_worker_first matches paths only, so www is redirected by a Cloudflare Redirect Rule (docs/deploy.md).
   "routes": [{ "pattern": "const-nishant.in", "custom_domain": true }],
-  // Turned off after go-live; until then the workers.dev address is how the Worker is tried before DNS moves.
-  "workers_dev": true,
+  // The site is served only on the Custom Domain. (Set true for one deploy to try a new setup before DNS moves; docs/deploy.md.)
+  "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": false }
 }

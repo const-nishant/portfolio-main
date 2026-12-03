@@ -46,3 +46,8 @@ test('compatibility_date is a real date that is not in the future', () => {
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(new Date(config.compatibility_date) <= new Date());
 });
+
+test('only the Custom Domain serves the site: no workers.dev address, no preview URLs', () => {
+  assert.equal(config.workers_dev, false);
+  assert.equal(config.preview_urls, false);
+});
