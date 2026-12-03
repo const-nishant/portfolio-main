@@ -39,7 +39,9 @@ const { projects, ui, links } = model;
           <dt>STACK</dt>
           <dd class="stk">{p.tags.map((t) => <a class="tagbtn btn" href="#synopsis" title="find other projects with this" data-act="grep-tag" data-k={t.toLowerCase()}>{t} ↑</a>)}</dd>
           <dt>LINKS</dt>
-          <dd class="lnk">{p.links.map((l) => <button class="m-link" type="button" data-copy={l.value} data-copy-key={`pl-${p.slug}-${l.label}`}><span class="k">{l.label}</span> {l.value} <span class="s" data-copy-label>copy</span></button>)}</dd>
+          <dd class="lnk">{p.links.map((l) => /^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(l.value)
+            ? <a class="m-link" href={`https://${l.value}`} target="_blank" rel="noopener"><span class="k">{l.label}</span> {l.value} <span class="s">open ↗</span></a>
+            : <button class="m-link" type="button" data-copy={l.value} data-copy-key={`pl-${p.slug}-${l.label}`}><span class="k">{l.label}</span> {l.value} <span class="s" data-copy-label>copy</span></button>)}</dd>
         </dl>
         <footer class="m-efoot" data-needs-js>
           <span class="g"><button type="button" data-act="prev">← prev</button><button type="button" data-act="next">next →</button></span>

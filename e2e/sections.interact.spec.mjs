@@ -149,9 +149,16 @@ test('PROJECTS stack tags load a grep for that tag in SYNOPSIS', async ({ page }
   await inView(page, 'synopsis');
 });
 
-test('PROJECTS link buttons and "$ man 7" copy their text and say copied', async ({ page }) => {
-  const p = projects[0];
-  const link = page.locator(`#project-${p.slug} .m-link`).first();
+test('PROJECTS links: URLs open in a new tab; non-URL values (private) copy and say copied; "$ man 7" copies', async ({ page }) => {
+  const url = projects.find((q) => /^github\.com\//.test(q.links[0].value));
+  await page.locator(`#ptab-${url.slug}`).click();
+  const open = page.locator(`#project-${url.slug} a.m-link`).first();
+  await expect(open).toHaveAttribute('href', `https://${url.links[0].value}`);
+  await expect(open).toHaveAttribute('target', '_blank');
+  await expect(open).toHaveAttribute('rel', /noopener/);
+  const p = projects.find((q) => !/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(q.links[0].value));
+  await page.locator(`#ptab-${p.slug}`).click();
+  const link = page.locator(`#project-${p.slug} button.m-link`).first();
   await link.click();
   expect(await clip(page)).toBe(p.links[0].value);
   await expect(link.locator('.s')).toHaveText('copied ✓');
